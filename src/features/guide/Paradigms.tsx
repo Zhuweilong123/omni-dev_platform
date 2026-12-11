@@ -27,7 +27,8 @@ export function Paradigms(){
  },[selection])
  async function playStage(step:number){
   const request=++playbackRequest.current
-  const type=step===0||step===2?'setup':'application'
+  const sand=current?.media==='lab'||current?.media==='k12'
+  const type=sand?(step===0?'setup':'application'):(step===0||step===2?'setup':'application')
   const video=detail.current?.querySelector<HTMLVideoElement>('video[data-guide="'+type+'"]')
   if(!video)return
   detail.current?.querySelectorAll('video').forEach(item=>item.pause())
@@ -38,7 +39,7 @@ export function Paradigms(){
    // Seeking before metadata loads is handled after play has initialized the resource.
    await video.play()
    if(request!==playbackRequest.current){return}
-   video.currentTime=step===2&&current?.media==='k12'?23.4:step===2||step===3?6:0
+   video.currentTime=sand?[0,26.4,29.6,32.8][step]:(step===2||step===3?6:0)
    video.closest('figure')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'})
   }catch{
    if(request===playbackRequest.current)setPlaybackNotice('请点击视频播放按钮，查看本阶段演示。')
@@ -165,8 +166,10 @@ export function Paradigms(){
 <ExperimentFlow key={current.media} current={current} onStage={playStage}/>{playbackNotice&&<p role="status">{playbackNotice}</p>}<div className="paradigmMedia">
  {([['setup','设备布置',current.setup],['application','典型应用',current.application]] as const).map(([type,label,description])=>{
   const path='./paradigm-media/'+current.media+'-'+type
+  const sand=current.media==='lab'||current.media==='k12'
+  const revision=sand?'?v=sand-unified-1':''
   return <figure key={path} className={activeVideo===type?'playingGuide':undefined}><figcaption><h3>{label}</h3></figcaption>
-   <video data-guide={type} controls playsInline preload="metadata" poster={path+(['lab','k12'].includes(current.media)?'.png':'.webp')} src={path+'.mp4'} aria-label={current.name+' · '+description} onPlay={e=>{const active=e.currentTarget;detail.current?.querySelectorAll('video').forEach(v=>{if(v!==active)v.pause()})}}/>
+   <video data-guide={type} controls playsInline preload="metadata" poster={path+(sand?'.png':'.webp')+revision} src={path+'.mp4'+revision} aria-label={current.name+' · '+description} onPlay={e=>{const active=e.currentTarget;setActiveVideo(type);detail.current?.querySelectorAll('video').forEach(v=>{if(v!==active)v.pause()})}}/>
   </figure>
  })}
  </div><details className="paradigmNotes"><summary>实验说明与经典案例</summary>
