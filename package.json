@@ -1,0 +1,28 @@
+{
+  "name": "bci-developer-portal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "preview": "node tools/dev.mjs preview",
+    "start": "python server/forum.py",
+    "test:forum": "python -m unittest discover -s server -p test_*.py"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.183.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.183.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  }
+}

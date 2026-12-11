@@ -1,0 +1,230 @@
+/* Neural-interface look for the applications tab.
+   Scoped under .scenarioWorkspace.resourceWorkspace so it wins over the older
+   workspace/panel rules regardless of stylesheet order. Class names and DOM
+   structure of the games are unchanged; only presentation lives here. */
+
+/* ---- accent per scenario (rgb triplet lets glows reuse the same colour) ---- */
+[data-scenario=race]{--a:#3ee8ff;--a2:#2af5b6;--ag:62,232,255}
+[data-scenario=maze]{--a:#b79bff;--a2:#ff7ad9;--ag:183,155,255}
+[data-scenario=speller]{--a:#ffc05c;--a2:#ff8a5c;--ag:255,192,92}
+.scenarioWorkspace{--a:#3ee8ff;--a2:#2af5b6;--ag:62,232,255;--mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;--glass:rgba(255,255,255,.035);--hair:rgba(255,255,255,.09)}
+
+/* ---- page frame: compact header row + ambient grid ---- */
+.scenarioWorkspace.resourceWorkspace{max-width:1480px;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end;padding-top:14px}
+.scenarioWorkspace.resourceWorkspace::before{content:"";position:absolute;inset:-60px -4vw 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(48% 34% at 12% 0,rgba(62,232,255,.11),transparent 70%),radial-gradient(42% 34% at 92% 6%,rgba(183,155,255,.11),transparent 70%),
+  linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/46px 46px;
+  -webkit-mask-image:linear-gradient(#000 30%,transparent 92%);mask-image:linear-gradient(#000 30%,transparent 92%)}
+.scenarioWorkspace.resourceWorkspace>*{grid-column:1/-1}
+.scenarioWorkspace.resourceWorkspace>.heading{grid-column:1;margin:0}
+.scenarioWorkspace.resourceWorkspace>.heading p{display:none}
+.scenarioWorkspace.resourceWorkspace>.resourceTabs{grid-column:2;margin:0;border:0;padding:0;align-self:end}
+.scenarioWorkspace.resourceWorkspace .workspaceBreadcrumb{margin-bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.scenarioWorkspace.resourceWorkspace .heading h1{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.scenarioWorkspace.resourceWorkspace .resourceTabs a{border-radius:999px;padding:7px 16px;font-size:13px}
+
+/* ---- mission select ---- */
+.scenarioHub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 18px}
+.scenarioCard{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"icon name code" "icon tag tag" "meta meta meta";align-items:center;column-gap:14px;row-gap:3px;
+  padding:16px 18px 14px;border:1px solid var(--hair);border-radius:16px;overflow:hidden;color:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.scenarioCard::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--a),var(--a2));opacity:.35;transition:opacity .22s}
+.scenarioCard:hover{transform:translateY(-2px);border-color:rgba(var(--ag),.5);box-shadow:0 14px 40px -18px rgba(var(--ag),.55)}
+.scenarioCard:hover::before{opacity:.9}
+.scenarioCard[aria-current]{border-color:rgba(var(--ag),.65);background:radial-gradient(120% 140% at 0 0,rgba(var(--ag),.2),transparent 62%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 0 0 1px rgba(var(--ag),.18) inset,0 16px 50px -20px rgba(var(--ag),.7)}
+.scenarioCard[aria-current]::before{opacity:1}
+.scenarioCardTop{display:contents}
+.scenarioIcon{grid-area:icon;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;color:var(--a);border:1px solid rgba(var(--ag),.4);background:rgba(var(--ag),.1);box-shadow:0 0 22px -6px rgba(var(--ag),.7)}
+.scenarioCode{grid-area:code;font:600 11px/1 var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.35)}
+.scenarioCard>strong{grid-area:name;font-size:18px;font-weight:600;letter-spacing:.01em;color:#f1f6fb}
+.scenarioTagline{grid-area:tag;font-size:12.5px;line-height:1.5;color:#8da0b3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.scenarioMeta{grid-area:meta;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.scenarioChip{font:600 11px/1 var(--mono);letter-spacing:.06em;color:var(--a);padding:5px 9px;border:1px solid rgba(var(--ag),.35);border-radius:999px;background:rgba(var(--ag),.08)}
+.scenarioGo{font-size:12px;color:#9fb2c4;display:flex;align-items:center;gap:6px}
+.scenarioGo i{font-style:normal;transition:transform .2s}
+.scenarioCard:hover .scenarioGo{color:var(--a)}.scenarioCard:hover .scenarioGo i{transform:translateX(4px)}
+.scenarioTrace{position:absolute;left:0;right:0;bottom:0;height:22px;opacity:.55;pointer-events:none}
+.scenarioTrace svg{display:block;width:100%;height:100%}
+.scenarioTrace path{fill:none;stroke-width:1.2;stroke-linejoin:round}
+.scenarioTrace .base{stroke:rgba(var(--ag),.22)}
+.scenarioTrace .pulse{stroke:var(--a);stroke-dasharray:.16 .84;stroke-dashoffset:1;animation:trace 3.4s linear infinite;filter:drop-shadow(0 0 3px var(--a))}
+@keyframes trace{to{stroke-dashoffset:0}}
+
+/* ---- stage header ---- */
+.scenarioWorkspace.resourceWorkspace>.resourceCard{width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none;max-width:none;overflow:visible;justify-self:stretch}
+.scenarioWorkspace.resourceWorkspace>.resourceCard+.resourceCard{margin-top:32px}
+.scenarioWorkspace.resourceWorkspace .resourceIntro{align-items:center;margin-bottom:10px}
+.scenarioWorkspace.resourceWorkspace .resourceIntro small{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--a);text-transform:uppercase}
+/* The scenario name is already on the mission card and the launch screen; keep the heading for screen readers. */
+.scenarioWorkspace.resourceWorkspace .resourceIntro h2{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scenarioWorkspace.resourceWorkspace .workspaceTag{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:#bfe9dd;padding:8px 12px;border:1px solid rgba(110,240,190,.28);border-radius:999px;background:rgba(110,240,190,.07)}
+.scenarioWorkspace.resourceWorkspace .workspaceTag i{width:7px;height:7px;border-radius:50%;background:#5ef2b0;box-shadow:0 0 10px #5ef2b0;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.scenarioWorkspace.resourceWorkspace .introTools{display:flex;align-items:center;gap:10px}
+.scenarioWorkspace.resourceWorkspace .resourceHelp{position:relative;margin:0;font-size:12px;color:#8da0b3}
+.scenarioWorkspace.resourceWorkspace .resourceHelpBody{position:absolute;z-index:20;right:0;top:calc(100% + 10px);width:min(420px,86vw);padding:14px 16px;border:1px solid rgba(var(--ag),.35);border-radius:14px;background:rgba(7,11,21,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px #000,0 0 40px -20px rgba(var(--ag),.7)}
+.scenarioWorkspace.resourceWorkspace .resourceHelpBody p{margin:0 0 8px;font-size:13px;line-height:1.7;color:#b4c6d6}
+.scenarioWorkspace.resourceWorkspace .resourceHelpBody .meta{margin:0;font:500 12px/1.6 var(--mono);color:var(--a)}
+.scenarioWorkspace.resourceWorkspace .resourceHelp summary{display:inline-block;padding:5px 12px;border:1px solid var(--hair);border-radius:999px;background:var(--glass);list-style:none;color:#a9bccd}
+.scenarioWorkspace.resourceWorkspace .resourceHelp summary::-webkit-details-marker{display:none}
+.scenarioWorkspace.resourceWorkspace .resourceHelp[open] summary{border-color:rgba(var(--ag),.4);color:var(--a)}
+
+/* ---- console frame ---- */
+.scenarioWorkspace.resourceWorkspace .gamePanel,.scenarioWorkspace.resourceWorkspace .raceCockpit{position:relative;margin:0;width:100%;border:1px solid rgba(var(--ag),.3);border-radius:20px;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 0,rgba(var(--ag),.08),transparent 60%),linear-gradient(180deg,#0a1020,#060912);
+  box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 44px 90px -46px rgba(var(--ag),.55),0 0 70px -34px rgba(var(--ag),.7)}
+.scenarioWorkspace.resourceWorkspace .gamePanel::before,.scenarioWorkspace.resourceWorkspace .raceCockpit::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.85;
+  background:linear-gradient(var(--a),var(--a)) 0 0/22px 2px,linear-gradient(var(--a),var(--a)) 0 0/2px 22px,
+  linear-gradient(var(--a),var(--a)) 100% 0/22px 2px,linear-gradient(var(--a),var(--a)) 100% 0/2px 22px,
+  linear-gradient(var(--a),var(--a)) 0 100%/22px 2px,linear-gradient(var(--a),var(--a)) 0 100%/2px 22px,
+  linear-gradient(var(--a),var(--a)) 100% 100%/22px 2px,linear-gradient(var(--a),var(--a)) 100% 100%/2px 22px;background-repeat:no-repeat}
+
+/* gamePanel: stage + replay side by side, control dock at the bottom */
+.scenarioWorkspace.resourceWorkspace .gamePanel{grid-template-rows:minmax(0,1fr) auto}
+.scenarioWorkspace.resourceWorkspace .gamePanel>.stageSlot{grid-row:1}
+.scenarioWorkspace.resourceWorkspace .gamePanel>.modelReplay{grid-row:1}
+.scenarioWorkspace.resourceWorkspace .gamePanel>.gameToolbar{grid-row:2}
+
+/* ---- control dock ---- */
+.scenarioWorkspace.resourceWorkspace .gameToolbar{min-height:56px;padding:10px 18px;gap:10px;border:0;border-top:1px solid var(--hair);background:rgba(255,255,255,.025);color:#a9bccd;font-size:13px}
+.scenarioWorkspace.resourceWorkspace .gameToolbar>span:not(.fullscreenError){display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--mono);letter-spacing:.08em;color:#c6d6e4}
+.scenarioWorkspace.resourceWorkspace .gameToolbar>span:not(.fullscreenError)::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.scenarioWorkspace.resourceWorkspace .gameButton{padding:8px 15px;border:1px solid var(--hair);border-radius:999px;background:var(--glass);color:#cfdeeb;font-size:12.5px;transition:border-color .18s,background .18s,color .18s}
+.scenarioWorkspace.resourceWorkspace .gameButton:hover:not(:disabled){filter:none;border-color:rgba(var(--ag),.55);color:#fff;background:rgba(var(--ag),.12)}
+.scenarioWorkspace.resourceWorkspace .gameButton.primary{border-color:transparent;background:linear-gradient(120deg,var(--a),var(--a2));color:#04141b;font-weight:600}
+.scenarioWorkspace.resourceWorkspace .gameToolbar .fullscreenButton{margin-left:0}
+
+/* ---- launch overlay ---- */
+.launchOverlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;text-align:center;
+  background:radial-gradient(60% 60% at 50% 46%,rgba(var(--ag),.18),rgba(4,7,14,.86) 72%);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.launchCard{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:460px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.launchEyebrow{display:inline-flex;align-items:center;gap:9px;font:600 11px/1 var(--mono);letter-spacing:.28em;color:var(--a)}
+.launchEyebrow i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);animation:blink 1.6s ease-in-out infinite}
+.launchCard h3{margin:0;font-size:clamp(30px,4.4vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(100deg,#fff 25%,var(--a) 70%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.launchCard p{margin:0;color:#9fb2c4;font-size:14px;line-height:1.7}
+.launchButton{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:15px 38px;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(120deg,var(--a),var(--a2));color:#031219;font-size:16px;font-weight:700;letter-spacing:.06em;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 14px 44px -10px rgba(var(--ag),.85);transition:transform .18s,box-shadow .18s}
+.launchButton::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid rgba(var(--ag),.7);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.28,1.7);opacity:0}}
+.launchButton:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 18px 56px -8px rgba(var(--ag),1)}
+.launchButton span{font-size:13px}
+.launchKeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 0;padding:0;list-style:none}
+.launchKeys li{font:500 11.5px/1 var(--mono);color:#b4c6d6;padding:7px 11px;border:1px solid var(--hair);border-radius:8px;background:var(--glass)}
+
+/* ---- readouts ---- */
+.scenarioWorkspace.resourceWorkspace .gameReadout{justify-content:flex-start;gap:10px;font-size:11px;letter-spacing:.12em;color:#7f93a6;text-transform:uppercase}
+.scenarioWorkspace.resourceWorkspace .gameReadout>span{display:flex;flex-direction:column;gap:5px;min-width:96px;padding:9px 14px;border:1px solid var(--hair);border-radius:12px;background:var(--glass)}
+.scenarioWorkspace.resourceWorkspace .gameReadout>span:last-child{margin-left:auto;text-align:right;align-items:flex-end}
+.scenarioWorkspace.resourceWorkspace .gameReadout b{font:600 20px/1 var(--mono);letter-spacing:0;color:var(--a);text-shadow:0 0 16px rgba(var(--ag),.55)}
+
+/* ---- replay / model link panel ---- */
+.scenarioWorkspace.resourceWorkspace .gamePanel>.modelReplay,.scenarioWorkspace.resourceWorkspace .raceReplay{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border-color:var(--hair)}
+.scenarioWorkspace.resourceWorkspace .modelReplay h3,.scenarioWorkspace.resourceWorkspace .raceReplay h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#cfe0ee}
+.scenarioWorkspace.resourceWorkspace .modelReplay h3::before,.scenarioWorkspace.resourceWorkspace .raceReplay h3::before{content:"";flex:none;width:6px;height:14px;border-radius:2px;background:linear-gradient(var(--a),var(--a2));box-shadow:0 0 10px rgba(var(--ag),.8)}
+.scenarioWorkspace.resourceWorkspace .modelReplay label,.scenarioWorkspace.resourceWorkspace .raceReplay label{font-size:12px;color:#8da0b3}
+.scenarioWorkspace.resourceWorkspace .modelReplay select,.scenarioWorkspace.resourceWorkspace .raceReplay select{padding:7px 10px;border:1px solid var(--hair);border-radius:9px;background:#0d1424;color:#e6eef6;font:500 12px var(--mono)}
+.scenarioWorkspace.resourceWorkspace .modelReplay select:focus-visible,.scenarioWorkspace.resourceWorkspace .raceReplay select:focus-visible{outline:2px solid rgba(var(--ag),.7);outline-offset:1px}
+.scenarioWorkspace.resourceWorkspace .modelReplay p,.scenarioWorkspace.resourceWorkspace .raceReplay .raceReplayStatus{font-size:12px;color:#8da0b3}
+.scenarioWorkspace.resourceWorkspace .replayHelp{border-color:var(--hair);color:#8da0b3}
+.replayProgress{height:5px;margin:14px 0 4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.replayProgress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a),var(--a2));box-shadow:0 0 12px rgba(var(--ag),.9);transition:width .5s}
+.scenarioWorkspace.resourceWorkspace .targetGrid span{border:1px solid var(--hair);border-radius:9px;background:var(--glass);font:500 12px var(--mono);transition:background .2s,border-color .2s,box-shadow .2s}
+.scenarioWorkspace.resourceWorkspace .targetGrid [data-active=true]{background:rgba(var(--ag),.2);border-color:rgba(var(--ag),.8);color:#fff;box-shadow:0 0 18px -2px rgba(var(--ag),.7)}
+.scenarioWorkspace.resourceWorkspace .raceReplayResult div{border:1px solid var(--hair);background:var(--glass);border-radius:10px;padding:9px 11px}
+.scenarioWorkspace.resourceWorkspace .raceReplayResult dt{font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:#7f93a6;text-transform:uppercase}
+.scenarioWorkspace.resourceWorkspace .raceReplayResult dd{margin-top:7px;font-size:13px;color:#e6eef6}
+.scenarioWorkspace.resourceWorkspace .raceReplayResult dd[data-match=true]{color:#6ef0be}
+.scenarioWorkspace.resourceWorkspace .raceReplayResult dd[data-match=false]{color:#ff9d8a}
+
+/* ---- maze ---- */
+.scenarioWorkspace.resourceWorkspace .mazeStage{background:radial-gradient(60% 70% at 50% 55%,rgba(var(--ag),.17),transparent 70%),linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px) 0 0/28px 28px,#060913}
+.scenarioWorkspace.resourceWorkspace .maze{width:min(100%,400px);margin-block:14px;border:1px solid rgba(var(--ag),.55);border-radius:14px;background:#050813;box-shadow:0 0 0 5px rgba(var(--ag),.07),0 0 60px -10px rgba(var(--ag),.55),0 24px 50px -20px #000}
+.scenarioWorkspace.resourceWorkspace .maze .wall{background:linear-gradient(145deg,#1d2547,#10162f);box-shadow:inset 0 0 0 1px rgba(var(--ag),.26),inset 0 0 14px rgba(var(--ag),.12)}
+.scenarioWorkspace.resourceWorkspace .maze .path{background:#070b17;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.035)}
+.scenarioWorkspace.resourceWorkspace .mazePlayer{width:46%;height:46%;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 55%,var(--a2));box-shadow:0 0 0 3px rgba(var(--ag),.3),0 0 18px var(--a),0 0 36px rgba(var(--ag),.7);animation:orb 1.8s ease-in-out infinite;z-index:2}
+@keyframes orb{50%{transform:scale(1.14)}}
+.scenarioWorkspace.resourceWorkspace .mazeTrail{width:20%;height:20%;background:rgba(var(--ag),.55);box-shadow:0 0 8px rgba(var(--ag),.8)}
+.scenarioWorkspace.resourceWorkspace .mazeExit{width:46%;height:46%;border:2px solid #ffc873;background:rgba(255,184,92,.16);box-shadow:0 0 18px rgba(255,184,92,.8);animation:exit 2.4s ease-in-out infinite}
+@keyframes exit{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.18)}}
+.scenarioWorkspace.resourceWorkspace .mazeKey{gap:10px}
+.scenarioWorkspace.resourceWorkspace .mazeKey span{padding:6px 12px;border:1px solid var(--hair);border-radius:999px;background:var(--glass);font:500 12px var(--mono);color:var(--a)}
+.scenarioWorkspace.resourceWorkspace .mazeKey span+span{color:#ffc873}
+
+/* ---- speller ---- */
+.scenarioWorkspace.resourceWorkspace .typingStage{background:radial-gradient(60% 55% at 50% 10%,rgba(var(--ag),.17),transparent 70%),linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px) 0 0/28px 28px,#070a14}
+.scenarioWorkspace.resourceWorkspace .wordTarget{gap:clamp(6px,1.4vw,16px);margin-top:18px;font-family:var(--mono);font-weight:700;color:#4b5a70}
+.scenarioWorkspace.resourceWorkspace .wordTarget span{border-bottom:3px solid transparent;transition:color .2s,text-shadow .2s}
+.scenarioWorkspace.resourceWorkspace .wordTarget .next{color:#fff;border-color:var(--a);text-shadow:0 0 18px var(--a);animation:caret 1.1s steps(2,jump-none) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.scenarioWorkspace.resourceWorkspace .wordTarget .correct{color:var(--a);text-shadow:0 0 22px rgba(var(--ag),.7)}
+.scenarioWorkspace.resourceWorkspace .wordTarget .incorrect{color:#ff8a78;border-color:#ff8a78;text-shadow:0 0 16px rgba(255,120,100,.6)}
+.scenarioWorkspace.resourceWorkspace .gamePanel:focus-visible,.scenarioWorkspace.resourceWorkspace .raceCockpit:focus-visible{outline:2px solid rgba(var(--ag),.85);outline-offset:3px}
+.scenarioWorkspace.resourceWorkspace .typedWord{display:inline-block;align-self:center;min-width:120px;margin-top:6px;padding:6px 16px;border:1px solid var(--hair);border-radius:999px;background:var(--glass);font:500 13px var(--mono);letter-spacing:.12em;color:#b4c6d6}
+.scenarioWorkspace.resourceWorkspace .keyDeck{margin-top:26px;padding:16px 2.5%;border:1px solid rgba(var(--ag),.22);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));box-shadow:0 24px 50px -24px #000,0 0 40px -22px rgba(var(--ag),.6)}
+.scenarioWorkspace.resourceWorkspace .keyRow{gap:1.2%;margin:6px 0}
+.scenarioWorkspace.resourceWorkspace .keyRow span{font:600 clamp(12px,1.6vw,17px)/2.5 var(--mono);color:#cddaea;background:linear-gradient(180deg,#1a2136,#0e1425);border:1px solid var(--hair);border-bottom:3px solid #05070e;border-radius:9px;transition:transform .12s,background .12s,box-shadow .12s}
+.scenarioWorkspace.resourceWorkspace .keyRow .current{color:#1c1206;border-color:transparent;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 0 26px rgba(var(--ag),.75);transform:translateY(-2px)}
+
+/* ---- race cockpit ---- */
+.scenarioWorkspace.resourceWorkspace .raceCockpit{grid-template-rows:auto minmax(0,1fr) auto auto}
+.scenarioWorkspace.resourceWorkspace .raceCockpit>.raceModeBar{grid-row:1}
+.scenarioWorkspace.resourceWorkspace .raceCockpit>.raceViewport{grid-row:2}
+.scenarioWorkspace.resourceWorkspace .raceCockpit>.instruments{grid-row:3}
+.scenarioWorkspace.resourceWorkspace .raceCockpit>.gameToolbar{grid-row:4}
+.scenarioWorkspace.resourceWorkspace .raceCockpit>div:not([hidden]):has(>.raceReplay){grid-row:2/4}
+.scenarioWorkspace.resourceWorkspace .raceModeBar{padding:10px 16px;border-bottom:1px solid var(--hair);background:rgba(255,255,255,.02)}
+.scenarioWorkspace.resourceWorkspace .raceModeChoices{padding:4px;border:1px solid var(--hair);border-radius:999px;background:rgba(0,0,0,.35)}
+.scenarioWorkspace.resourceWorkspace .raceModeChoices button{padding:7px 16px;border-radius:999px;font-size:12.5px;color:#9fb2c4;transition:background .18s,color .18s}
+.scenarioWorkspace.resourceWorkspace .raceModeChoices button[aria-pressed=true]{background:linear-gradient(120deg,var(--a),var(--a2));color:#031219;font-weight:700;box-shadow:0 0 18px -2px rgba(var(--ag),.8)}
+.scenarioWorkspace.resourceWorkspace .raceModeShortcut{font:500 11px var(--mono);color:#8da0b3;letter-spacing:.06em}
+.scenarioWorkspace.resourceWorkspace .raceModeShortcut kbd{border-color:var(--hair);border-radius:6px;background:var(--glass);color:var(--a);font-family:var(--mono)}
+.scenarioWorkspace.resourceWorkspace .raceViewport::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 100% at 50% 45%,transparent 55%,rgba(3,6,12,.55)),linear-gradient(rgba(255,255,255,.03) 50%,transparent 0) 0 0/100% 4px}
+.scenarioWorkspace.resourceWorkspace .raceViewport canvas{height:clamp(260px,26vw,380px)}
+.scenarioWorkspace.resourceWorkspace .raceFlag,.scenarioWorkspace.resourceWorkspace .raceNotice{z-index:2;top:14px;padding:7px 13px;border:1px solid rgba(var(--ag),.4);border-radius:999px;background:rgba(5,9,18,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 12px/1 var(--mono);letter-spacing:.1em;color:#e8f4fb}
+.scenarioWorkspace.resourceWorkspace .raceFlag{left:16px;color:var(--a)}.scenarioWorkspace.resourceWorkspace .raceNotice{right:16px;color:#ffc873;border-color:rgba(255,200,115,.45)}
+.scenarioWorkspace.resourceWorkspace .instruments{gap:14px;padding:12px 18px;border-bottom:0;border-top:1px solid var(--hair);background:linear-gradient(180deg,rgba(255,255,255,.035),transparent)}
+.scenarioWorkspace.resourceWorkspace .instruments>div:not(.raceSteering){min-width:84px;padding:6px 12px;text-align:center;border-left:1px solid var(--hair)}
+.scenarioWorkspace.resourceWorkspace .instruments>div:not(.raceSteering) strong{font:700 28px/1.1 var(--mono);color:#fff;text-shadow:0 0 20px rgba(var(--ag),.7)}
+.scenarioWorkspace.resourceWorkspace .instruments>div:not(.raceSteering) small{font:600 10.5px/1.6 var(--mono);letter-spacing:.14em;color:#7f93a6;text-transform:uppercase}
+.scenarioWorkspace.resourceWorkspace .raceSteering{font-size:11px;color:#8da0b3}
+.scenarioWorkspace.resourceWorkspace .raceSteeringMeter{height:6px}
+.scenarioWorkspace.resourceWorkspace .raceSteeringMeter div{background:rgba(255,255,255,.08)}
+.scenarioWorkspace.resourceWorkspace .raceSteeringMeter i{background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 10px rgba(var(--ag),.9)}
+.scenarioWorkspace.resourceWorkspace .raceSteeringKeys button,.scenarioWorkspace.resourceWorkspace .raceLaneStatus span{border-color:var(--hair);border-radius:10px;background:var(--glass);color:#b4c6d6}
+.scenarioWorkspace.resourceWorkspace .raceSteeringKeys [data-active=true],.scenarioWorkspace.resourceWorkspace .raceLaneStatus span[data-selected=true]{background:rgba(var(--ag),.2);border-color:rgba(var(--ag),.8);color:#fff;box-shadow:0 0 18px -4px rgba(var(--ag),.8)}
+
+/* ---- fullscreen: the frame becomes the whole screen ---- */
+.scenarioWorkspace.resourceWorkspace .gamePanel:fullscreen,.scenarioWorkspace.resourceWorkspace .raceCockpit:fullscreen{border-radius:0;border:0;box-shadow:none}
+.scenarioWorkspace.resourceWorkspace .gamePanel:fullscreen::before,.scenarioWorkspace.resourceWorkspace .raceCockpit:fullscreen::before{display:none}
+.scenarioWorkspace.resourceWorkspace .raceCockpit:fullscreen{grid-template-rows:auto minmax(200px,1fr) auto auto}
+.scenarioWorkspace.resourceWorkspace .gamePanel:fullscreen{grid-template-rows:minmax(0,1fr) auto}
+
+/* ---- tablet / phone ---- */
+@media(max-width:1050px){
+  .scenarioTagline{display:none}
+  .scenarioCard{grid-template-areas:"icon name code" "meta meta meta"}
+}
+@media(max-width:800px){
+  .scenarioWorkspace.resourceWorkspace{display:block}
+  .scenarioWorkspace.resourceWorkspace>.resourceTabs{margin:12px 0}
+  .scenarioHub{display:flex;gap:10px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px;scroll-padding-inline:16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .scenarioHub::-webkit-scrollbar{display:none}
+  .scenarioCard{flex:0 0 72%;scroll-snap-align:start}
+  .scenarioWorkspace.resourceWorkspace .resourceIntro h2{font-size:21px}
+  .scenarioWorkspace.resourceWorkspace .gamePanel>.gameToolbar,.scenarioWorkspace.resourceWorkspace .raceCockpit>.gameToolbar{order:9}
+  .scenarioWorkspace.resourceWorkspace .raceCockpit>.raceModeBar{order:-2}
+  .scenarioWorkspace.resourceWorkspace .gamePanel>.stageSlot{min-height:420px}
+  .scenarioWorkspace.resourceWorkspace .gameReadout>span{min-width:0;padding:8px 11px}
+  .scenarioWorkspace.resourceWorkspace .instruments>div:not(.raceSteering){min-width:0;flex:1}
+  .scenarioWorkspace.resourceWorkspace .instruments>div:not(.raceSteering) strong{font-size:22px}
+  .scenarioWorkspace.resourceWorkspace .raceViewport canvas{height:clamp(220px,58vw,320px)}
+  .launchCard h3{font-size:30px}
+  .launchButton{padding:13px 30px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .scenarioWorkspace.resourceWorkspace *,.scenarioWorkspace.resourceWorkspace *::before,.scenarioWorkspace.resourceWorkspace *::after{animation:none!important;transition:none!important}
+}

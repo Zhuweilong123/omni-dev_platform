@@ -1,0 +1,59 @@
+﻿[
+  {
+    "id": "maze",
+    "tab": "applications",
+    "title": "四向迷宫",
+    "description": "循着自己的移动轨迹找到出口，逐步挑战三张更大的迷宫。关联左右顶叶，突出空间注意与方向选择。",
+    "regions": [
+      "left-parietal",
+      "right-parietal"
+    ],
+    "meta": "方向键上下左右移动",
+    "source": "空间导航",
+    "links": []
+  },
+  {
+    "id": "race",
+    "tab": "applications",
+    "title": "赛道小车",
+    "description": "车辆自动向前行驶。沿山路过弯、避开路锥，完成一圈后继续下一圈。关联左右额叶运动区，突出左右手转向动作的计划与执行。",
+    "regions": [
+      "left-frontal",
+      "right-frontal"
+    ],
+    "meta": "Q 切换按键控制和脑控模式。按键模式下 ← → 转向，↑ ↓ 调速。",
+    "source": "运动控制",
+    "links": []
+  },
+  {
+    "id": "speller",
+    "tab": "applications",
+    "title": "虚拟键盘打字",
+    "description": "在屏幕键盘上依次拼出 ATLAS、NEURAL 和 INTERFACE，观察逐字反馈并修正错键。关联左右枕叶，便于后续接入基于视觉目标选择的拼写解码器。",
+    "regions": [
+      "left-occipital",
+      "right-occipital"
+    ],
+    "meta": "方向键选字，回车确认，退格删除；也可直接按字母键",
+    "source": "视觉选择",
+    "links": []
+  },
+  {
+    "id": "visual-demo",
+    "tab": "applications",
+    "title": "视觉节律识别",
+    "description": "下载关联样例，读取 O1、Oz、O2 三列，按模型规格计算频谱。用预期峰值 10 Hz 检查处理结果。",
+    "regions": [
+      "left-occipital",
+      "right-occipital"
+    ],
+    "meta": "离线示例 / 视觉范式",
+    "source": "项目示例流程",
+    "links": [
+      "visual-signal",
+      "spectral-baseline"
+    ]
+  }
+]
+
+

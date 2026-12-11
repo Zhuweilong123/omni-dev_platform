@@ -1,0 +1,443 @@
+[
+  {
+    "id": "bciciv2a",
+    "title": "BCI Competition IV-2a / BNCI2014-001",
+    "subject": "S01",
+    "method": "fbcsp_lda_k48",
+    "accuracy": 62.5,
+    "trials": [
+      {
+        "number": 1,
+        "trialId": 1,
+        "actual": "left",
+        "predicted": "left",
+        "actualClass": "left_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.9423410768424568,
+        "probabilities": {
+          "left_hand": 0.9423410768424568,
+          "right_hand": 4.6759690466553044e-05,
+          "feet": 0.0499634840423739,
+          "tongue": 0.0076486794247029085
+        }
+      },
+      {
+        "number": 2,
+        "trialId": 2,
+        "actual": "right",
+        "predicted": "down",
+        "actualClass": "right_hand",
+        "predictedClass": "tongue",
+        "probability": 0.8672805625967028,
+        "probabilities": {
+          "left_hand": 3.0270733736027124e-07,
+          "right_hand": 0.08987956460904227,
+          "feet": 0.04283957008691767,
+          "tongue": 0.8672805625967028
+        }
+      },
+      {
+        "number": 3,
+        "trialId": 3,
+        "actual": "right",
+        "predicted": "left",
+        "actualClass": "right_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.7571290161362039,
+        "probabilities": {
+          "left_hand": 0.7571290161362039,
+          "right_hand": 0.2375275623674421,
+          "feet": 0.0052760825720944895,
+          "tongue": 6.733892425961739e-05
+        }
+      },
+      {
+        "number": 4,
+        "trialId": 4,
+        "actual": "left",
+        "predicted": "left",
+        "actualClass": "left_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.9997792299754433,
+        "probabilities": {
+          "left_hand": 0.9997792299754433,
+          "right_hand": 5.204942853529769e-11,
+          "feet": 2.5938437287123285e-05,
+          "tongue": 0.00019483153521998445
+        }
+      },
+      {
+        "number": 5,
+        "trialId": 8,
+        "actual": "up",
+        "predicted": "down",
+        "actualClass": "feet",
+        "predictedClass": "tongue",
+        "probability": 0.9680712513149199,
+        "probabilities": {
+          "left_hand": 6.154481039167647e-09,
+          "right_hand": 3.711181562814834e-07,
+          "feet": 0.03192837141244275,
+          "tongue": 0.9680712513149199
+        }
+      },
+      {
+        "number": 6,
+        "trialId": 10,
+        "actual": "down",
+        "predicted": "down",
+        "actualClass": "tongue",
+        "predictedClass": "tongue",
+        "probability": 0.999986697491495,
+        "probabilities": {
+          "left_hand": 3.822316501383107e-15,
+          "right_hand": 3.544306312253854e-14,
+          "feet": 1.3302508465808351e-05,
+          "tongue": 0.999986697491495
+        }
+      },
+      {
+        "number": 7,
+        "trialId": 12,
+        "actual": "up",
+        "predicted": "up",
+        "actualClass": "feet",
+        "predictedClass": "feet",
+        "probability": 0.9995993025154395,
+        "probabilities": {
+          "left_hand": 6.504360536426783e-09,
+          "right_hand": 1.3017456822634492e-14,
+          "feet": 0.9995993025154395,
+          "tongue": 0.00040069098018688385
+        }
+      },
+      {
+        "number": 8,
+        "trialId": 15,
+        "actual": "down",
+        "predicted": "down",
+        "actualClass": "tongue",
+        "predictedClass": "tongue",
+        "probability": 0.9123411387733292,
+        "probabilities": {
+          "left_hand": 3.179937294657225e-08,
+          "right_hand": 3.6256472097528216e-07,
+          "feet": 0.08765846686257674,
+          "tongue": 0.9123411387733292
+        }
+      }
+    ]
+  },
+  {
+    "id": "bciciv2b",
+    "title": "BCI Competition IV-2b / BNCI2014-004",
+    "subject": "S01",
+    "method": "single_csp_lda",
+    "accuracy": 50.0,
+    "trials": [
+      {
+        "number": 1,
+        "trialId": 1,
+        "actual": "right",
+        "predicted": "left",
+        "actualClass": "right_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.774110686867651,
+        "probabilities": {
+          "left_hand": 0.774110686867651,
+          "right_hand": 0.22588931313234895
+        }
+      },
+      {
+        "number": 2,
+        "trialId": 2,
+        "actual": "left",
+        "predicted": "left",
+        "actualClass": "left_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.8707318947423184,
+        "probabilities": {
+          "left_hand": 0.8707318947423184,
+          "right_hand": 0.12926810525768168
+        }
+      },
+      {
+        "number": 3,
+        "trialId": 6,
+        "actual": "left",
+        "predicted": "left",
+        "actualClass": "left_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.8565646434219227,
+        "probabilities": {
+          "left_hand": 0.8565646434219227,
+          "right_hand": 0.14343535657807732
+        }
+      },
+      {
+        "number": 4,
+        "trialId": 11,
+        "actual": "right",
+        "predicted": "left",
+        "actualClass": "right_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.6828447035612959,
+        "probabilities": {
+          "left_hand": 0.6828447035612959,
+          "right_hand": 0.3171552964387041
+        }
+      }
+    ]
+  },
+  {
+    "id": "bciciii4a",
+    "title": "BCI Competition III-IVa / BNCI2003-004",
+    "subject": "S01",
+    "method": "single_csp_lda",
+    "accuracy": 100.0,
+    "trials": [
+      {
+        "number": 1,
+        "trialId": 1,
+        "actual": "right",
+        "predicted": "right",
+        "actualClass": "right_hand",
+        "predictedClass": "right_hand",
+        "probability": 0.8576788426984812,
+        "probabilities": {
+          "right_hand": 0.8576788426984812,
+          "foot": 0.1423211573015189
+        }
+      },
+      {
+        "number": 2,
+        "trialId": 2,
+        "actual": "right",
+        "predicted": "right",
+        "actualClass": "right_hand",
+        "predictedClass": "right_hand",
+        "probability": 0.9242301025242854,
+        "probabilities": {
+          "right_hand": 0.9242301025242854,
+          "foot": 0.07576989747571461
+        }
+      },
+      {
+        "number": 3,
+        "trialId": 5,
+        "actual": "up",
+        "predicted": "up",
+        "actualClass": "foot",
+        "predictedClass": "foot",
+        "probability": 0.9747801885075263,
+        "probabilities": {
+          "right_hand": 0.025219811492473654,
+          "foot": 0.9747801885075263
+        }
+      },
+      {
+        "number": 4,
+        "trialId": 9,
+        "actual": "up",
+        "predicted": "up",
+        "actualClass": "foot",
+        "predictedClass": "foot",
+        "probability": 0.9955661241637889,
+        "probabilities": {
+          "right_hand": 0.004433875836211132,
+          "foot": 0.9955661241637889
+        }
+      }
+    ]
+  },
+  {
+    "id": "bciciii3a",
+    "title": "BCI Competition III-IIIa",
+    "subject": "S01",
+    "method": "single_csp_lda",
+    "accuracy": 100.0,
+    "trials": [
+      {
+        "number": 1,
+        "trialId": 2,
+        "actual": "up",
+        "predicted": "up",
+        "actualClass": "foot",
+        "predictedClass": "foot",
+        "probability": 0.9999999950542251,
+        "probabilities": {
+          "left_hand": 6.169481922538547e-15,
+          "right_hand": 8.071687971994212e-17,
+          "foot": 0.9999999950542251,
+          "tongue": 4.9457687090395e-09
+        }
+      },
+      {
+        "number": 2,
+        "trialId": 3,
+        "actual": "down",
+        "predicted": "down",
+        "actualClass": "tongue",
+        "predictedClass": "tongue",
+        "probability": 0.9360331442989646,
+        "probabilities": {
+          "left_hand": 1.5927984114703702e-06,
+          "right_hand": 8.512589935005645e-07,
+          "foot": 0.06396441164363043,
+          "tongue": 0.9360331442989646
+        }
+      },
+      {
+        "number": 3,
+        "trialId": 4,
+        "actual": "down",
+        "predicted": "down",
+        "actualClass": "tongue",
+        "predictedClass": "tongue",
+        "probability": 0.9993545105331423,
+        "probabilities": {
+          "left_hand": 7.857348776518053e-10,
+          "right_hand": 4.3450309516498664e-11,
+          "foot": 0.000645488637672627,
+          "tongue": 0.9993545105331423
+        }
+      },
+      {
+        "number": 4,
+        "trialId": 5,
+        "actual": "right",
+        "predicted": "right",
+        "actualClass": "right_hand",
+        "predictedClass": "right_hand",
+        "probability": 0.7180342846041569,
+        "probabilities": {
+          "left_hand": 0.2819656891921874,
+          "right_hand": 0.7180342846041569,
+          "foot": 6.304890417150486e-10,
+          "tongue": 2.5573166554113674e-08
+        }
+      },
+      {
+        "number": 5,
+        "trialId": 6,
+        "actual": "right",
+        "predicted": "right",
+        "actualClass": "right_hand",
+        "predictedClass": "right_hand",
+        "probability": 0.9999998610909484,
+        "probabilities": {
+          "left_hand": 1.3890897775512276e-07,
+          "right_hand": 0.9999998610909484,
+          "foot": 9.924366337544378e-16,
+          "tongue": 7.308198293870776e-14
+        }
+      },
+      {
+        "number": 6,
+        "trialId": 8,
+        "actual": "left",
+        "predicted": "left",
+        "actualClass": "left_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.9340288341089159,
+        "probabilities": {
+          "left_hand": 0.9340288341089159,
+          "right_hand": 0.06586930676826229,
+          "foot": 3.6980365266725487e-07,
+          "tongue": 0.00010148931916903737
+        }
+      },
+      {
+        "number": 7,
+        "trialId": 10,
+        "actual": "left",
+        "predicted": "left",
+        "actualClass": "left_hand",
+        "predictedClass": "left_hand",
+        "probability": 0.9999999858702939,
+        "probabilities": {
+          "left_hand": 0.9999999858702939,
+          "right_hand": 2.1330376370149066e-15,
+          "foot": 1.3936280740719891e-08,
+          "tongue": 1.934229588121759e-10
+        }
+      },
+      {
+        "number": 8,
+        "trialId": 15,
+        "actual": "up",
+        "predicted": "up",
+        "actualClass": "foot",
+        "predictedClass": "foot",
+        "probability": 0.9998798783976218,
+        "probabilities": {
+          "left_hand": 8.258799961537281e-15,
+          "right_hand": 4.301117460994937e-16,
+          "foot": 0.9998798783976218,
+          "tongue": 0.0001201216023694724
+        }
+      }
+    ]
+  },
+  {
+    "id": "bnci2015001",
+    "title": "BNCI2015-001",
+    "subject": "S01",
+    "method": "fbcsp_lda_k24",
+    "accuracy": 75.0,
+    "trials": [
+      {
+        "number": 1,
+        "trialId": 1,
+        "actual": "right",
+        "predicted": "right",
+        "actualClass": "right_hand",
+        "predictedClass": "right_hand",
+        "probability": 0.9999999999885525,
+        "probabilities": {
+          "right_hand": 0.9999999999885525,
+          "feet": 1.1447531056150614e-11
+        }
+      },
+      {
+        "number": 2,
+        "trialId": 2,
+        "actual": "right",
+        "predicted": "up",
+        "actualClass": "right_hand",
+        "predictedClass": "feet",
+        "probability": 0.961192204562683,
+        "probabilities": {
+          "right_hand": 0.03880779543731705,
+          "feet": 0.961192204562683
+        }
+      },
+      {
+        "number": 3,
+        "trialId": 3,
+        "actual": "up",
+        "predicted": "up",
+        "actualClass": "feet",
+        "predictedClass": "feet",
+        "probability": 0.9999999999999944,
+        "probabilities": {
+          "right_hand": 5.551115123125783e-15,
+          "feet": 0.9999999999999944
+        }
+      },
+      {
+        "number": 4,
+        "trialId": 5,
+        "actual": "up",
+        "predicted": "up",
+        "actualClass": "feet",
+        "predictedClass": "feet",
+        "probability": 0.9999999999989024,
+        "probabilities": {
+          "right_hand": 1.0975664821444298e-12,
+          "feet": 0.9999999999989024
+        }
+      }
+    ]
+  }
+]

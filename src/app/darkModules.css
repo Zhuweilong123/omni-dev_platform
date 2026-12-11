@@ -1,0 +1,125 @@
+.guideBook{--paper:#090e17;--accent:#99d6ee;--rule:#2b394b;background:#090e17;color:#e5eef8;color-scheme:dark}.guideBook p,.guidePanel dd{color:#b3c1d0}.guideBook small{color:#91aabf}.guideLayout nav a{color:#a9bbcb}.guideLayout nav a[aria-current]{background:#213349;color:#e6f7ff}.guidePanel{background:#111a27;border-color:#29384a}.guideBook button,.guideChoices button{background:#172334;border-color:#36485c;color:#d6e5f1}.guideBook button[aria-pressed=true],.guideBook button.guidePrimary{background:#31758d;border-color:#60b7cc;color:white}.guideBook :is(.brainRegionInfo,.brainStage,.brainSteps button,.brainAnswer,.beginnerConcepts>div,.beginnerNext a,.deviceHighlights>div,.deviceConnection li){background:#192638;border-color:#304158;color:#e1ecf6}.guideBook :is(.brainLocation,.brainNote,.brainFine,.brainWaveLab figcaption,.beginnerNext span,.deviceHighlights span,.deviceFootnote,.deviceConnection span,.deviceProduct figcaption){color:#a8b9ca}.guideBook :is(.deviceHighlights strong,.deviceRate select){color:#e5f1fb}.guideBook :is(.signalPlot svg,.brainWaveLab svg){background:#101c2b;border-color:#34465b}.guideBook :is(.signalPlot svg text,.brainWaveLab svg text,.brainDiagram .brainOrientation){fill:#b4c7d9}.guideBook .brainParcel text{fill:#1c2936}.guideBook .brainParcel.isSelected path{stroke:#d7f7ff}.guideBook :is(.beginnerNotice,.beginnerIntro){background:#192638;color:#bcd0df}.guideBook .beginnerMilestones>div{border-color:#394c60}.guideBook .beginnerMilestones .done{background:#1d3a36;border-color:#47796a}.guideBook .beginnerMilestones .done b{color:#8de0bf}.guideBook .beginnerSpectrum strong,.guideBook .brainWaveLab output{color:#8ed8ee}.guideBook :is(.deviceRate select,input,select,textarea){background-color:#172334;color:#e6eff7;border-color:#405267}.guideBook :is(.brainStoryStepDetail,.brainIntro,.brainQuiz fieldset p){color:#b8cbd9}.guideBook .brainSteps button[aria-current=step]{background:#284458;border-color:#6cb6cb}.guideBook .deviceTrack{background:#39495a}.guideBook .deviceChannelBars button[aria-pressed=true] .deviceTrack i{background:#a5efff}
+.forumPage{--forumInk:#e1eaf4;--forumMuted:#a8b9c9;--forumPurple:#91d5eb;--forumLine:#29394c;background:#090e17;color:var(--forumInk);color-scheme:dark}.forumPage :is(.forumHero,.forumFeed,.forumResources section,.forumEditor,.forumArticle,.forumReplies,.forumReplyForm,.forumTopicList>article,.forumReplies>article){background:#111a27;border-color:#29394c;color:#e1eaf4}.forumPage .forumHero{background:radial-gradient(ellipse at 85% 50%,#253d59,transparent 65%),#111a27}.forumPage :is(button,input:not([type=checkbox]),textarea,select){background:#192638;border-color:#394e62;color:#e4eff7}.forumPage :is(.forumSidebar>button.active,.forumRefresh,.forumResources .forumWelcome,.forumTag,.forumAvatar){background:#253a4e;color:#c5eaff}.forumPage :is(.forumTopicList article:hover){background:#192638}.forumPage :is(.forumHero p,.forumProse,.forumPage form label,.forumBreadcrumb a:last-child){color:#b9cad9}.forumPage .forumPrimary{background:#326f87;border-color:#4c94a8;color:white}.forumPage .forumTopicList>article,.forumPage .forumReplies>article,.forumPage .forumArticle{background:#111a27;border-color:#29394c}.forumPage .forumArtNode{fill:#16293a;stroke:#87c2d6}
+.guideBook.brainGuidePage{background:#000}.guideBook.brainGuidePage .brainStage{background:transparent}
+
+/* Shared visual hierarchy for the developer guide and community. */
+.guideBook[data-chapter=brain] { --section-accent: #76bcff; }
+.guideBook[data-chapter=start] { --section-accent: #58e0c4; }
+.guideBook[data-chapter=devices] { --section-accent: #ffb365; }
+.guideBook:not(.paradigmGuidePage) {
+ --accent: var(--section-accent);
+ --paper: #000;
+ --rule: #ffffff30;
+ background: #000;
+ color: #f5f7fb;
+}
+.guideBook:not(.paradigmGuidePage) .guideBody>h1 {
+ font-size: clamp(36px,4.6vw,64px);
+ font-weight: 500;
+ letter-spacing: -.04em;
+ line-height: 1.18;
+}
+.guideBook:not(.paradigmGuidePage) .guideLead { max-width: 680px; line-height: 1.9; margin: 24px 0 44px; }
+.guideBook:not(.paradigmGuidePage) .guidePanel {
+ background: #000;
+ border: 0;
+ border-top: 1px solid #ffffff30;
+ border-radius: 0;
+ padding: 32px 0;
+ margin: 36px 0;
+}
+.guideBook:not(.paradigmGuidePage) :is(.guidePanel h2,.brainSectionHeading h2) { font-weight: 500; letter-spacing: -.025em; }
+.guideBook:not(.paradigmGuidePage) :is(p,.guidePanel dd) { color: #c5cfdb; }
+.guideBook:not(.paradigmGuidePage) :is(button,input,select,textarea) { background-color: #0b0e13; color: #edf3fa; border-color: #576476; }
+.guideBook:not(.paradigmGuidePage) button[aria-pressed=true],
+.guideBook:not(.paradigmGuidePage) button.guidePrimary { background: var(--section-accent); border-color: var(--section-accent); color: #080b10; }
+.guideBook:not(.paradigmGuidePage) :focus-visible { outline: 2px solid var(--section-accent); outline-offset: 4px; }
+.guideBook:not(.paradigmGuidePage) .guideLayout nav a[aria-current] { background: #0b0e13; color: var(--section-accent); box-shadow: inset 0 -2px var(--section-accent); }
+.guideBook:not(.paradigmGuidePage) :is(.deviceHighlights>div,.deviceConnection li,.beginnerConcepts>div,.beginnerNext a) {
+ background: #0b0e13;
+ border: 1px solid #ffffff30;
+ border-radius: 12px;
+ padding: 20px;
+ color: #edf3fa;
+}
+.guideBook[data-chapter=devices] .deviceHighlights strong { color: var(--section-accent); }
+.guideBook[data-chapter=devices] .deviceTrack { background: #ffffff20; }
+.guideBook[data-chapter=devices] .deviceChannelBars button[aria-pressed=true] .deviceTrack i { background: var(--section-accent); }
+.guideBook[data-chapter=start] :is(input[type=range],input[type=checkbox]) { accent-color: var(--section-accent); }
+.guideBook[data-chapter=start] :is(.labControl output,.labProbe output,.beginnerSpectrum strong) { color: var(--section-accent); }
+.guideBook[data-chapter=start] .labStudioNav path { stroke: var(--section-accent); }
+.guideBook[data-chapter=start] .labElectrodes button[aria-pressed=true] { color: var(--section-accent); background: #000; }
+.guideBook[data-chapter=start] .labElectrodes button[aria-pressed=true] i { background: var(--section-accent); border-color: var(--section-accent); box-shadow: 0 0 14px #58e0c433; }
+.guideBook[data-chapter=brain] :is(.brainCommandConsole,.brainScenarioDetail) { background: #000; }
+.guideBook[data-chapter=brain] :is(.brainConsoleBar h1 span,.brainConsoleBar>span) { color: var(--section-accent); }
+
+.forumPage {
+ --forumInk: #f5f7fb;
+ --forumMuted: #b7c3d2;
+ --forumPurple: #bba2ff;
+ --forumLine: #ffffff30;
+ background: #000;
+ color: var(--forumInk);
+}
+.forumPage .forumHero {
+ background: radial-gradient(ellipse at 90% 40%,#bba2ff12,transparent 50%),#000;
+ border: 0;
+ border-bottom: 1px solid var(--forumLine);
+ border-radius: 0;
+ padding: 48px 0 56px;
+ margin-bottom: 38px;
+}
+.forumPage :is(.forumHero h1,.forumEditor h1) { font-size: clamp(34px,4.6vw,64px); line-height: 1.2; font-weight: 500; letter-spacing: -.04em; }
+.forumPage :is(.forumFeed,.forumResources section,.forumEditor,.forumArticle,.forumReplies,.forumReplyForm) {
+ background: #000;
+ border-color: var(--forumLine);
+ box-shadow: none;
+}
+.forumPage .forumFeed { border: 0; }
+.forumPage .forumTopicList>article {
+ --topic-accent: #bba2ff;
+ background: #080b10;
+ border: 1px solid #ffffff26;
+ border-radius: 12px;
+ padding: 24px;
+ margin-bottom: 14px;
+}
+.forumPage .forumTopicList>article[data-category=acquisition] { --topic-accent: #58e0c4; }
+.forumPage .forumTopicList>article[data-category=models] { --topic-accent: #76bcff; }
+.forumPage .forumTopicList>article[data-category=hardware] { --topic-accent: #ffb365; }
+.forumPage .forumTopicList>article[data-category=applications] { --topic-accent: #f398bd; }
+.forumPage .forumTopicList>article:hover { background: #0e1118; border-color: var(--topic-accent); }
+.forumPage .forumTag { background: transparent; color: var(--topic-accent,#bba2ff); padding-left: 0; }
+.forumPage .forumTopicList h3 { font-size: 21px; line-height: 1.5; font-weight: 550; }
+.forumPage :is(p,.forumProse,.forumFine,.forumTopicList article p) { color: #c5cfdb; }
+.forumPage :is(input,select,textarea,button) { background: #0b0e13; color: #edf3fa; border-color: #576476; }
+.forumPage .forumPrimary { background: #bba2ff; color: #100b1c; border-color: #bba2ff; border-radius: 24px; font-weight: 650; }
+.forumPage .forumPrimary:hover { background: #fff; border-color: #fff; color: #100b1c; }
+.forumPage .forumSidebar>button.active { background: #1c152c; color: #d3c2ff; border-color: #bba2ff; }
+.forumPage .forumResources .forumWelcome { background: #100d17; border-color: #ffffff30; color: #fff; }
+.forumPage .forumAvatar { background: #20182e; color: #d3c2ff; }
+.forumPage .forumArtNode { fill: #100d17; stroke: #bba2ff; }
+.forumPage .forumReplies>article { background: #080b10; border-color: #ffffff30; }
+.forumPage :focus-visible { outline: 2px solid #d3c2ff; outline-offset: 4px; }
+.forumPage button:disabled { opacity: .45; cursor: default; }
+@media(max-width:700px) {
+ .forumPage .forumHero { padding: 28px 0 36px; }
+ .forumPage .forumTopicList>article { padding: 18px; }
+ .guideBook:not(.paradigmGuidePage) .guidePanel { margin: 26px 0; padding: 24px 0; }
+}
+
+.guideBook:not(.paradigmGuidePage) button[aria-pressed=true],
+.guideBook:not(.paradigmGuidePage) button.guidePrimary {
+ background: #0b0e13;
+ border-color: #ffffff70;
+ color: var(--section-accent);
+ box-shadow: inset 0 -2px var(--section-accent);
+}
+.forumPage.forumPage .forumHero { background: #000; }
+.forumPage.forumPage :is(.forumNotice,.forumEmpty,.forumLoading) { background: #0b0e13; color: #edf3fa; border: 1px solid #ffffff30; border-radius: 12px; }
+.forumPage.forumPage :is(button,input,select,textarea) { background: #0b0e13; color: #e7edf6; border-color: #576476; }
+.forumPage.forumPage .forumSidebar>button { background: #000; color: #c5cfdb; border-color: transparent; border-radius: 0; }
+.forumPage.forumPage .forumSidebar>button.active { background: #0b0e13; color: #bba2ff; box-shadow: inset 2px 0 #bba2ff; }
+.forumPage.forumPage .forumPrimary { background: #f5f7fb; color: #080b10; border-color: #f5f7fb; box-shadow: none; }
+.forumPage.forumPage .forumPrimary:hover { background: #dce5ef; color: #000; }
+.forumPage.forumPage .forumRefresh { background: transparent; color: #bba2ff; border-color: #ffffff40; }

@@ -1,0 +1,19 @@
+﻿Anatomical model source
+OpenNeuro ds006128, snapshot 1.0.11, subject sub-01.
+https://doi.org/10.18112/openneuro.ds006128.v1.0.11
+Source data license: CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source checksums and download URLs: anatomy-provenance.json.
+Source manifest and lobe grouping reference:
+https://github.com/StarKnightt/brain-explorer/blob/master/public/models/brain-atlas.provenance.json
+
+Local modifications: cortical surfaces decimated with topology preservation;
+Desikan-Killiany labels grouped into four navigation lobes per hemisphere.
+Prefrontal labels are included in frontal; insula is grouped with temporal;
+cingulate labels follow the recorded navigation grouping. Unlabeled medial
+vertices use nearest annotated vertices. These groups are not a clinical atlas.
+Cerebellum uses aseg labels 7, 8, 46, 47; brainstem uses label 16.
+All structures use the same subject and FreeSurfer surface RAS coordinates.
+Subcortical surfaces are smoothed isosurfaces, not folia-level models.
+Generator: tools/build_anatomical_atlas.py.

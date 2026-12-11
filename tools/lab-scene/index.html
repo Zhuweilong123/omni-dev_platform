@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>受控实验室采集 · 动画源文件</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100%;max-width:1280px;margin:auto}</style>
+<canvas width="1280" height="720" aria-label="受控实验室采集场景动画"></canvas>
+<script>
+// Deterministic frames: drawLab(seconds). Browser export uses this same source.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const C={bg:'#000000',ink:'#d7eff3',muted:'#8fa9b1',line:'#43606a',cyan:'#72dce8',gold:'#edc487'};
+const phases=['稳定环境','任务与脑电','辅助观测','数据与事件'];
+const captions=['参与者区与观察控制区分离，保持声光稳定','任务屏呈现提示，脑电沿独立通路连续记录','按研究需要增加眼动、肌电、摄像与光电检测','保留原始数据与事件，检查时间对齐'];
+function line(points,color=C.line,width=2){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
+function curve(points,color=C.ink,width=2){ctx.beginPath();ctx.moveTo(...points[0]);ctx.bezierCurveTo(...points[1],...points[2],...points[3]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function circle(x,y,r,color=C.ink,fill=false){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx[fill?'fillStyle':'strokeStyle']=color;fill?ctx.fill():ctx.stroke()}
+function rect(x,y,w,h,color=C.line){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.strokeRect(x,y,w,h)}
+function text(s,x,y,size=20,color=C.muted,align='left'){ctx.font=`${size>=32?600:400} ${size}px "Microsoft YaHei",sans-serif`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y)}
+function wave(x,y,w,t,color=C.cyan,amp=9){line(Array.from({length:w/2+1},(_,i)=>[x+i*2,y+amp*(Math.sin(i*.31+t*3)*.65+Math.sin(i*.71+t)*.25)]),color,1.6)}
+function flow(points,t,color=C.gold){line(points,color,1.5);const lens=points.slice(1).map((p,i)=>Math.hypot(p[0]-points[i][0],p[1]-points[i][1]));const total=lens.reduce((a,b)=>a+b,0);for(let n=0;n<3;n++){let d=((t*.20+n/3)%1)*total;for(let i=0;i<lens.length;i++){if(d<=lens[i]){const a=points[i],b=points[i+1],p=d/lens[i];circle(a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p,3,color,true);break}d-=lens[i]}}}
+function person(x,y,scale=1,cap=false){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);circle(0,0,23);curve([[-8,24],[-25,46],[-18,86],[4,105]]);line([[12,25],[23,60],[65,65]],C.ink);line([[4,105],[54,105],[77,158],[101,158]],C.ink);line([[-25,66],[-25,114],[23,114]],C.line,3);line([[-12,115],[-12,157],[-34,157]],C.line);if(cap){ctx.beginPath();ctx.ellipse(0,-3,25,23,0,Math.PI,2*Math.PI);ctx.strokeStyle=C.cyan;ctx.stroke();for(const [a,b]of[[-19,-17],[0,-26],[18,-17]])circle(a,b,3,C.cyan,true);line([[17,-18],[28,-6],[28,15]],C.cyan)}ctx.restore()}
+function drawLab(t){
+ const phase=Math.min(3,Math.floor(t/4));ctx.globalAlpha=1;ctx.fillStyle=C.bg;ctx.fillRect(0,0,1280,720);
+ text('ACQUISITION / LAB',60,48,16,C.cyan);text('受控实验室采集',60,103,40,C.ink);text('场景示意 · 非实时设备状态',1220,48,16,C.muted,'right');
+ // A continuous scene: restrained room lines, no enclosing card frame.
+ ctx.globalAlpha=Math.min(1,.3+t/1.2);
+ line([[60,490],[120,530],[1205,530]],C.line,1);line([[60,490],[60,187],[1205,187]],C.line,1);
+ line([[700,187],[700,487]],C.line,1);rect(722,230,145,115);line([[734,287],[855,287]],C.line,1);
+ text('参与者区',85,223,18,C.muted);text('观察控制区',945,223,18,C.muted);
+ person(260,328,1,true);
+ // Task desk and screen.
+ line([[345,405],[537,405],[552,415],[355,415],[345,405]],C.ink);line([[357,415],[357,494]],C.line);line([[530,415],[530,494]],C.line);
+ rect(407,286,116,88,phase===1?C.cyan:C.ink);line([[465,374],[465,399],[440,399],[488,399]],C.ink);
+ line([[456,329],[476,329]],phase===1?C.gold:C.ink);line([[466,319],[466,339]],phase===1?C.gold:C.ink);
+ text('任务屏',466,268,18,C.ink,'center');
+ // EEG amplifier, dedicated signal path.
+ rect(565,424,89,45,phase===1?C.cyan:C.line);text('EEG',610,454,18,C.cyan,'center');text('脑电放大器',610,499,16,C.muted,'center');
+ curve([[279,313],[323,299],[315,452],[565,445]],phase>=1?C.cyan:C.line,1.6);
+ text('脑电帽',239,279,18,C.cyan,'center');line([[240,286],[249,301]],C.line,1);
+ // Observer at a separate recording workstation.
+ line([[919,410],[1190,410]],C.ink);line([[930,410],[930,500]],C.line);line([[1180,410],[1180,500]],C.line);
+ rect(1015,285,153,99,C.ink);line([[1090,384],[1090,407]],C.ink);
+ wave(1025,311,131,t,C.cyan,8);wave(1025,337,131,t+2,C.cyan,6);line([[1027,363],[1155,363]],C.line,1);
+ for(let i=0;i<5;i++)line([[1037+i*26,358],[1037+i*26,368]],C.gold,2);
+ person(922,339,.8);text('采集与监测',1090,266,18,C.ink,'center');
+ if(phase>=1)flow([[654,445],[676,445],[676,514],[1202,514],[1202,380],[1171,380]],t,C.cyan);
+ // Optional sensors remain visually distinct from the core EEG path.
+ ctx.globalAlpha=phase===2?1:.48;
+ rect(406,381,116,10,C.gold);text('眼动 · 可选',545,377,16,C.gold);line([[535,381],[522,385]],C.gold,1);
+ rect(509,288,10,12,C.gold);text('光电检测 · 可选',552,290,16,C.gold);line([[546,295],[523,295]],C.gold,1);
+ rect(136,337,48,30,C.ink);line([[184,342],[195,337],[195,365],[184,360]],C.ink);line([[160,367],[160,443],[139,479],[160,443],[182,479]],C.line);
+ text('摄像 · 可选',159,315,16,C.gold,'center');
+ circle(317,390,4,C.gold,true);curve([[317,390],[328,450],[395,452],[425,475]],C.gold,1);text('肌电 · 可选',425,494,16,C.gold);
+ ctx.globalAlpha=1;
+ // Never imply an unverified hardware trigger is connected.
+ text('Trigger 接口待验证',795,416,16,C.gold,'center');ctx.setLineDash([4,6]);line([[744,433],[844,433]],C.gold,1);ctx.setLineDash([]);
+ if(phase===3){text('原始数据 + 事件',795,560,18,C.gold,'center');flow([[60,575],[1220,575]],t,C.gold);for(let i=0;i<6;i++){const x=215+i*173;line([[x,568],[x,582]],C.gold,2)}}
+ text(captions[phase],60,623,24,C.ink);
+ phases.forEach((s,i)=>{const x=60+i*302;text(`0${i+1}`,x,674,16,i===phase?C.gold:C.muted);text(s,x+38,674,20,i===phase?C.ink:C.muted);line([[x,694],[x+260,694]],C.line,1);if(i===phase)line([[x,694],[x+260*((t%4)/4),694]],C.gold,2)});
+}
+window.drawLab=drawLab;drawLab(10);
+// Each group is drawn at its final position; a short entrance places it there.
+function place(t,start,draw,dx=0,dy=34){
+ const p=Math.max(0,Math.min(1,(t-start)/.75));if(!p)return;
+ const ease=1-Math.pow(1-p,3);
+ ctx.save();ctx.globalAlpha=p;ctx.translate(dx*(1-ease),dy*(1-ease));draw();ctx.restore();
+}
+function wire(points,p,color=C.cyan){
+ p=Math.max(0,Math.min(1,p));if(!p)return;
+ const lengths=points.slice(1).map((b,i)=>Math.hypot(b[0]-points[i][0],b[1]-points[i][1]));
+ let remaining=lengths.reduce((a,b)=>a+b,0)*p;const visible=[points[0]];
+ for(let i=0;i<lengths.length;i++){const a=points[i],b=points[i+1],f=Math.min(1,remaining/lengths[i]);visible.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);remaining-=lengths[i];if(remaining<=0)break}
+ line(visible,color,1.6);const end=visible[visible.length-1];if(p<1)circle(...end,3,color,true);
+}
+function drawSetup(t){
+ ctx.globalAlpha=1;ctx.fillStyle=C.bg;ctx.fillRect(0,0,1280,720);
+ text('01 / SETUP',60,48,16,C.cyan);text('设备逐步就位',60,105,40,C.ink);text('位置示意 · 按实际方案布置',1220,48,16,C.muted,'right');
+ place(t,.1,()=>{
+  line([[60,490],[120,530],[1205,530]],C.line,1);line([[60,490],[60,187],[1205,187]],C.line,1);
+  line([[700,187],[700,487]],C.line,1);rect(722,230,145,115);line([[734,287],[855,287]],C.line,1);
+  text('参与者区',85,223,18,C.muted);text('观察控制区',945,223,18,C.muted);
+ },0,0);
+ place(t,1,()=>person(260,328),-45,0);
+ place(t,2,()=>{
+  line([[345,405],[537,405],[552,415],[355,415],[345,405]],C.ink);line([[357,415],[357,494]],C.line);line([[530,415],[530,494]],C.line);
+  rect(407,286,116,88,C.ink);line([[465,374],[465,399],[440,399],[488,399]],C.ink);
+  line([[456,329],[476,329]],C.gold);line([[466,319],[466,339]],C.gold);text('任务屏',466,268,18,C.ink,'center');
+ },0,-40);
+ place(t,3,()=>{
+  ctx.beginPath();ctx.ellipse(260,325,25,23,0,Math.PI,2*Math.PI);ctx.strokeStyle=C.cyan;ctx.stroke();
+  for(const [x,y]of[[241,311],[260,302],[278,311]])circle(x,y,3,C.cyan,true);
+  line([[277,310],[288,322],[288,343]],C.cyan);text('脑电帽',239,279,18,C.cyan,'center');
+ },0,-30);
+ place(t,3.7,()=>{rect(565,424,89,45,C.cyan);text('EEG',610,454,18,C.cyan,'center');text('脑电放大器',610,499,16,C.muted,'center')},35,0);
+ place(t,4.5,()=>{
+  line([[919,410],[1190,410]],C.ink);line([[930,410],[930,500]],C.line);line([[1180,410],[1180,500]],C.line);
+  rect(1015,285,153,99,C.ink);line([[1090,384],[1090,407]],C.ink);
+  if(t>6){wave(1025,311,131,t,C.cyan,8);wave(1025,337,131,t+2,C.cyan,6)}
+  person(922,339,.8);text('采集与监测',1090,266,18,C.ink,'center');
+ },45,0);
+ // Draw the cables only after both endpoint devices have landed.
+ const capWire=Array.from({length:41},(_,i)=>{const p=i/40,q=1-p;return[q*q*q*279+3*q*q*p*323+3*q*p*p*315+p*p*p*565,q*q*q*313+3*q*q*p*299+3*q*p*p*452+p*p*p*445]});
+ wire(capWire,(t-5.25)/.65);
+ const recordingWire=[[654,445],[676,445],[676,514],[1202,514],[1202,380],[1171,380]];
+ wire(recordingWire,(t-5.7)/.8);if(t>6.5)flow(recordingWire,t-6.5,C.cyan);
+ place(t,6.6,()=>{rect(406,381,116,10,C.gold);text('眼动 · 可选',545,377,16,C.gold);line([[535,381],[522,385]],C.gold,1)},0,24);
+ place(t,7.3,()=>{rect(509,288,10,12,C.gold);text('光电检测 · 可选',552,290,16,C.gold);line([[546,295],[523,295]],C.gold,1)},0,-24);
+ place(t,8,()=>{
+  rect(136,337,48,30,C.ink);line([[184,342],[195,337],[195,365],[184,360]],C.ink);line([[160,367],[160,443],[139,479],[160,443],[182,479]],C.line);
+  text('摄像 · 可选',159,315,16,C.gold,'center');
+ },-40,0);
+ place(t,8.7,()=>{circle(317,390,4,C.gold,true);curve([[317,390],[328,450],[395,452],[425,475]],C.gold,1);text('肌电 · 可选',425,494,16,C.gold)},0,24);
+ place(t,9.5,()=>{text('Trigger 接口待验证',795,416,16,C.gold,'center');ctx.setLineDash([4,6]);line([[744,433],[844,433]],C.gold,1);ctx.setLineDash([])},0,0);
+ const steps=[['划分空间',0],['参与者就位',1],['放置任务屏',2],['脑电设备就位',3],['采集端就位',4.5],['连接记录通路',5.25],['按需添加辅助设备',6.6],['核对布置与同步接口',9.5]];
+ const index=steps.findLastIndex(([,start])=>t>=start);
+ text(`${String(index+1).padStart(2,'0')}  /  ${steps[index][0]}`,60,610,28,C.ink);
+ text(t<6.6?'设备依次落位，再连接脑电记录通路':'辅助设备按需配置 · Trigger 接口仍待验证',60,660,21,C.muted);
+ steps.forEach(([,start],i)=>{const x=855+i*48;circle(x,606,4,t>=start?C.cyan:C.line,true)});
+}
+function drawClassroom(kind,t){
+ ctx.globalAlpha=1;ctx.fillStyle=C.bg;ctx.fillRect(0,0,1280,720);
+ const setup=kind==='k12-setup';
+ text('K12 / SCIENCE CLASS',60,48,16,C.gold);text(setup?'把课堂搭建起来':'观察 · 回应 · 认识信号',60,105,40,C.ink);
+ text('模拟脑电 · 教学示意',1220,48,16,C.muted,'right');
+ if(setup){
+  place(t,.2,()=>{line([[65,510],[1210,510]],C.line,1);text('教师演示区',95,190,20,C.muted);text('学生体验区',610,190,20,C.muted)},0,0);
+  place(t,1,()=>{rect(525,222,420,165,C.ink);text('观察 → 提问 → 实验',735,261,24,C.gold,'center');wave(560,315,350,t,C.cyan,15);text('教学大屏 · 展示示例脑电',735,419,20,C.ink,'center')},0,-35);
+  place(t,2.2,()=>{person(200,288,.95);text('教师',200,476,20,C.ink,'center')},-40,0);
+  place(t,3.3,()=>{rect(300,317,128,80,C.cyan);line([[290,406],[443,406]],C.ink);line([[300,406],[300,490]],C.line);line([[433,406],[433,490]],C.line);text('教师电脑',363,296,20,C.cyan,'center')},0,30);
+  place(t,4.4,()=>{for(const x of [630,810,990]){person(x,475,.48);line([[x+25,515],[x+110,515]],C.line);circle(x+58,505,5,C.gold,true)}text('观察提示 · 使用反应键',810,599,20,C.gold,'center')},35,0);
+  if(t>5.5)wire([[428,355],[475,355],[475,300],[525,300]],(t-5.5)/.7);
+  place(t,6.5,()=>{rect(1000,270,165,89,C.line);text('EEG 演示设备',1082,304,19,C.cyan,'center');text('可选 · 教师演示',1082,337,17,C.muted,'center')},35,0);
+  text(t<3.3?'先放置教学大屏与教师演示位':t<6.5?'加入教师电脑、学生席位与反应键':'默认用模拟或预录脑电，按需加入设备演示',60,645,25,C.ink);
+ }else{
+  const trial=t%6,respond=trial>=2&&trial<4;
+  rect(90,210,360,260,C.ink);text('看到圆形时按键',270,185,24,C.gold,'center');
+  if(respond)circle(270,323,44,C.gold);else if(trial>=4){text('休息',270,333,28,C.muted,'center')}else{line([[270,273],[315,351],[225,351],[270,273]],C.cyan,3)}
+  rect(220,405,100,35,respond?C.gold:C.line);text('反应键',270,506,20,C.muted,'center');if(respond)circle(270,422,5,C.gold,true);
+  text(t<6?'记录提示与回应':'观察一段眨眼干扰示例',580,185,26,C.ink);
+  text('示例脑电',580,252,18,C.cyan);
+  wave(580,298,610,t,C.cyan,11);
+  if(t>=6){const x=880;line([[x-35,298],[x-15,284],[x,244],[x+15,310],[x+35,298]],C.gold,3);text('眨眼可影响波形',925,240,19,C.gold);line([[914,244],[898,267]],C.gold,1)}
+  text('提示',580,382,18,C.muted);text('按键',580,445,18,C.muted);
+  line([[670,377],[1190,377]],C.line,1);line([[670,440],[1190,440]],C.line,1);
+  for(const x of [725,925,1125]){line([[x,365],[x,389]],C.cyan,2);line([[x+24,428],[x+24,452]],C.gold,2)}
+  text('示例时间轴，与学生本次脑电无关',580,514,19,C.muted);
+  text(t<6?'观察图形 → 按键回应 → 记录事件':'讨论：波形变化，可能来自哪些因素？',60,610,28,C.ink);
+  text(t<6?'静态提示 · 轮流体验 · 每轮留出休息':'认识信号与干扰，不做专注力评分或学生排名',60,660,21,C.muted);
+ }
+ line([[60,695],[1220,695]],C.line,1);line([[60,695],[60+1160*t/12,695]],C.gold,2);
+}
+function drawVideo(kind,t){
+ if(kind==='k12-sand-study'){drawSandStudy(t);return}
+ if(kind==='k12-setup'){drawSandClassroom(t);return}
+ if(kind.startsWith('k12-')){drawClassroom(kind,t);return}
+ const late=t>=6;
+ if(kind==='setup'){
+  drawSetup(t);
+ }else{
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,1280,720);
+  text('02 / APPLICATION',60,48,16,C.cyan);text('提示—反应任务采集',60,105,40,C.ink);
+  text('波形与事件均为示意',1220,48,16,C.muted,'right');
+  person(185,264,1.2,true);text('参与者',185,488,20,C.ink,'center');
+  rect(335,204,240,157,C.ink);line([[455,362],[455,398],[416,398],[494,398]],C.line);
+  const active=t%6>=2&&t%6<4;
+  if(active){line([[412,282],[496,282],[477,264],[496,282],[477,300]],C.gold,4)}else{line([[443,282],[467,282]],C.ink);line([[455,270],[455,294]],C.ink)}
+  text(active?'目标提示':'注视 / 休息',455,179,22,C.gold,'center');
+  rect(331,421,80,30,active?C.gold:C.line);text('反应键',371,483,18,C.muted,'center');
+  if(active)circle(371,436,5,C.gold,true);
+  flow([[213,238],[283,238],[283,520],[622,520],[622,270],[687,270]],t,C.cyan);
+  text('脑电连续记录',687,191,22,C.cyan);
+  for(let i=0;i<3;i++)wave(689,236+i*42,480,t+i,C.cyan,12);
+  text('提示事件',688,398,18,C.gold);text('按键响应',688,450,18,C.gold);
+  line([[808,392],[1194,392]],C.line,1);line([[808,444],[1194,444]],C.line,1);
+  for(let i=0;i<3;i++){const x=840+i*135;line([[x,380],[x,404]],C.gold,2);line([[x+26,432],[x+26,456]],C.gold,2);if(late){ctx.setLineDash([3,5]);line([[x,211],[x,466]],C.line,1);ctx.setLineDash([])}}
+  if(late)flow([[808,510],[1194,510]],t,C.gold);
+  text(late?'保存原始脑电与事件，检查提示和响应的时间对齐':'注视 → 目标提示 → 按键响应 → 休息',60,610,28,C.ink);
+  text(late?'时间轴仅为示意 · Trigger 接口待验证':'按实际研究方案设置试次时长与事件码',60,662,21,C.muted);
+ }
+ line([[60,695],[1220,695]],C.line,1);line([[60,695],[60+1160*t/12,695]],C.gold,2);
+}
+window.drawVideo=drawVideo;
+// Export only; the website plays the resulting video with native controls.
+window.recordLab=async(kind)=>{const duration=kind==='k12-sand-study'?16:kind==='k12-setup'?28:12;const type=['video/mp4;codecs=avc1.42001f','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));const stream=canvas.captureStream(24),chunks=[];const recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:2500000});const done=new Promise(r=>recorder.onstop=r);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};drawVideo(kind,0);recorder.start();const start=performance.now();await new Promise(resolve=>{function frame(now){const t=Math.max(0,(now-start)/1000);drawVideo(kind,Math.min(t,duration-.01));if(t>=duration)resolve();else requestAnimationFrame(frame)}requestAnimationFrame(frame)});recorder.stop();await done;stream.getTracks().forEach(x=>x.stop());const blob=new Blob(chunks,{type});const data=await new Promise(r=>{const reader=new FileReader();reader.onload=()=>r(reader.result);reader.readAsDataURL(blob)});return{type,data}};
+</script><script src="sand-classroom.js"></script><script src="sand-study.js"></script></html>

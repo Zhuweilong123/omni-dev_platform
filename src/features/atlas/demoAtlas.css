@@ -1,0 +1,16 @@
+.demoAtlas{max-width:none;padding:0;margin:0;background:#eee6f8;color:#35234f}
+.demoAtlasFrame{display:block;width:100%;height:calc(100dvh - 112px);min-height:440px;border:0}
+.demoAtlasDirectory{padding:10px 24px;border-top:1px solid #d1bce9;font-size:14px}
+.demoAtlasDirectory summary{cursor:pointer}
+.demoAtlasDirectory nav{display:flex;flex-wrap:wrap;gap:10px 24px;padding:16px 0}
+.demoAtlasDirectory a:hover{text-decoration:underline}
+.demoAtlasDirectory a:focus-visible{outline-color:#7951b0}
+@media(max-width:640px){.demoAtlasFrame{min-height:360px}.demoAtlasDirectory{padding-inline:16px}}
+.diveArrival{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at center,#fff 0%,color-mix(in srgb,var(--rc) 38%,#fff) 34%,var(--rc) 100%);animation:diveArrival .8s .05s cubic-bezier(.3,.7,.2,1) both}
+@keyframes diveArrival{from{opacity:.96;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.diveArrival{display:none}}
+
+.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]){background:#02030a;color:#eaf1ff;color-scheme:dark}
+.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]) :is(.atlasControls,.demoAtlasDirectory){background:#090f20;color:#becfe4;border-color:#26344d}
+.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]) .atlasControls select{background:#111a2c;color:#eaf1ff;border-color:#40516b}
+.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]) .demoAtlasDirectory a{color:#aee9fa}

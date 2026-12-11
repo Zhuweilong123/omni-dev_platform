@@ -1,0 +1,89 @@
+﻿/* Workspace layout: navigation, task surface, tools. */
+.resourceWorkspace{max-width:1500px;width:100%;padding:24px 4vw 44px}
+.workspaceBreadcrumb{display:flex;gap:12px;align-items:center;color:#8c9eac;font-size:12px;margin-bottom:24px}
+.workspaceBreadcrumb a{color:#b2d9cf}.workspaceBreadcrumb span:last-child{color:#d8e2e8}
+.resourceWorkspace .heading{margin-bottom:22px}.resourceWorkspace h1{font-size:32px;margin-top:8px}
+.resourceWorkspace .resourceTabs{border-bottom:1px solid #ffffff16;margin:0 0 22px;padding-bottom:8px;gap:8px}
+.resourceTabs a{font-size:14px;padding:9px 20px}
+.resourceWorkspace>.resourceCard{max-width:none;padding:22px;border-radius:12px;background:#121c25;border:1px solid #ffffff14}
+.resourceIntro{display:flex;justify-content:space-between;align-items:center;gap:12px}.resourceIntro h2{margin:5px 0 0;font-size:20px}.resourceIntro small{font-size:10px}
+.workspaceTag{font-size:11px;color:#a5bdba;padding:5px 9px;border:1px solid #ffffff16;border-radius:5px;white-space:nowrap}
+.resourceHelp{margin:12px 0 16px;font-size:12px;color:#8ea4b4}
+.resourceHelp summary,.replayHelp summary{cursor:pointer;line-height:1.8}
+.resourceHelp p{max-width:880px;margin:8px 0}.resourceHelp .meta{font-size:12px}
+.resourceWorkspace .gamePanel,.resourceWorkspace .raceCockpit{width:100%;margin:0;border-color:#ffffff18;border-radius:9px}
+.resourceWorkspace .gameToolbar{padding:10px 14px;gap:8px;min-height:58px;border-top:0;border-bottom:1px solid #ffffff14;background:#17252e}
+.gameToolbar .fullscreenButton{order:5;margin-left:8px}
+.resourceWorkspace .gameButton{font-size:12px;padding:8px 12px;border-color:#46605f;border-radius:6px;white-space:nowrap}
+.resourceWorkspace .gamePanel{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr}
+.resourceWorkspace .gamePanel>.gameToolbar{grid-column:1/-1;grid-row:1;margin:0}
+.resourceWorkspace .gamePanel>.stageSlot{grid-column:1;grid-row:2;min-width:0;position:relative;display:flex;flex-direction:column}
+.stageSlot>section{flex:1;padding:24px}
+.resourceWorkspace .gamePanel>.modelReplay{grid-column:2;grid-row:2;border-top:0;border-left:1px solid #ffffff14;padding:20px;min-width:0;background:#15212b}
+.modelReplayControls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modelReplayControls label{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modelReplayControls select{width:72%;min-width:0}
+.modelReplay h3,.raceReplay h3{font-size:14px;line-height:1.6}
+.replayHelp{font-size:11px;color:#8ea4b4;margin:14px 0;padding:10px 0;border-block:1px solid #ffffff0c}
+.targetGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.targetGrid span{padding:9px 5px;font-size:12px;gap:8px}
+.resourceWorkspace .maze{width:min(100%,440px)}
+.resourceWorkspace .typingStage{display:flex;flex-direction:column;justify-content:center}
+.resourceWorkspace .typingStage .gameReadout{margin-bottom:auto}.resourceWorkspace .keyDeck{width:100%;margin-bottom:auto}
+.resourceWorkspace .raceCockpit{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
+.resourceWorkspace .raceCockpit>.raceModeBar{grid-row:1;grid-column:1/-1}
+.resourceWorkspace .raceCockpit>.gameToolbar{grid-row:2;grid-column:1/-1;margin:0}
+.resourceWorkspace .raceCockpit>.raceViewport{grid-row:3;grid-column:1}
+.resourceWorkspace .raceCockpit>.instruments{grid-row:4;grid-column:1}
+.resourceWorkspace .raceCockpit:has(>div:not([hidden])>.raceReplay){grid-template-columns:minmax(0,1fr) 320px}
+.resourceWorkspace .raceCockpit>div:not([hidden]):has(>.raceReplay){grid-column:2;grid-row:3/5;border-left:1px solid #ffffff14;min-width:0;background:#15212b}
+.resourceWorkspace .raceReplay{padding:20px;background:transparent}
+.raceReplayOptions{gap:10px}.raceReplayOptions label{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.raceReplayOptions select{min-width:0;max-width:76%}
+.raceReplayResult{grid-template-columns:1fr}
+.resourceWorkspace .raceViewport canvas{height:clamp(300px,33vw,480px)}
+.resourceWorkspace .gamePanel:fullscreen,.resourceWorkspace .raceCockpit:fullscreen{margin:0;border-radius:0;height:100%;overflow:auto}
+.resourceWorkspace .raceCockpit:fullscreen{grid-template-rows:auto auto minmax(200px,1fr) auto}
+.resourceWorkspace .raceCockpit:fullscreen .raceViewport canvas{height:100%;position:absolute}
+.resourceWorkspace .gamePanel:fullscreen{grid-template-rows:auto minmax(0,1fr)}
+.resourceWorkspace .gamePanel:fullscreen>.modelReplay,.resourceWorkspace .raceCockpit:fullscreen .raceReplay{max-height:none;overflow:auto}
+@media(max-width:1050px){
+ .resourceWorkspace .gamePanel,.resourceWorkspace .raceCockpit:has(>div:not([hidden])>.raceReplay){grid-template-columns:minmax(0,1fr) 280px}
+}
+@media(max-width:800px){
+ .resourceWorkspace{padding:18px 16px 30px}.resourceWorkspace .heading p{display:none}
+ .resourceWorkspace>.resourceCard{padding:14px}.workspaceTag{display:none}
+ .resourceWorkspace .gamePanel,.resourceWorkspace .raceCockpit:has(>div:not([hidden])>.raceReplay){display:flex;flex-direction:column}
+ .resourceWorkspace .gamePanel>.gameToolbar{order:-1}.resourceWorkspace .raceCockpit>.raceModeBar{order:-2}.resourceWorkspace .raceCockpit>.gameToolbar{order:-1}
+ .resourceWorkspace .gamePanel>.modelReplay,.resourceWorkspace .raceCockpit>div:not([hidden]):has(>.raceReplay){border-left:0;border-top:1px solid #ffffff14}
+ .resourceWorkspace .typingStage{min-height:340px}.modelReplayControls{display:flex;flex-wrap:wrap}.modelReplayControls label{width:100%}
+ .resourceWorkspace .gamePanel:fullscreen>.modelReplay{max-height:40dvh}
+ .resourceWorkspace .raceCockpit:fullscreen>div:not([hidden]):has(>.raceReplay){max-height:30dvh;overflow:auto;flex-shrink:0}
+ .resourceWorkspace .gamePanel:fullscreen>.gameToolbar,.resourceWorkspace .raceCockpit:fullscreen>.gameToolbar{margin:0}
+ .resourceWorkspace .gameToolbar>span{font-size:12px}
+ .targetGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.atlasShortcuts{display:flex;align-items:center;gap:10px;margin:0 0 20px;flex-wrap:wrap}
+.atlasShortcuts>span{font-size:12px;color:#91a4b0;margin-right:6px}
+.atlasShortcuts a{display:flex;gap:16px;align-items:center;font-size:13px;padding:9px 14px;background:#15232b;border:1px solid #ffffff14;border-radius:7px}
+.atlasShortcuts a:hover{border-color:#91b8ab}.atlasShortcuts small{font-size:9px;color:#92b5a9;letter-spacing:.05em}
+@media(max-width:480px){.atlasShortcuts{gap:6px}.atlasShortcuts>span{width:100%}.atlasShortcuts a{padding:8px;gap:6px;font-size:12px}}
+/* Keep the actual experiment above the fold. */
+header{height:60px}
+.resourceWorkspace{padding-top:18px}
+.workspaceBreadcrumb{margin-bottom:14px}
+.resourceWorkspace .heading{margin-bottom:14px}
+.resourceWorkspace .heading h1{font-size:26px;margin-top:4px}
+.scenarioWorkspace .heading small{display:none}
+.resourceWorkspace .resourceTabs{margin-bottom:14px;padding-bottom:6px}
+.resourceWorkspace>.resourceCard{padding:16px}
+.resourceHelp{margin:8px 0 12px}
+.resourceIntro h2{font-size:18px}
+.stageSlot>section{padding:18px}
+.resourceWorkspace .maze{width:min(100%,360px);margin-block:12px}
+.resourceWorkspace .raceViewport canvas{height:clamp(280px,29vw,410px)}
+@media(max-width:800px){.resourceWorkspace>.resourceCard{padding:10px}.workspaceBreadcrumb{gap:8px}.resourceWorkspace .heading{margin-bottom:10px}}
+.stage.particleStage{background:radial-gradient(ellipse at 50% 45%,#0b1017,#030609 75%)}
+.particleStage::before,.particleStage .orbit{display:none}
+.atlasRenderModes{position:absolute;top:56px;right:20px;display:flex;gap:2px;padding:3px;border:1px solid #ffffff1c;background:#101923cc;border-radius:7px}
+.atlasRenderModes button{font-size:11px;padding:5px 10px;border:0;border-radius:4px;background:transparent;color:#8ea6b5}
+.atlasRenderModes button[aria-pressed=true]{background:#2a413e;color:#c4ecdd}

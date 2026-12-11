@@ -1,0 +1,8 @@
+﻿.typingStage{background:radial-gradient(ellipse at 50% 15%,#38374f,#191e30 74%);padding:18px 3% 32px;text-align:center}
+.wordTarget{display:flex;justify-content:center;gap:clamp(3px,1vw,10px);margin:26px auto 8px;font:600 clamp(20px,3.8vw,38px)/1.6 Consolas,monospace;color:#a6a9bd}
+.wordTarget span{min-width:.82em;border-bottom:2px solid transparent}.wordTarget .next{border-color:#c6b7fc;color:#fff}.wordTarget .correct{color:#9de5ca}.wordTarget .incorrect{color:#ff9e94;border-color:#d87c73}
+.typedWord{font:15px/1.6 Consolas,monospace;color:#c7c9dc}
+.keyDeck{max-width:590px;margin:24px auto 0;padding:13px 2%;background:#141827;border:1px solid #54546a;border-radius:12px;box-shadow:0 10px 20px #080b1555}
+.keyRow{display:flex;justify-content:center;gap:1%;margin:5px 0}
+.keyRow span{width:9%;font:600 clamp(12px,2vw,19px)/2.3 Consolas,monospace;background:linear-gradient(#404657,#2b3244);border:1px solid #54596c;border-bottom:3px solid #191c29;border-radius:5px}
+.keyRow .current{background:#ccbef7;color:#29243b;border-color:#e4dbff}

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "mi-lightweight",
+    "tab": "models",
+    "title": "运动想象 MI · CSP / FBCSP + LDA",
+    "description": "五套 S01 被试内模型，覆盖左右手、脚和舌的二分类或四分类。小车脑控模式可选择各数据集回放包内预测，共 28 条真实测试片段。片段准确率仅用于回放验证，不代表完整基准或新被试表现。当前网页不执行实时 EEG 推理。",
+    "regions": [
+      "left-frontal",
+      "right-frontal"
+    ],
+    "meta": "IV-2a 62.5%（8条）· IV-2b 50%（4条）· III-IVa 100%（4条）· III-IIIa 100%（8条）· BNCI2015-001 75%（4条）",
+    "source": "mi_lightweight_replay · 固定 S01 测试片段",
+    "links": [
+      "race"
+    ]
+  },
+  {
+    "id": "spectral-baseline",
+    "tab": "models",
+    "title": "频谱峰值基线",
+    "description": "示例模型规格。输入一段三个通道的等间隔时间序列，对各通道求功率谱并取平均，输出目标频段的峰值频率。",
+    "regions": [
+      "left-occipital",
+      "right-occipital"
+    ],
+    "meta": "规格 v0.1 / 输入 250 × 3 / 输出 Hz",
+    "source": "项目示例规格",
+    "links": [
+      "visual-signal"
+    ]
+  },
+  {
+    "id": "lee2019-ssvep",
+    "tab": "models",
+    "title": "Lee2019 · SSVEP 四向解码",
+    "description": "四类对应上、下、左、右。包内三名被试的离线结果为 CCA 211/300（70.3%）、eTRCA 285/300（95.0%）。eTRCA 使用被试自己的标注试次做五折校准。",
+    "regions": [
+      "left-occipital",
+      "right-occipital"
+    ],
+    "meta": "9 通道 · 250 Hz · 1 秒窗口 · CCA / eTRCA",
+    "source": "OpenBMI · 三名被试离线复现",
+    "links": [
+      "maze",
+      "race"
+    ]
+  },
+  {
+    "id": "ucsd-12jfpm",
+    "tab": "models",
+    "title": "UCSD 12JFPM · SSVEP 十二目标解码",
+    "description": "区分 12 个视觉目标。包内三名被试的离线结果为 CCA 1 秒 148/540（27.4%）、eTRCA 1 秒 520/540（96.3%）、eTRCA 3 秒 530/540（98.1%）。eTRCA 使用被试内留一数据块交叉验证，接入新被试时需校准。",
+    "regions": [
+      "left-occipital",
+      "right-occipital"
+    ],
+    "meta": "8 通道 · 256 Hz · 1 或 3 秒窗口 · CCA / eTRCA",
+    "source": "UCSD 12JFPM · 三名被试离线复现",
+    "links": [
+      "speller"
+    ]
+  }
+]

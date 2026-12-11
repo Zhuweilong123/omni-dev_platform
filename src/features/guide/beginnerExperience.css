@@ -1,0 +1,38 @@
+.beginnerPaths{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0 40px}
+.beginnerPaths a{display:flex;flex-direction:column;gap:10px;padding:20px 0;border-bottom:1px solid #ffffff40;text-decoration:none;color:#fff}
+.beginnerPaths a[aria-current]{border-bottom:3px solid #58e0c4}
+.beginnerPaths a span{font-size:22px;font-weight:500}.beginnerPaths a[aria-current] span{color:#58e0c4}.guideBook .beginnerPaths a small{color:#bdcad7;font-family:inherit;letter-spacing:0;font-size:13px}
+.beginnerContinue{padding:35px 0;margin:40px 0;border-top:1px solid #ffffff30}.beginnerContinue a{display:inline-block;padding:12px 22px;border:1px solid #ffffff80;border-radius:24px}
+.guideBook .integratedProject{padding:0 0 30px;min-height:0;font-size:16px}
+.integratedProject .projectHero{padding:36px 0 40px}.integratedProject .projectHero h2{font-size:clamp(36px,4.5vw,64px);font-weight:500;line-height:1.2;letter-spacing:-.04em;margin:20px 0 28px;color:#fff}.integratedProject .projectHero h2 span{color:var(--project-accent)}
+.integratedProject .projectStages{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.guideBook .integratedProject button{background:#0a0d12;color:#edf3fa;border:1px solid #536171;padding:10px 14px;border-radius:8px}
+.guideBook .integratedProject .projectPrimary{background:#f2f6fc;color:#080c12;border:0;border-radius:24px}
+.guideBook .integratedProject .projectStages button{background:#000;border:0;border-bottom:1px solid #ffffff40;border-radius:0;padding:18px 0}
+.guideBook .integratedProject .projectStages button[aria-current]{border-bottom:3px solid #58e0c4}
+.guideBook .integratedProject .projectSignal svg{background:transparent}.guideBook .integratedProject .projectMatrix .correct{color:#58e0c4}
+@media(max-width:650px){.beginnerPaths{gap:18px}.beginnerPaths a span{font-size:18px}.integratedProject .projectStages{gap:7px}.guideBook .integratedProject .projectStages button{font-size:11px;flex-direction:column;gap:7px}.integratedProject .projectHero{padding-top:12px}}
+
+.guideBook .guideLayout .beginnerPaths {
+ position: static;
+ display: grid;
+ grid-template-columns: repeat(2,minmax(0,1fr));
+ gap: 24px;
+ margin: 24px 0 40px;
+ align-self: auto;
+}
+.guideBook .guideLayout .beginnerPaths a {
+ display: flex;
+ align-items: flex-start;
+ flex-direction: column;
+ padding: 20px 0;
+ border-radius: 0;
+ background: transparent;
+ box-shadow: none;
+}
+.guideBook .guideLayout .beginnerPaths a[aria-current] { background: transparent; box-shadow: none; border-bottom: 3px solid #58e0c4; }
+.guideBook .guideLayout .projectStages { position: static; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin: 20px 0 30px; gap: 16px; }
+@media(max-width:650px) {
+ .guideBook .guideLayout .beginnerPaths { gap: 16px; }
+ .guideBook .guideLayout .projectStages { gap: 7px; }
+}

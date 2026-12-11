@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>脑机开发者平台 · 脑区图谱 · Demo 7 弱光沟回</title>
+<style>
+:root{--bg:#eee6f8;--fg:#35234f;--mut:#705d86;--line:rgba(105,70,145,.23);--rc:#7951b0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(8px);background:rgba(255,255,255,.72);box-shadow:0 3px 16px rgba(100,65,140,.08)}
+button:hover{border-color:var(--rc)}
+button:focus-visible{outline:2px solid var(--rc);outline-offset:2px}
+#top{position:fixed;left:24px;top:calc(env(safe-area-inset-top,0px) + 20px);font-size:14px;letter-spacing:.08em;color:var(--mut)}
+#top b{color:var(--fg);font-weight:600;margin-right:10px}
+#hero{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(92vw,640px)}
+#hero h1{font-size:clamp(38px,7vw,76px);font-weight:300;letter-spacing:.14em;margin:0 0 14px;text-shadow:0 0 40px rgba(151,100,205,.2)}
+#hero p{color:var(--mut);margin:0 0 26px;font-size:15px}
+#hero button{pointer-events:auto}
+#chips{position:fixed;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;transition:opacity .6s}
+#chips button{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 14px 6px 10px;font-size:13px}
+#chips i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor;background:currentColor}
+#bar{position:fixed;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;gap:16px;font-size:13px;color:var(--mut)}
+#bar .pg{flex:0 0 120px;height:2px;background:var(--line)}
+#bar .pg i{display:block;height:100%;width:0;background:var(--rc);box-shadow:0 0 8px var(--rc)}
+#bar span{flex:1}
+#tip{position:fixed;left:0;top:0;pointer-events:none;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:rgba(253,250,255,.95);font-size:13px;opacity:0;transition:opacity .15s}
+#pn{position:fixed;right:0;top:0;bottom:0;width:min(400px,92vw);padding:calc(env(safe-area-inset-top,0px) + 28px) 26px 28px;box-sizing:border-box;background:rgba(250,246,255,.94);backdrop-filter:blur(16px);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:auto}
+#pn.on{transform:none}
+#x{position:absolute;right:18px;top:calc(env(safe-area-inset-top,0px) + 18px);padding:4px 12px}
+#pn small{color:var(--rc);font-size:13px}
+#pn h2{font-size:34px;font-weight:300;letter-spacing:.1em;margin:4px 0 8px}
+#pn .fn{color:var(--mut);line-height:1.7;font-size:14px;margin:0 0 22px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button.on{border-color:var(--rc);color:var(--rc)}
+#ls{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#ls li{border-left:2px solid var(--rc);padding:4px 0 4px 14px}
+#ls b{display:block;font-weight:500;margin-bottom:4px}
+#ls span{color:var(--mut);font-size:13px;line-height:1.6}
+#cap{position:fixed;right:28px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);max-width:min(80vw,420px);text-align:right;font-size:clamp(20px,3vw,32px);font-weight:300;letter-spacing:.06em;line-height:1.5;opacity:0;transition:opacity .35s;pointer-events:none;text-shadow:0 2px 16px rgba(255,255,255,.95)}
+.fx{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .5s;max-width:200px;padding:2px 12px;font-size:13px;line-height:1.5;border-left:2px solid var(--c);will-change:transform}
+.fx.r{border-left:0;border-right:2px solid var(--c)}
+.fx b{display:block;font-weight:500;color:var(--c);font-size:15px}
+.fx span{color:var(--mut)}
+.ln{position:fixed;left:0;top:0;width:84px;height:1px;pointer-events:none;opacity:0;transform-origin:0 50%;background:linear-gradient(90deg,var(--c),transparent);transition:opacity .5s}
+.ln::before{content:"";position:absolute;left:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+@media (prefers-reduced-motion:reduce){#pn{transition:none}.fx,.ln{transition:none}}
+@media (max-width:640px){#chips{display:none}#bar .pg{flex-basis:60px}}
+/* 浅紫空间：边缘薰衣草紫、中心柔白；背景固定，不随推进闪烁。 */
+body{background:radial-gradient(ellipse at 50% 42%,#fcf9ff 0%,#eee6f8 52%,#d1bce9 100%)}
+#top{letter-spacing:.04em}
+#hero p,#bar span{ text-shadow:0 1px 8px rgba(255,255,255,.9) }
+#hero button{background:rgba(255,255,255,.9);border-color:rgba(121,81,176,.4)}
+button:hover{background:rgba(255,255,255,.95)}
+#pn{box-shadow:-16px 0 60px rgba(88,52,126,.12)}
+.fx{background:rgba(249,243,255,.72);border-radius:3px;text-shadow:0 1px 5px #fff}
+#chips i{box-shadow:0 0 8px color-mix(in srgb,currentColor 25%,transparent)}
+@media(max-width:640px){#top{font-size:12px;left:16px;right:16px}}
+@media(max-width:760px){.fx,.ln{display:none}}
+body.diving #chips,body.diving #bar,body.diving #top{opacity:0!important;transition:opacity .3s}#ls a{display:block;padding:12px 0;color:var(--rc);text-decoration:none}#ls a:hover{text-decoration:underline}#ls a:focus-visible{outline:2px solid var(--rc)}
+</style>
+</head>
+<body>
+<div id="top"><b>脑机开发者平台</b>全脑图谱 · 开发资源导航</div>
+<div id="hero"><h1>向前，进入大脑</h1><p>滚动鼠标滚轮，穿过光点，抵达脑区图谱</p><button id="go">自动推进</button> <button id="viewBrain">直接查看大脑</button></div>
+<div id="chips"></div>
+<div id="bar"><div class="pg"><i id="pgi"></i></div><span id="hint"></span><button id="ex" style="display:none">散开 / 收起</button></div>
+<div id="tip"></div>
+<div id="fxs"></div>
+<div id="cap"></div>
+<aside id="pn" aria-live="polite">
+<button id="x" aria-label="关闭">关闭</button>
+<small id="pe"></small><h2 id="ph"></h2><p class="fn" id="pf"></p>
+<div class="tabs"><button data-k="ds" class="on">数据集</button><button data-k="md">模型</button><button data-k="ap">应用场景</button></div>
+<ul id="ls"></ul>
+</aside>
+<link rel="preload" href="./anatomical-data.json" as="fetch" crossorigin>
+<div id="atlas-loading" role="status" style="position:fixed;inset:0;display:grid;place-items:center;color:#705d86;font:14px system-ui,sans-serif;pointer-events:none">正在加载脑模型…</div>
+<script src="./three.min.js"></script>
+
+<script type="module">
+// 示例内容：名称|说明，后续可替换为真实数据
+const R=[
+{n:'额叶',e:'Frontal lobe',c:'#087eaa',ctr:[0,.5,1],fn:'负责决策、运动规划和语言产出，是意图解码最常用的脑区。',
+ ds:['运动想象 EEG 集|多被试、多通道的左右手想象数据','决策任务 fMRI 集|风险选择任务下的前额叶激活'],
+ md:['意图解码 Transformer|从 EEG 序列解码运动意图','语言解码适配器|把皮层信号对齐到文本模型'],
+ ap:['机械臂与外骨骼控制|用想象动作操控设备','无声交流|为失语者输出文字']},
+{n:'顶叶',e:'Parietal lobe',c:'#7552bb',ctr:[0,1.05,-.35],fn:'整合躯体感觉与空间注意，决定“我在哪、碰到了什么”。',
+ ds:['体感诱发电位集|触觉刺激下的 S1 响应','空间注意 EEG 集|视觉空间注意切换任务'],
+ md:['注意方向分类器|识别用户正在看向哪里','触觉编码模型|把刺激映射为神经响应'],
+ ap:['假肢触觉反馈|让假肢回传触感','VR 注意力交互|按注意方向调整界面']},
+{n:'左颞叶',e:'Left temporal lobe',c:'#087f80',ctr:[-1.05,-.2,.3],fn:'负责语言理解和听觉加工，语音重建的主要信号来源。',
+ ds:['语音聆听 ECoG 集|自然语音下的皮层记录','语义 fMRI 集|词义与概念的脑表征'],
+ md:['语音重建模型|从神经信号还原语音','语义解码器|识别被试想到的语义类别'],
+ ap:['语音神经假体|帮助失语者重新发声','听力康复训练|闭环调节听觉训练']},
+{n:'右颞叶',e:'Right temporal lobe',c:'#bc487e',ctr:[1.05,-.2,.3],fn:'参与音乐、情绪和面孔识别。',
+ ds:['音乐聆听 EEG 集|不同节奏与情绪的曲目','情绪诱发数据集|影片片段诱发的情绪响应'],
+ md:['情绪识别网络|多模态融合的情绪分类','音乐偏好预测|根据脑响应推荐曲目'],
+ ap:['情绪自适应音乐|按状态实时切换歌单','心理状态监测|长期情绪趋势追踪']},
+{n:'枕叶',e:'Occipital lobe',c:'#a47108',ctr:[0,.45,-1.5],fn:'视觉加工中心，SSVEP 拼写和视觉重建都依赖这里。',
+ ds:['SSVEP 拼写数据集|多频闪烁刺激下的响应','自然图像 fMRI 集|大规模图像观看记录'],
+ md:['视觉重建扩散模型|从信号生成观看画面','SSVEP 频率识别|CCA 与深度模型基线'],
+ ap:['脑控打字器|用注视选择字符','视觉恢复辅助|为视障者提供替代感知']},
+{n:'小脑',e:'Cerebellum',c:'#c06325',ctr:[0,-.5,-1.2],fn:'负责动作协调和运动学习。',
+ ds:['运动学习 EEG 集|重复动作中的误差信号','步态协调记录集|行走时的多通道记录'],
+ md:['步态相位预测|提前预测迈步时机','运动误差估计|检测动作偏差'],
+ ap:['康复训练闭环|按进度自动调整强度','平衡辅助外骨骼|跌倒风险预警']},
+{n:'脑干',e:'Brainstem',c:'#39804b',ctr:[0,-.9,-.4],fn:'调节呼吸、觉醒和自主节律。',
+ ds:['睡眠分期 PSG 集|整夜多导睡眠记录','觉醒度记录集|心率变异与反应时间'],
+ md:['睡眠分期模型|自动划分睡眠阶段','觉醒度估计|实时输出清醒程度'],
+ ap:['疲劳驾驶预警|识别困倦并提醒','智能睡眠调节|依据睡眠阶段调整环境']}
+];
+const T=THREE,$=id=>document.getElementById(id);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
+const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(innerWidth,innerHeight);rd.setClearColor(0xeee6f8,0);document.body.prepend(rd.domElement);
+const brain=new T.Group();sc.add(brain);cam.position.set(0,0,95);
+const U={uSignalTime:{value:0},uP:{value:0},uT:{value:0},uPix:{value:rd.getPixelRatio()}};
+// 纯光点表面：沟回高度、真实局部法线、背面抑制共同呈现凹凸。
+// 主体为清晰微点，发光信号使用独立稀疏层，避免填平沟槽。
+const FS=`uniform vec3 uC;uniform float uHov;varying float vK,vFold,vLight,vFace,vSeed;
+void main(){
+ float d=length(gl_PointCoord-.5);if(d>.46)discard;
+ float disk=1.-smoothstep(.33,.46,d);
+ float facing=mix(1.,smoothstep(-.08,.22,vFace),vK);
+ if(facing<.025)discard;
+ vec3 shade=mix(vec3(.095,.035,.17),uC,.17);
+ vec3 ridge=mix(uC,vec3(.70,.62,.86),.50);
+ vec3 c=mix(shade,ridge,smoothstep(.12,.86,vFold));
+ c*=.24+1.02*vLight;
+ c=mix(c,c*1.12,uHov*.35);
+ c=mix(vec3(.42,.25,.67),c,vK);
+ float alpha=disk*facing*mix(.58,.92,vK);
+ if(alpha<.025)discard;
+ gl_FragColor=vec4(c,alpha);
+}`;
+const VS=`attribute vec3 aStart,aNormal;attribute float aR,aFold;uniform float uP,uT,uHov,uPix;
+varying float vK,vFold,vLight,vFace,vSeed;
+void main(){
+ float k=smoothstep(.0,.9,clamp((uP-.45)/.55,0.,1.)*1.3-aR*.3);vK=k;vFold=aFold;vSeed=aR;
+ float rt=length(position.xz),at=atan(position.x,position.z),e=k*k*(3.-2.*k);
+ float ang=at+aStart.y*(1.-e),rr=mix(aStart.x,rt,e);
+ vec3 p=vec3(rr*sin(ang),mix(aStart.z,position.y,e),rr*cos(ang));
+ // 汇聚后只沿表面法线轻微呼吸，不让随机漂移抹平沟槽。
+ p+=aNormal*sin(uT*.7+aR*20.)*.0015*k;
+ vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+ vec3 n=normalize(normalMatrix*aNormal);
+ vFace=dot(n,normalize(-mv.xyz));
+ vLight=max(dot(n,normalize(vec3(-.65,.8,1.))),0.);
+ float tw=mix(.93+.07*sin(uT*1.4+aR*60.),1.,k);
+ float size=mix(26.,13.5+4.*aFold,k);
+ gl_PointSize=clamp(uPix*size*tw*(1.+uHov*.18)/max(-mv.z,.5),uPix*.8,32.);
+}`;
+// 来源：项目 cortex.glb / OpenNeuro ds006128 v1.0.11 sub-01（CC0）。
+// 只显示表面光点；原始三角面仅写深度，遮挡背面和沟槽后方的光点。
+const BK=[],BN=[],BF=[],depthParts=[];
+const anatomy=await (await fetch('./anatomical-data.json')).json();
+function unpack(text,Type){const bytes=Uint8Array.from(atob(text),c=>c.charCodeAt(0));return new Type(bytes.buffer)}
+anatomy.forEach((part,i)=>{
+ BK[i]=Float32Array.from(unpack(part.p,Int16Array),x=>x/10000);
+ BN[i]=Float32Array.from(unpack(part.n,Int8Array),x=>x/127);
+ BF[i]=Float32Array.from(unpack(part.g,Uint8Array),x=>x/255);
+ R[i].ctr=part.center;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Float32Array.from(unpack(part.m,Int16Array),x=>x/10000),3));
+ g.setIndex(new T.BufferAttribute(unpack(part.i,Uint32Array),1));g.computeBoundingSphere();
+ const m=new T.MeshBasicMaterial({colorWrite:false,depthWrite:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ const mesh=new T.Mesh(g,m);mesh.renderOrder=-1;mesh.visible=false;mesh.userData.region=i;brain.add(mesh);depthParts.push(mesh);
+});
+// 清除编码副本，运行时仅保留 GPU 几何及交互所需数组。
+anatomy.length=0;document.getElementById('atlas-loading')?.remove();
+const qa=new T.Quaternion(),qb=new T.Quaternion(),qT=new T.Quaternion(),AY=new T.Vector3(0,1,0),AX=new T.Vector3(1,0,0);let vx=0,vy=0,drag=null,idle=0;
+function spin(a,b){brain.quaternion.premultiply(qa.setFromAxisAngle(AY,a)).premultiply(qb.setFromAxisAngle(AX,b))}
+function dragMove(e){if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;vx=dx*.008;vy=dy*.008;spin(vx,vy)}
+const signalVS=VS.replace('varying float vK,vFold,vLight,vFace,vSeed;',
+ 'varying float vK,vFold,vLight,vFace,vSeed;varying float vPath;')
+ .replace('vSeed=aR;','vSeed=aR;vPath=position.x*.32+position.y*.65+position.z*.38;')
+ .replace('gl_PointSize=clamp(', 'gl_PointSize=2.8*clamp(');
+const signalFS=`uniform float uSignalTime;varying float vK,vFold,vLight,vFace,vSeed,vPath;
+void main(){
+ if(vK<.98||vFace<.05||vFold<.28)discard;
+ float phase=fract(vPath*.45-uSignalTime*.12+vSeed*.2);
+ float pulse=exp(-pow((phase-.5)*28.,2.));
+ if(pulse<.04)discard;
+ float d=length(gl_PointCoord-.5);if(d>.48)discard;
+ float core=exp(-d*d*100.),glow=exp(-d*d*20.)*(1.-smoothstep(.3,.48,d));
+ vec3 c=mix(vec3(.38,.20,.75),vec3(.88,.97,1.),core);
+ float alpha=(core*.9+glow*.25)*pulse*smoothstep(.05,.3,vFace);
+ if(alpha<.015)discard;gl_FragColor=vec4(c,min(alpha,.95));
+}`;
+const pts=[],mats=[],dirs=[],signalPoints=[];
+R.forEach(r=>{
+ const B=BK[R.indexOf(r)],N=B.length/3,pos=B,st=new Float32Array(N*3),ra=new Float32Array(N);
+ for(let j=0;j<N;j++){
+  st.set([3.5+Math.random()*6.5,Math.PI*(.4+Math.random()*1.2),(Math.random()-.5)*8],j*3);ra[j]=Math.random();
+ }
+ const g=new T.BufferGeometry();
+ g.setAttribute('aNormal',new T.BufferAttribute(BN[R.indexOf(r)],3));g.setAttribute('aFold',new T.BufferAttribute(BF[R.indexOf(r)],1));g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('aStart',new T.BufferAttribute(st,3));g.setAttribute('aR',new T.BufferAttribute(ra,1));
+ const m=new T.ShaderMaterial({uniforms:{uP:U.uP,uT:U.uT,uPix:U.uPix,uHov:{value:0},uC:{value:new T.Color(r.c)}},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:true,blending:T.NormalBlending});
+ const p=new T.Points(g,m);p.renderOrder=1;p.frustumCulled=false;brain.add(p);pts.push(p);mats.push(m);
+ // 约 1% 的点参与流动信号；每一波只点亮其中一小部分。
+ const sg=new T.BufferGeometry();
+ for(const name of ['position','aNormal','aFold','aStart','aR']){
+  const attr=g.getAttribute(name),data=[];
+  for(let j=0;j<N;j+=97)for(let k=0;k<attr.itemSize;k++)data.push(attr.array[j*attr.itemSize+k]);
+  sg.setAttribute(name,new T.Float32BufferAttribute(data,attr.itemSize));
+ }
+ const sm=new T.ShaderMaterial({uniforms:{...m.uniforms,uSignalTime:U.uSignalTime},vertexShader:signalVS,fragmentShader:signalFS,transparent:true,depthWrite:false,depthTest:true,blending:T.NormalBlending});
+ const signals=new T.Points(sg,sm);signals.renderOrder=2;signals.frustumCulled=false;brain.add(signals);signalPoints.push(signals);
+
+ dirs.push(new T.Vector3(r.ctr[0],r.ctr[1]-0,r.ctr[2]+.2).normalize());
+});
+// 穿梭的背景光点
+{const N=1800,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){const b=Math.random()*6.283,rad=2.4+Math.random()*9;pos.set([Math.cos(b)*rad,Math.sin(b)*rad*.7,Math.random()*62],i*3)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
+ const m=new T.ShaderMaterial({uniforms:{uP:U.uP,uPix:U.uPix},transparent:true,depthWrite:false,blending:T.NormalBlending,
+ vertexShader:`uniform float uP,uPix;varying float vA;void main(){vec3 p=position;p.z=12.-mod(p.z+uP*90.,62.);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+ vA=(1.-smoothstep(.7,1.,uP))*smoothstep(0.,5.,-mv.z);gl_PointSize=min(30.,uPix*16./max(-mv.z,.5));}`,
+ fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(.6,.85,1.,pow(1.-d*2.,2.)*vA*.8);}`});
+ const p=new T.Points(g,m);p.visible=false;sc.add(p);}
+
+// 信号通道：共享时间、距离衰减和传播脉冲，GPU 绘制滚动波形。
+const PATH=new T.CatmullRomCurve3([[0,0,95],[-12,2,75],[-12,0,52],[-3,0,30],[0,0,12]].map(a=>new T.Vector3(...a)));
+sc.fog=new T.Fog(0xeee6f8,10,80);let capT='',auto=false;
+const travel={uTime:{value:0},uTravel:{value:0},uSpeed:{value:0},uFade:{value:1}};
+const tunnel=new T.Group();sc.add(tunnel);
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+function frameAt(u){const p=PATH.getPointAt(u),t=PATH.getTangentAt(u),n=V(0,1,0).addScaledVector(t,-t.y).normalize();return {p,t,n,b:t.clone().cross(n)}}
+const flowGLSL=`
+ uniform float uTime,uTravel,uSpeed,uFade;
+ float pulse(float u){float d=fract(u*.85+uTime*.22);return exp(-pow((d-.5)*23.,2.));}
+ vec3 tint(float u,vec3 region){vec3 c=mix(vec3(.32,.24,.65),vec3(.57,.29,.72),smoothstep(.05,.7,u));return mix(c,region,smoothstep(.72,1.,u)*.75);}
+`;
+{
+ const items=[],count=76;
+ for(let i=0;i<count;i++)for(let j=0;j<10;j++){
+  if(Math.random()<.48)continue;
+  const u=Math.min(1,Math.max(0,(i+Math.random()*.7)/(count-1))),f=frameAt(u),a=(j+Math.random()*.65)/10*Math.PI*2;
+  const radial=f.n.clone().multiplyScalar(Math.cos(a)).addScaledVector(f.b,Math.sin(a));
+  const side=f.n.clone().multiplyScalar(-Math.sin(a)).addScaledVector(f.b,Math.cos(a));
+  items.push({p:f.p.addScaledVector(radial,3.4+Math.random()*.6),x:f.t,y:side,u,s:.65+Math.random()*.75});
+ }
+ // 展厅保留稀疏能力卡片，收束背景亮度以衬托脑区。
+ for(let j=0;j<100;j++){
+  const a=Math.random()*Math.PI*2,y=-4+Math.random()*13;
+  if(Math.min(a,Math.PI*2-a)<.4&&Math.abs(y)<4.2)continue;
+  items.push({p:V(Math.sin(a)*12,y,Math.cos(a)*12),x:V(Math.cos(a),0,-Math.sin(a)),y:V(0,1,0),u:1,s:.8+Math.random()*.6});
+ }
+ const geo=new T.PlaneGeometry(1,1),meta=new Float32Array(items.length*3),colors=new Float32Array(items.length*3);
+ items.forEach((o,i)=>{meta.set([o.u,Math.random(),1+(i%3)],i*3);new T.Color(R[i%7].c).toArray(colors,i*3)});
+ geo.setAttribute('aMeta',new T.InstancedBufferAttribute(meta,3));geo.setAttribute('aTint',new T.InstancedBufferAttribute(colors,3));
+ const mat=new T.ShaderMaterial({uniforms:travel,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.NormalBlending,
+ vertexShader:`attribute vec3 aMeta,aTint;varying vec2 vUv;varying vec3 vMeta,vTint;varying float vDepth;
+ void main(){vUv=uv;vMeta=aMeta;vTint=aTint;vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:flowGLSL+`varying vec2 vUv;varying vec3 vMeta,vTint;varying float vDepth;
+ void main(){
+ float edge=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y));
+ float border=1.-smoothstep(.008,.02,edge);
+ float x=vUv.x*28.+uTime*(2.8+vMeta.y*2.)+vMeta.y*40.;
+ float rows=vMeta.z,local=fract(vUv.y*rows);
+ float wave=.5+(.15*sin(x*1.2)+.08*sin(x*3.1+sin(x*.4))+.055*sin(x*6.7))* (.55+.45*sin(x*.17)*sin(x*.17));
+ float detail=1.-smoothstep(14.,40.,vDepth);
+ float signal=(1.-smoothstep(.015,.055,abs(local-wave)))*detail;
+ signal*=smoothstep(.04,.09,vUv.x)*(1.-smoothstep(.91,.96,vUv.x));
+ float sweep=exp(-pow((vUv.x-fract(uTime*.32+vMeta.y))*16.,2.));
+ float depth=exp(-max(vDepth,0.)*.055)*smoothstep(.2,1.7,vDepth);
+ float beat=pulse(vMeta.x);
+ float ink=border*.52+signal*(.7+sweep*1.5)+sweep*.025;
+ vec3 c=tint(vMeta.x,vTint);c=mix(c,vec3(.29,.12,.48),beat*.42);
+ float hall=mix(1.,.07,smoothstep(.46,.72,uTravel));
+ gl_FragColor=vec4(c,clamp(ink*depth*(.85+beat*1.6+uSpeed*.3)*hall,0.,.92));
+ }`});
+ const mesh=new T.InstancedMesh(geo,mat,items.length),mt=new T.Matrix4();
+ items.forEach((o,i)=>{mt.makeBasis(o.x.clone().multiplyScalar(o.s*1.8),o.y.clone().multiplyScalar(o.s*1.05),o.x.clone().cross(o.y)).setPosition(o.p);mesh.setMatrixAt(i,mt)});
+ mesh.frustumCulled=false;sc.add(mesh);
+}
+// 18 根纤维贴壁延伸，同一脉冲扫过卡片与纤维，光点沿路径奔跑。
+{
+ const positions=[],params=[],colors=[],segments=220;
+ for(let k=0;k<18;k++)for(let j=0;j<segments;j++)for(let end=0;end<2;end++){
+  const u=(j+end)/segments,f=frameAt(u),a=k/18*Math.PI*2+.12*Math.sin(u*9+k),r=3.25+.16*Math.sin(u*12+k);
+  const p=f.p.addScaledVector(f.n,Math.cos(a)*r).addScaledVector(f.b,Math.sin(a)*r);
+  positions.push(p.x,p.y,p.z);params.push(u,k/18);new T.Color(R[k%7].c).toArray(colors,colors.length);
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('aFlow',new T.Float32BufferAttribute(params,2));g.setAttribute('aTint',new T.Float32BufferAttribute(colors,3));
+ const m=new T.ShaderMaterial({uniforms:travel,transparent:true,depthWrite:false,blending:T.NormalBlending,
+ vertexShader:`attribute vec2 aFlow;attribute vec3 aTint;varying vec2 vFlow;varying vec3 vTint;varying float vDepth;void main(){vFlow=aFlow;vTint=aTint;vec4 mv=modelViewMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:flowGLSL+`varying vec2 vFlow;varying vec3 vTint;varying float vDepth;void main(){float run=pow(max(0.,1.-abs(fract(vFlow.x*2.-uTime*.17+vFlow.y)*2.-1.)),30.);float a=(.14+run*.85+pulse(vFlow.x)*.5)*exp(-max(0.,vDepth)*.035)*smoothstep(.2,1.5,vDepth)*uFade;gl_FragColor=vec4(tint(vFlow.x,vTint),min(a,.85));}`});
+ tunnel.add(new T.LineSegments(g,m));
+}
+// 光晕始终位于前方路径的远处；接近出口时收束到真正出口。
+const beacon=new T.Sprite(new T.ShaderMaterial({uniforms:{uGlow:{value:.5}},transparent:true,depthWrite:false,depthTest:false,blending:T.NormalBlending,
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(0.,0.,0.,1.);mv.xy+=position.xy*vec2(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz));gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float uGlow;varying vec2 vUv;void main(){float r=length(vUv-.5)*2.;float halo=exp(-r*r*5.5),core=exp(-r*r*85.);vec3 c=mix(vec3(.56,.32,.82),vec3(.75,.49,.88),exp(-r*r*12.));c=mix(c,vec3(.98,.92,1.),core);gl_FragColor=vec4(c,min((halo*.24+core*.75)*uGlow,.88)*(1.-smoothstep(.65,1.,r)));}`}));
+beacon.scale.set(9,9,1);sc.add(beacon);
+const flash=document.createElement('div');flash.style.cssText='position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(252,242,255,.85),rgba(188,140,235,.25) 45%,transparent 80%)';rd.domElement.after(flash);
+let flightSpeed=0,bank=0;
+const pathAhead=new T.Vector3(),pathHere=new T.Vector3();
+// 状态
+let tp=0,pp=0,ex=0,exT=0,sel=null,hov=null,chip=null,yaw=0,mx=0,my=0,tab='ds',dn=null;
+const look=new T.Vector3(0,0,-2),lookT=new T.Vector3(),camT=new T.Vector3(),m2=new T.Vector2(2,2);
+let lastPick=-1,picked=null;const ray=new T.Raycaster();ray.params.Points.threshold=.045;
+const clock=new T.Clock(),tip=$('tip'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// 界面
+R.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML='<i style="color:'+r.c+'"></i>'+r.n;
+ b.onpointerenter=()=>chip=r;b.onpointerleave=()=>chip=null;b.onclick=()=>open(r);$('chips').appendChild(b)});
+const FX=[['运动与决策','额叶规划动作，也做判断'],['躯体感觉','顶叶整合触觉与空间位置'],['听觉与语言','颞叶把声音变成语义'],['情绪与音乐','右侧颞叶处理情绪与旋律'],['视觉','枕叶解析眼睛看到的画面'],['运动协调','小脑校准动作的精度'],['呼吸与觉醒','脑干维持基础生命节律']];
+const fxe=FX.map((f,i)=>{const d=document.createElement('div');d.className='fx';d.innerHTML='<b>'+f[0]+'</b><span>'+f[1]+'</span>';d.style.setProperty('--c',R[i].c);$('fxs').appendChild(d);
+ const l=document.createElement('div');l.className='ln';l.style.setProperty('--c',R[i].c);$('fxs').appendChild(l);return [d,l]});
+const _v=new T.Vector3();
+function render(){const r=sel;$('pe').textContent=r.e;$('ph').textContent=r.n;$('pf').textContent=r.fn;
+ document.documentElement.style.setProperty('--rc',r.c);
+ const ids=[['left-frontal','right-frontal'],['left-parietal','right-parietal'],['left-temporal'],['right-temporal'],['left-occipital','right-occipital'],['cerebellum'],['brainstem']][R.indexOf(r)];
+ const tabs={ds:'datasets',md:'models',ap:'applications'},labels={ds:'数据集',md:'模型',ap:'应用场景'};
+ $('ls').replaceChildren(...ids.map(id=>{
+   const li=document.createElement('li'),a=document.createElement('a');
+   const name=ids.length>1?(id.startsWith('left-')?'左':'右')+r.n:r.n;
+   a.textContent='进入'+name+' · '+labels[tab]+' →';
+   a.href='../../#/regions/'+id+'/'+tabs[tab];a.target='_top';
+   a.onclick=e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();diveInto(r,a.hash)};
+   li.append(a);return li;
+ }));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab))}
+function open(r){sel=r;render();$('pn').classList.add('on')}
+function close(){sel=null;$('pn').classList.remove('on');document.documentElement.style.setProperty('--rc','#7951b0')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;render()});
+$('x').onclick=close;$('go').onclick=()=>{auto=true};$('viewBrain').onclick=()=>{auto=false;tp=pp=1;brain.quaternion.setFromEuler(new T.Euler(.10,-.82,0));cam.position.set(0,.2,7.5);look.set(0,0,0);cam.lookAt(look)};
+const toggle=()=>{if(pp>.85)exT=exT?0:1};$('ex').onclick=toggle;
+addEventListener('contextmenu',e=>{e.preventDefault();toggle()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowDown')tp=Math.min(1,tp+.03);if(e.key==='ArrowUp')tp=Math.max(0,tp-.03)});
+addEventListener('wheel',e=>{if(sel||e.target.closest('#pn'))return;auto=false;tp=Math.min(1,Math.max(0,tp+e.deltaY*.00028))},{passive:true});
+let ly=null;addEventListener('touchstart',e=>ly=e.touches[0].clientY,{passive:true});
+addEventListener('touchmove',e=>{if(sel||drag||ly==null)return;const y=e.touches[0].clientY;tp=Math.min(1,Math.max(0,tp+(ly-y)*.0013));ly=y},{passive:true});
+function setM(e){m2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)}
+addEventListener('pointermove',e=>{setM(e);mx=m2.x;my=m2.y;dragMove(e);tip.style.transform='translate('+(e.clientX+14)+'px,'+(e.clientY+14)+'px)'});
+addEventListener('pointerdown',e=>{setM(e);dn=[e.clientX,e.clientY];if(e.button===0&&!sel&&pp>.95&&!e.target.closest('#pn,#chips,#bar,#hero button')){drag={x:e.clientX,y:e.clientY};vx=vy=0;idle=0}});
+addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});
+addEventListener('pointerup',e=>{if(!dn||e.button!==0||e.target.closest('#pn,#chips,#bar,#hero button'))return;
+ if(Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6&&hov)open(hov);dn=null});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight)});
+
+function loop(){
+ requestAnimationFrame(loop);
+ const dt=Math.min(clock.getDelta(),.05);U.uT.value+=dt;
+ if(dive){diveK=Math.min(1,diveK+dt/.85);if(diveK>=1)finishDive()}else diveK=Math.max(0,diveK-dt*1.1);U.uSignalTime.value=reduce?0:U.uT.value;
+ if(auto){
+  const phase=T.MathUtils.smoothstep(pp,.48,.52);
+  const autoRate=.035*T.MathUtils.lerp(2,1.5,phase);
+  tp=Math.min(1,tp+dt*autoRate);if(tp>=1)auto=false;
+ }
+ const previous=pp;
+ pp+=(tp-pp)*Math.min(1,dt*(reduce?8:1.5));U.uP.value=pp;
+ const speed=Math.min(1,Math.abs(pp-previous)/Math.max(dt,.001)*9);
+ flightSpeed+=(speed-flightSpeed)*Math.min(1,dt*3);
+ travel.uTime.value=reduce?0:U.uT.value;travel.uTravel.value=pp;travel.uSpeed.value=reduce?0:flightSpeed;
+ travel.uFade.value=1-T.MathUtils.smoothstep(pp,.46,.64);
+ tunnel.visible=pp<.64;
+ const ahead=Math.min(1,pp/.5+.2);beacon.position.copy(PATH.getPointAt(ahead));
+ beacon.material.uniforms.uGlow.value=(.45+T.MathUtils.smoothstep(pp,0,.48)*1.4)*(1-T.MathUtils.smoothstep(pp,.48,.59));
+ beacon.visible=pp<.59&&!sel;
+ flash.style.opacity=reduce?0:Math.max(diveK*diveK*.96,sel?0:Math.exp(-Math.pow((pp-.505)/.014,2))*.52);updWarp();
+ const e=pp*pp*(3-2*pp);
+ ex+=(exT-ex)*Math.min(1,dt*3.5);
+ if(sel){const k=R[R.indexOf(sel)].ctr;qT.setFromAxisAngle(AY,Math.hypot(k[0],k[2]+.2)<.5?0:Math.atan2(-k[0],k[2]));brain.quaternion.slerp(qT,Math.min(1,dt*3));vx=vy=0}
+ else if(!drag){if(Math.abs(vx)+Math.abs(vy)>.0004){spin(vx,vy);vx*=.94;vy*=.94;idle=0}else{idle+=dt;if(idle>2&&!reduce)spin(dt*.12,0)}}
+ // 悬停检测
+ hov=null;
+ if(pp>.9){
+  if(U.uT.value-lastPick>.08){brain.updateMatrixWorld(true);ray.setFromCamera(m2,cam);const h=ray.intersectObjects(depthParts);picked=h.length?R[h[0].object.userData.region]:null;lastPick=U.uT.value}
+  hov=chip||picked;
+ }
+ pts.forEach((p,i)=>{p.position.copy(dirs[i]).multiplyScalar(ex*1.7);
+  depthParts[i].position.copy(p.position);depthParts[i].visible=pp>.985;signalPoints[i].position.copy(p.position);signalPoints[i].visible=pp>.985;
+
+  const t=(R[i]===hov||R[i]===sel)?1:0,u=mats[i].uniforms.uHov;u.value+=(t-u.value)*Math.min(1,dt*8)});
+ // 相机
+ if(sel){const i=R.indexOf(sel),c=new T.Vector3(...sel.ctr).add(pts[i].position);brain.localToWorld(c);
+  camT.copy(c).add(new T.Vector3(0,.3-.2*diveK,3.4-2.7*diveK));lookT.copy(c).add(new T.Vector3(innerWidth>700?1.1*(1-diveK):0,0,0))}
+ else if(pp<.5){const t=pp/.5;camT.copy(PATH.getPointAt(t));camT.x+=mx*.4;camT.y+=my*.25;lookT.copy(PATH.getPointAt(t)).addScaledVector(PATH.getTangentAt(t),6)}
+ else{const u=(pp-.5)/.5,s=u*u*(3-2*u);camT.set(mx*.6*s,(my*.3+.2)*s,12-4.5*s+ex*1.6*s);lookT.set(0,0,-12*(1-s))}
+ cam.position.lerp(camT,Math.min(1,dt*5));look.lerp(lookT,Math.min(1,dt*5));cam.lookAt(look);
+ const flying=!sel&&pp<.54&&!reduce;
+ const fovTarget=55+(flying?flightSpeed*13:0)+diveK*24;
+ cam.fov+=(fovTarget-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix();
+ let bankTarget=0;
+ if(flying){const t=Math.min(.98,pp/.5);pathHere.copy(PATH.getTangentAt(t));pathAhead.copy(PATH.getTangentAt(Math.min(1,t+.035)));bankTarget=T.MathUtils.clamp((pathAhead.x-pathHere.x)*flightSpeed*1.3,-.065,.065)}
+ bank+=(bankTarget-bank)*Math.min(1,dt*3);cam.rotateZ(bank);
+ const cp=pp<.08?'':pp<.3?'每一张卡片，都是一块可调用的能力。':pp<.48?'数据集、模型、应用，沿着同一条通路。':(pp>.52&&pp<.72)?'沿着真实表面，光点勾勒沟回。':'';
+ if(cp!==capT){capT=cp;$('cap').style.opacity=0;setTimeout(()=>{$('cap').textContent=capT;$('cap').style.opacity=capT?1:0},250)}
+ // 功能标注：随光点沿弧线汇聚依次出现
+ fxe.forEach((o,i)=>{const d=o[0],l=o[1];
+  const a=Math.min(1,Math.max(0,(pp-(.55+i*.055))/.06)),op=sel?0:a*(pp>.95?.6:1);
+  d.style.opacity=op;l.style.opacity=op;
+  if(op<.01)return;
+  _v.set(...R[i].ctr).add(pts[i].position);brain.localToWorld(_v);_v.project(cam);
+  const x=(_v.x+1)/2*innerWidth,y=(1-_v.y)/2*innerHeight;
+  let dx=x-innerWidth/2,dy=y-innerHeight/2,n=Math.hypot(dx,dy);
+  if(n<50){const t=i*.9;dx=Math.cos(t);dy=Math.sin(t);n=1}
+  const ox=dx/n*90,oy=dy/n*90;
+  const right=ox>=0;
+  d.style.transform='translate('+(x+ox)+'px,'+(y+oy)+'px) translate('+(right?'0':'-100%')+',-50%)';
+  d.style.textAlign=right?'left':'right';d.classList.toggle('r',!right);
+  l.style.width=Math.hypot(ox,oy)+'px';
+  l.style.transform='translate('+x+'px,'+y+'px) rotate('+Math.atan2(oy,ox)+'rad)';
+ });
+ // 界面状态
+ $('pgi').style.width=(pp*100)+'%';
+ $('hero').style.opacity=Math.max(0,1-pp*5);$('hero').style.visibility=pp>.2?'hidden':'visible';
+ $('chips').style.opacity=pp>.9?1:0;$('chips').style.pointerEvents=pp>.9?'auto':'none';
+ $('ex').style.display=pp>.85?'':'none';
+ $('hint').textContent=pp<.9?'滚动向前推进':(sel?'点击其他脑区切换，Esc 关闭':'左键拖动旋转，右键散开 / 收起，点击脑区进入');
+ tip.textContent=hov?hov.n:'';tip.style.opacity=hov&&!sel?1:0;
+ rd.domElement.style.cursor=drag?'grabbing':hov?'pointer':(pp>.95?'grab':'default');
+ rd.render(sc,cam);
+}
+let diveK=0,dive=null;
+const warpU={uK:{value:0},uPix:{value:rd.getPixelRatio()},uCol:{value:new T.Color('#fff')}};
+const warp=(()=>{const N=1500,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){const a=Math.random()*6.283,r=1.2+Math.pow(Math.random(),.6)*9;pos.set([Math.cos(a)*r,Math.sin(a)*r*.7,-Math.random()*40],i*3)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
+ const m=new T.ShaderMaterial({uniforms:warpU,transparent:true,depthWrite:false,depthTest:false,
+  vertexShader:'uniform float uK,uPix;varying float vA;void main(){vec3 p=position;p.z=mod(p.z+uK*70.,40.)-40.;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;vA=smoothstep(0.,6.,-mv.z)*(1.-smoothstep(26.,40.,-mv.z))*sin(min(1.,uK*1.1)*3.14159);gl_PointSize=min(46.,uPix*(70.+uK*110.)/max(-mv.z,.4));}',
+  fragmentShader:'uniform vec3 uCol;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(uCol,pow(1.-d*2.,1.2)*vA);}'});
+ const o=new T.Points(g,m);o.frustumCulled=false;o.visible=false;sc.add(o);return o})();
+function updWarp(){warp.visible=!reduce&&diveK>.01;if(!warp.visible)return;warp.position.copy(cam.position);warp.quaternion.copy(cam.quaternion);warpU.uK.value=diveK}
+function tintFlash(c){warpU.uCol.value.set(c).lerp(new T.Color('#fff'),.35);flash.style.background='radial-gradient(ellipse at center,#fff 0%,color-mix(in srgb,'+c+' 38%,#fff) 34%,'+c+' 100%)'}
+function finishDive(){if(!dive)return;const d=dive;dive=null;
+ try{sessionStorage.setItem('atlasDive',JSON.stringify({color:d.color,at:Date.now()}))}catch{}
+ top.location.hash=d.hash}
+function diveInto(r,hash){if(dive)return;dive={hash,color:r.c};if(reduce){finishDive();return}tintFlash(r.c);document.body.classList.add('diving');$('pn').classList.remove('on');setTimeout(finishDive,2600)}
+const params=new URLSearchParams(location.search);
+if(params.has('view'))$('viewBrain').click();
+const fromId=params.get('from'),fromGroup=[['left-frontal','right-frontal'],['left-parietal','right-parietal'],['left-temporal'],['right-temporal'],['left-occipital','right-occipital'],['cerebellum'],['brainstem']].findIndex(g=>g.includes(fromId));
+if(fromGroup>=0&&!reduce){
+ // Start inside the region we just left, then pull back out to the whole brain.
+ const r=R[fromGroup],k=r.ctr;sel=r;
+ qT.setFromAxisAngle(AY,Math.hypot(k[0],k[2]+.2)<.5?0:Math.atan2(-k[0],k[2]));brain.quaternion.copy(qT);brain.updateMatrixWorld(true);
+ const c=new T.Vector3(...k);brain.localToWorld(c);cam.position.copy(c).add(new T.Vector3(0,.1,.7));look.copy(c);cam.lookAt(look);
+ diveK=1;tintFlash(r.c);setTimeout(()=>{sel=null},60);
+}
+loop();
+</script>
+<!-- Anatomy: OpenNeuro ds006128 v1.0.11 sub-01, CC0. Cortical parcels are navigation groups; cerebellum/brainstem are smoothed MRI segmentation surfaces, not folia-level models. Source SHA256: 711c8f67dcfb1a47bcd4d5cbcfc9a50dae107873c6a1045f42024bd923aac083 -->
+</body>
+</html>

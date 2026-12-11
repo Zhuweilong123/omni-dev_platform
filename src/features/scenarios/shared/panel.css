@@ -1,0 +1,33 @@
+﻿.scenarioWorkspace{width:min(100%,1060px);margin-inline:auto;padding-inline:clamp(12px,4vw,46px)}
+.scenarioWorkspace>article{max-width:none;margin-inline:auto;padding:clamp(14px,3vw,32px)}
+.scenarioWorkspace .meta{color:#bac8cf}
+.gamePanel,.raceCockpit{width:min(100%,860px);margin:18px auto 0;border:1px solid #344551;border-radius:14px;overflow:hidden;background:#101923}
+.gamePanel:focus-visible,.raceCockpit:focus-visible{outline:2px solid #a3d7c9;outline-offset:3px}
+.gameReadout,.gameToolbar{display:flex;align-items:center;gap:12px;font-size:14px;color:#b3c2ce}
+.gameReadout{justify-content:space-between}.gameReadout b{font:600 15px/1.4 Consolas,monospace;color:#eef4f9}
+.gameToolbar{padding:12px 16px;flex-wrap:wrap;border-top:1px solid #37434e;background:#121e28}
+.gameToolbar>span{margin-right:auto}.gameButton{border:1px solid #475e66;background:#20343b;color:#d2e8e4;border-radius:7px;padding:7px 13px;font-size:14px}
+.gameButton.primary{background:#afdfcf;color:#142e29;border-color:#b7e5d7}.gameButton:hover{filter:brightness(1.15)}
+.gameButton:disabled{opacity:.5;cursor:default}
+.fullscreenError{flex-basis:100%;color:#ffc0a8;font-size:12px}
+.gamePanel:fullscreen,.raceCockpit:fullscreen{width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;overflow:auto;background:#101923;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.gamePanel:fullscreen::backdrop,.raceCockpit:fullscreen::backdrop{background:#101923}
+.gamePanel:fullscreen>.gameToolbar,.raceCockpit:fullscreen>.gameToolbar{flex-shrink:0;margin-top:auto}
+.gamePanel:fullscreen>.stageSlot{flex:1;overflow:auto}
+.gamePanel:fullscreen .maze{width:min(90vw,calc(100dvh - 220px),760px)}
+.raceCockpit:fullscreen .raceViewport{flex:1;min-height:200px}
+.raceCockpit:fullscreen .raceViewport canvas{height:100%;position:absolute;inset:0}
+.raceCockpit:fullscreen .instruments,.raceCockpit:fullscreen .raceModeBar{flex-shrink:0}
+.raceCockpit:fullscreen .raceReplay{flex-shrink:0;max-height:24dvh;overflow:auto}
+@media(max-width:520px){.gameToolbar{gap:6px;padding:10px}.gameToolbar>span{flex-basis:100%}.gameButton{padding:7px 10px}}
+
+.modelReplay{padding:16px;background:#16232e;border-top:1px solid #344551;flex:none!important;overflow:auto}
+.modelReplay h3{margin:0 0 12px;font-size:15px}
+.modelReplayControls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.modelReplay label,.modelReplay p{font-size:12px;color:#b3c2ce}
+.modelReplay select{background:#20343b;color:#e2ecfa;border:1px solid #475e66;padding:6px;border-radius:5px}
+.targetGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:650px;margin:12px auto}
+.targetGrid span{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;border:1px solid #435464;border-radius:6px}
+.targetGrid small{font-size:10px;color:#849cae}.targetGrid [data-active=true]{background:#31594f;border-color:#91dbbf}
+.gamePanel:fullscreen>.modelReplay{max-height:40dvh}
+@media(max-width:480px){.targetGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}

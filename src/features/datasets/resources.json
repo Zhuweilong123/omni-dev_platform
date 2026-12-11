@@ -1,0 +1,15 @@
+[
+  {
+    "id": "visual-signal",
+    "tab": "datasets",
+    "title": "视觉节律 · 三通道合成信号",
+    "description": "本项目生成的 1 秒、10 Hz 正弦波，供开发者测试 CSV 导入。通道名模拟枕区电极，数值为合成幅值。",
+    "regions": [
+      "left-occipital",
+      "right-occipital"
+    ],
+    "meta": "250 Hz / O1、Oz、O2 / CSV",
+    "source": "项目生成 · CC0",
+    "links": []
+  }
+]
