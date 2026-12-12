@@ -1,9 +1,30 @@
-﻿.mazeStage{background:radial-gradient(ellipse at 50% 60%,#193d43,#101f2a 70%);padding:18px}
-.maze{display:grid;width:min(100%,410px);margin:18px auto 12px;border:5px solid #254353;border-radius:8px;overflow:hidden;box-shadow:0 12px 36px #0004}
-.maze span{aspect-ratio:1;position:relative;display:grid;place-items:center}
-.maze .wall{background:linear-gradient(155deg,#385565,#283e50);box-shadow:inset 0 1px #ffffff18,inset -1px -2px #12253066}
-.maze .path{background:#11232d}.mazePlayer,.mazeTrail,.mazeExit{position:absolute}
-.mazePlayer{width:43%;height:43%;border-radius:50%;background:#ddfff4;box-shadow:0 0 0 3px #56d1ba60,0 0 13px #59fada}
-.mazeTrail{width:16%;height:16%;border-radius:50%;background:#4f8e89}
-.mazeExit{width:44%;height:44%;border:2px solid #ffca7c;transform:rotate(45deg);background:#aa733b50}
-.mazeKey{display:flex;gap:20px;justify-content:center;font-size:13px;color:#9cdccf}.mazeKey span+span{color:#eccb94}
+.scenarioWorkspace .stageSlot>.mazeStage{
+  background:radial-gradient(ellipse,#08274270,transparent 69%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;
+  padding:10px clamp(4px,2vw,24px);isolation:isolate
+}
+.mazeStage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#5089be75 .78px,transparent 1.1px) center/22px 19px;mask-image:radial-gradient(ellipse,#000 22%,transparent 78%)}
+.mazeStage .gameReadout{position:absolute;left:0;right:0;top:12px;z-index:1}
+.mazeProjection{width:min(76%,clamp(395px,54vh,590px));perspective:950px;aspect-ratio:1.23;display:grid;place-items:center}
+.mazeSurface{display:block;width:95%;overflow:visible;transform:rotateX(35deg) translateY(-5%);filter:drop-shadow(0 12px 14px #0099ff26)}
+.gamePanel:fullscreen .mazeProjection{width:min(78%,74dvh,760px)}
+.mazeCursor{transition:transform .13s ease-out}
+.mazePulse{animation:mazePing 2s ease-out infinite}
+@keyframes mazePing{0%{r:10px}to{r:26px;opacity:0}}
+.mazeBeacon{filter:drop-shadow(0 0 7px #a372ff) drop-shadow(0 0 5px #6d30ff)}
+.mazeNav,.mazeNav>div,.mazeNav span{display:flex;align-items:center;justify-content:center}
+.mazeNav{gap:clamp(12px,2vw,24px);position:relative;margin-top:8px;flex-wrap:wrap}
+.mazeNav span{gap:8px;font-size:12px;color:#adbed2;min-width:72px}
+.mazeNav span:before{content:"";width:7px;height:7px;border-radius:50%;background:#dcffff;box-shadow:0 0 7px 2px #00bfff}
+.mazeNav span:last-child:before{border-radius:0;transform:rotate(45deg);background:#d7bbff;box-shadow:0 0 7px 2px #9463ff}
+.mazeNav>div{gap:5px}
+.mazeNav button{font:20px/1 var(--mono);height:40px;width:43px;border-radius:6px;color:#bdeaff;border:1px solid #163349;background:#07121d;touch-action:manipulation}
+.mazeNav button:enabled:is(:hover,:active,:focus-visible){background:#093552;color:white;border-color:#5acbff}
+@media(max-width:1000px){
+ .mazeStage .gameReadout{position:relative;top:auto;width:100%}
+ .mazeProjection{width:min(92%,460px)}
+}
+@media(max-width:540px){
+ .mazeNav{gap:8px}.mazeNav span{min-width:0;font-size:11px}.mazeNav button{width:34px}
+ .mazeNav>div{gap:3px}
+}

@@ -8,7 +8,7 @@
       "left-parietal",
       "right-parietal"
     ],
-    "meta": "方向键上下左右移动",
+    "meta": "使用方向键或屏幕按钮移动至菱形出口",
     "source": "空间导航",
     "links": []
   },
@@ -16,7 +16,7 @@
     "id": "race",
     "tab": "applications",
     "title": "赛道小车",
-    "description": "车辆自动向前行驶。沿山路过弯、避开路锥，完成一圈后继续下一圈。关联左右额叶运动区，突出左右手转向动作的计划与执行。",
+    "description": "车辆自动向前行驶。沿夜间赛道过弯、避开路锥，完成一圈后继续下一圈。关联左右额叶运动区，突出左右手转向动作的计划与执行。",
     "regions": [
       "left-frontal",
       "right-frontal"
@@ -34,7 +34,7 @@
       "left-occipital",
       "right-occipital"
     ],
-    "meta": "方向键选字，回车确认，退格删除；也可直接按字母键",
+    "meta": "方向键选字，回车确认，退格删除；也可直接按字母键或点按屏幕键盘",
     "source": "视觉选择",
     "links": []
   },

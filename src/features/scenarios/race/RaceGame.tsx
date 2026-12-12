@@ -1,12 +1,13 @@
 ﻿import {useEffect,useRef,useState} from 'react'
 import {connectGame,dispatchGameAction,keyboardAction} from '../controls/control'
 import {controlCar,drive,lapLength,leaveLaneControl,newDrive,roadCenter,selectLane,tapSteeringDuration,type SteeringDirection} from './driving'
+import {nightSky} from './night'
 import {paintRace} from './scene'
 import {createChaseView} from './chaseView'
 import {RaceReplay,type ReplayResult,type ReplayTrial} from './RaceReplay'
 import './race.css'
 import {FullscreenButton} from '../shared/FullscreenButton'
-import {LaunchOverlay} from '../shared/LaunchOverlay'
+import {LaunchPrompt} from '../shared/LaunchPrompt'
 
 const simulationHz=120
 const simulationStep=1/simulationHz
@@ -113,16 +114,17 @@ export function RaceGame(){
     const surface=canvas.current!
     const view=chase.current
     const ctx=view?null:surface.getContext('2d')
-    let width=1,height=1
+    let width=1,height=1,sky:HTMLCanvasElement|undefined
     function paint(dt=0){
       if(view)view.paint(car.current,dt)
-      else if(ctx)paintRace(ctx,car.current,width,height)
+      else if(ctx&&sky)paintRace(ctx,car.current,width,height,sky)
     }
     function resize(){
       width=surface.clientWidth
       height=surface.clientHeight
       if(view)view.resize(width,height)
       else if(ctx){
+        sky=nightSky(width,height)
         const ratio=Math.min(window.devicePixelRatio,2)
         surface.width=Math.round(width*ratio)
         surface.height=Math.round(height*ratio)
@@ -184,6 +186,7 @@ export function RaceGame(){
     }
   },[playing,paused,mode])
 
+  const lapDistance=hud.distance%lapLength
   const steeringPercent=Math.round(Math.abs(hud.steer)*100)
   const steeringStatus=paused?'已暂停':hud.input<0?'左转指令':hud.input>0?'右转指令':steeringPercent?'回正中':'无转向指令'
   const steeringResponse=steeringPercent===0?'0%':`${hud.steer<0?'左':'右'} ${steeringPercent}%`
@@ -215,15 +218,14 @@ export function RaceGame(){
       </div>
       <span className="raceModeShortcut"><kbd>Q</kbd> 切换</span>
     </div>
-    <div className="raceViewport"><div className="raceSkyline" aria-hidden="true"/><canvas ref={canvas} aria-label="山间循环赛道与小车"/>
+    <div className="raceViewport"><canvas ref={canvas} aria-label="夜间循环赛道与小车"/>
       <span className="raceFlag">第 {Math.floor(hud.distance/lapLength)+1} 圈</span>
+      <div className="raceLap" aria-label="单圈进度" role="progressbar" aria-valuenow={Math.floor(lapDistance)} aria-valuemax={lapLength}>
+        <i style={{transform:'scaleX('+(lapDistance/lapLength)+')'}}/>
+      </div>
       {(paused||hud.impact>0||hud.offRoad)&&<span className="raceNotice">{paused?'已暂停':hud.impact>0?'碰到路锥 · 减速':'驶入路肩 · 减速'}</span>}
-      {!playing&&<LaunchOverlay title="赛道小车"
-        hint={brainMode?'脑控模式：回放模型预测，想象左右手切换车道，脚加速、舌减速。':'沿山路过弯、避开路锥，完成一圈后继续下一圈。'}
-        keys={brainMode?['选择模型后点“开始回放”','Q 切回按键控制']:['← → 转向 · ↑ ↓ 调速','Q 切换脑控模式']}
-        onStart={()=>restart()}/>}
     </div>
-    <div className="instruments">
+    {playing&&<div className="instruments">
       {brainMode?<div className="raceSteering" role="group" aria-label="车道状态">
         <div className="raceSteeringReadout">
           <span>{paused?'已暂停':hud.laneChange?'正在换道':'当前车道'}</span><span>{laneLabel}</span>
@@ -261,12 +263,14 @@ export function RaceGame(){
       <div><strong>{Math.round(hud.speed*3.6)}</strong><small>km/h</small></div>
       <div><strong>{Math.floor(hud.distance)}</strong><small>行驶米数</small></div>
       <div><strong>{hud.hits}</strong><small>碰锥次数</small></div>
-    </div>
+    </div>}
     <div hidden={!brainMode}>
       <RaceReplay status={replaying&&paused?'paused':replayStatus} result={replayResult}
         onStart={restart} onStop={()=>stopReplay('stopped')}/>
     </div>
-    <div className="gameToolbar"><span>{replaying?'离线脑控回放':brainMode?'等待脑控指令':playing?'方向键控制车辆':'准备就绪'}</span>
+    <div className="gameToolbar">{playing?<span>{replaying?'离线脑控回放':brainMode?'等待脑控指令':'方向键控制车辆'}</span>:
+        <LaunchPrompt title="赛道小车" onStart={()=>restart()}
+          keys={brainMode?['模型回放切换车道','Q 切回按键控制']:['← → 转向 · ↑ ↓ 调速','避开路锥 · 每圈 1.2 km']}/>}
       <FullscreenButton panel={panel}/>
       {playing ? <>
       <button className="gameButton" onClick={()=>setPaused(!paused)}>{paused?'继续驾驶':'暂停'}</button>

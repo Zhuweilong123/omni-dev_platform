@@ -14,7 +14,6 @@
 .modelReplay h3,.raceReplay h3{font-size:14px;line-height:1.6}
 .replayHelp{font-size:11px;color:#8ea4b4;margin:14px 0;padding:10px 0;border-block:1px solid #ffffff0c}
 .targetGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.targetGrid span{padding:9px 5px;font-size:12px;gap:8px}
-.resourceWorkspace .maze{width:min(100%,440px)}
 .resourceWorkspace .typingStage{display:flex;flex-direction:column;justify-content:center}
 .resourceWorkspace .typingStage .gameReadout{margin-bottom:auto}.resourceWorkspace .keyDeck{width:100%;margin-bottom:auto}
 .resourceWorkspace .raceCockpit{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
@@ -51,7 +50,6 @@
 /* Keep the actual experiment above the fold. */
 header{height:60px}
 .stageSlot>section{padding:18px}
-.resourceWorkspace .maze{width:min(100%,360px);margin-block:12px}
 .resourceWorkspace .raceViewport canvas{height:clamp(280px,29vw,410px)}
 .stage.particleStage{background:radial-gradient(ellipse at 50% 45%,#0b1017,#030609 75%)}
 .particleStage::before,.particleStage .orbit{display:none}

@@ -1,6 +1,7 @@
 ﻿import {GamePanel} from '../shared/GamePanel'
 import type {GameAction} from '../controls/control'
 import {directionOffset} from '../controls/direction'
+import {MazeSurface} from './MazeSurface'
 import './maze.css'
 
 // Seeded depth-first carving creates a connected maze with reproducible levels.
@@ -42,16 +43,21 @@ function advance(state:typeof initial,action:GameAction){
   return {...state,x,y,steps:state.steps+1,trail:new Set(state.trail).add(x+','+y),hint:'',won:x===exitX&&y===board.length-2}
 }
 export function MazeGame(){
-  return <GamePanel model="maze" launch={{title:'四向迷宫',hint:'沿通道走到菱形出口，共 3 张逐级变大的迷宫。',keys:['↑ ↓ ← → 移动','或使用模型回放']}} initial={initial} advance={advance} next={s=>begin(s.level+1)} canContinue={s=>s.level<levels.length-1}>
-    {s=>{
-      const board=levels[s.level],size=board.length
+  return <GamePanel model="maze" launch={{title:'四向迷宫',keys:['方向键或点按移动','抵达菱形出口']}} initial={initial} advance={advance} next={s=>begin(s.level+1)} canContinue={s=>s.level<levels.length-1}>
+    {(s,send)=>{
+      const board=levels[s.level]
       return <section className="mazeStage">
         <div className="gameReadout"><span>关卡 <b>{s.level+1} / {levels.length}</b></span><span>移动 <b>{s.steps} 步</b></span></div>
-        <div className="maze" style={{gridTemplateColumns:'repeat('+size+', 1fr)'}}>{board.flatMap((row,y)=>[...row].map((cell,x)=>{
-          const exit=x===(s.level===0?1:size-2)&&y===size-2
-          return <span key={y*size+x} className={cell==='#'?'wall':'path'}>{exit&&<i className="mazeExit"/>}{x===s.x&&y===s.y?<i className="mazePlayer"/>:s.trail.has(x+','+y)&&<i className="mazeTrail"/>}</span>
-        }))}</div>
-        <div className="mazeKey"><span>● 当前位置</span><span>◇ 出口</span></div>
+        <MazeSurface key={s.level} board={board} state={s}/>
+        <div className="mazeNav">
+          <span>当前位置</span>
+          <div role="group" aria-label="移动方向">
+            {(['left','up','down','right'] as const).map((direction,i)=>
+              <button type="button" key={direction} disabled={!send} aria-label={'向'+'左上下右'[i]+'移动'}
+                onClick={()=>send?.(direction)}>{'←↑↓→'[i]}</button>)}
+          </div>
+          <span>出口</span>
+        </div>
       </section>
     }}
   </GamePanel>

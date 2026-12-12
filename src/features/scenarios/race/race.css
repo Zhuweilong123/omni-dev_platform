@@ -6,12 +6,8 @@
 .raceModeChoices button[aria-pressed="true"]{background:#244542;color:#c8faeb}
 .raceModeShortcut{color:#b6c6cd;font-size:12px;white-space:nowrap}
 .raceModeShortcut kbd{display:inline-block;padding:2px 5px;border:1px solid #475e66;border-radius:4px;color:#e0e8ed}
-.raceViewport{position:relative;isolation:isolate;background:linear-gradient(#345d7a,#96b1c0 21%,#b2c1c2 32%,#a3b7be 42%)}
+.raceViewport{position:relative;isolation:isolate;background:#000}
 .raceViewport canvas{position:relative;display:block;width:100%;height:clamp(225px,32vw,370px)}
-.raceSkyline{position:absolute;inset:0;pointer-events:none}
-.raceSkyline::before,.raceSkyline::after{content:'';position:absolute;inset:0}
-.raceSkyline::before{background:#8299a7;clip-path:polygon(0 24%,6% 21%,10% 17%,14% 19%,20% 13%,24% 15%,31% 22%,36% 20%,43% 25%,51% 20%,56% 21%,64% 13%,68% 16%,74% 13%,79% 9%,86% 17%,92% 16%,100% 22%,100% 34%,0 34%)}
-.raceSkyline::after{background:linear-gradient(#647e89 15%,#a3b7be 30%);clip-path:polygon(0 22%,7% 19%,13% 23%,22% 26%,30% 21%,37% 23%,44% 27%,55% 28%,60% 26%,65% 21%,72% 25%,81% 21%,87% 22%,94% 18%,100% 19%,100% 35%,0 35%)}
 .raceViewport .raceCanvasHidden{visibility:hidden}
 .raceViewport .raceWebgl{position:absolute;inset:0;height:100%;pointer-events:none}
 .raceFlag,.raceNotice{position:absolute;top:13px;padding:4px 10px;background:#101b29d9;border-radius:5px;color:#f5eee4;font-size:14px}

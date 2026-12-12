@@ -6,12 +6,12 @@ function material(color:number, roughness=.55, metalness=0) {
 
 export function createSportsCar() {
   const body = new THREE.Group()
-  const paint = material(0x16b9b1,.26,.35)
-  const trim = material(0x121a25)
-  const glass = material(0x263c50,.26,.38)
+  const paint = material(0x9bc7f4,.28,.38)
+  const trim = material(0x07101c)
+  const glass = material(0x07111f,.18,.34)
   const tire = material(0x15171b,.88)
   const alloy = material(0x97afba,.31,.48)
-  const tail = new THREE.MeshStandardMaterial({color:0xff3153,emissive:0xff1234,emissiveIntensity:1.2})
+  const tail = new THREE.MeshStandardMaterial({color:0xff0827,emissive:0xff0021,emissiveIntensity:1.8})
   const head = new THREE.MeshStandardMaterial({color:0xe2fbff,emissive:0x88eaff,emissiveIntensity:.65})
 
   function box(parent:THREE.Group, width:number,height:number,length:number,
@@ -57,20 +57,24 @@ export function createSportsCar() {
     meshSurface([...a,...b,...c,...a,...c,...d],surface)
   }
   const rearLeft=[-.71,.99,-1.46],rearRight=[.71,.99,-1.46]
-  const roofLeft=[-.57,1.41,-.54],roofRight=[.57,1.41,-.54]
-  const frontLeft=[-.53,1.40,.28],frontRight=[.53,1.40,.28]
+  const roofLeft=[-.58,1.28,-.54],roofRight=[.58,1.28,-.54]
+  const frontLeft=[-.53,1.27,.28],frontRight=[.53,1.27,.28]
   const hoodLeft=[-.72,.84,.96],hoodRight=[.72,.84,.96]
   panel(rearLeft,roofLeft,roofRight,rearRight,glass)
   panel(roofLeft,frontLeft,frontRight,roofRight,paint)
   panel(frontLeft,hoodLeft,hoodRight,frontRight,glass)
   panel(rearLeft,hoodLeft,frontLeft,roofLeft,glass)
   panel(rearRight,roofRight,frontRight,hoodRight,glass)
-  box(body,1.65,.21,.10,0,.39,-2.22,trim)
+  box(body,1.66,.38,.10,0,.465,-2.198,trim)
+  box(body,1.54,.029,.04,0,.682,-2.21,tail)
+  box(body,1.41,.037,.055,0,.24,-2.27,head)
+  for(let i=-3;i<=3;i++)box(body,.039,.155,.23,i*.18,.301,-2.185,trim)
   box(body,1.59,.075,.33,0,.23,-2.10,trim)
-  box(body,1.75,.065,.32,0,.99,-1.99,trim)
+  box(body,1.94,.055,.31,0,1.045,-1.99,trim)
   for(const side of [-1,1]){
-    box(body,.10,.13,.15,side*.54,.91,-2.00,trim)
-    box(body,.63,.069,.045,side*.48,.613,-2.201,tail)
+    box(body,.10,.13,.15,side*.54,.965,-2.00,trim)
+    box(body,.75,.056,.045,side*.43,.585,-2.244,tail)
+    box(body,.29,.04,.055,side*.65,.502,-2.241,tail)
     box(body,.38,.055,.045,side*.43,.429,2.13,head)
     box(body,.115,.05,.21,side*.83,.89,.35,paint)
     box(body,.10,.09,1.66,side*.93,.29,0,trim)

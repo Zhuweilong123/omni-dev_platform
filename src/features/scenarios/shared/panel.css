@@ -14,7 +14,6 @@
 .gamePanel:fullscreen::backdrop,.raceCockpit:fullscreen::backdrop{background:#101923}
 .gamePanel:fullscreen>.gameToolbar,.raceCockpit:fullscreen>.gameToolbar{flex-shrink:0;margin-top:auto}
 .gamePanel:fullscreen>.stageSlot{flex:1;overflow:auto}
-.gamePanel:fullscreen .maze{width:min(90vw,calc(100dvh - 220px),760px)}
 .raceCockpit:fullscreen .raceViewport{flex:1;min-height:200px}
 .raceCockpit:fullscreen .raceViewport canvas{height:100%;position:absolute;inset:0}
 .raceCockpit:fullscreen .instruments,.raceCockpit:fullscreen .raceModeBar{flex-shrink:0}
