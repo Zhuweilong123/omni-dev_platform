@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教学大屏 · 金沙成像预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#efdeb9;font:14px system-ui;display:grid;place-items:center;min-height:100dvh}
+main{width:min(100%,1280px,calc((100dvh - 68px)*1.77778))}
+canvas{display:block;width:100%}footer{display:flex;align-items:center;gap:16px;padding:10px 4%}
+button{background:none;border:none;color:inherit;cursor:pointer;padding:10px 0;font:inherit}
+input{flex:1;min-width:0;accent-color:#e3ba75;height:3px}output{font-variant-numeric:tabular-nums;color:#baaa8b}
+</style>
+<main>
+<canvas width="1280" height="720" aria-label="金沙从底座向上汇聚成教学大屏，随后归位至课堂"></canvas>
+<footer><button id="play">暂停</button><input type="range" min="0" max="7" value="0" step=".01" aria-label="进度"><output>0.0 / 7.0</output><button id="again">重播</button></footer>
+</main>
+<script type="module" src="./sand.js"></script>
+</html>

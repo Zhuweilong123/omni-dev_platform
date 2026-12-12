@@ -167,7 +167,7 @@ export function Paradigms(){
  {([['setup','设备布置',current.setup],['application','典型应用',current.application]] as const).map(([type,label,description])=>{
   const path='./paradigm-media/'+current.media+'-'+type
   const sand=current.media==='lab'||current.media==='k12'
-  const revision=sand?'?v=sand-unified-1':''
+  const revision=sand?'?v=sand-flow-v3':''
   return <figure key={path} className={activeVideo===type?'playingGuide':undefined}><figcaption><h3>{label}</h3></figcaption>
    <video data-guide={type} controls playsInline preload="metadata" poster={path+(sand?'.png':'.webp')+revision} src={path+'.mp4'+revision} aria-label={current.name+' · '+description} onPlay={e=>{const active=e.currentTarget;setActiveVideo(type);detail.current?.querySelectorAll('video').forEach(v=>{if(v!==active)v.pause()})}}/>
   </figure>

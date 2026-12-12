@@ -51,7 +51,7 @@ Git 仓库包含源码、公开资源、模型、演示媒体、工具、配置�
 
 ## 独立设计预览
 
-K12 沙画 V2 视觉试作保留在 `/previews/k12-sand-v2/index.html`，制作说明见 `tools/lab-scene/PREVIEW-V2.md`。正式范式卡片的实验室、K12 两组“设备布置＋典型应用”已统一采用这一沙画方向，共四段 36 秒视频；当前制作与导出说明见 `tools/lab-scene/UNIFIED-SAND.md`。
+实验室与 K12 卡片的四段 36 秒视频采用 V3 无手流沙效果。访问 `/previews/k12-sand-v3/index.html` 可拖动查看教学大屏的成形过程。制作与导出说明见 `tools/lab-scene/UNIFIED-SAND.md`。原有的手绘试作保留在 `/previews/k12-sand-v2/index.html`。
 
 
 ## 新手模式与第一个项目
