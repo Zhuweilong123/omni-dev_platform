@@ -1,5 +1,6 @@
 """Local/shared forum service. Python standard library only; SQLite persists posts."""
 import argparse
+import rankings
 import json
 import os
 import sqlite3
@@ -34,6 +35,19 @@ class Store:
                 CREATE INDEX IF NOT EXISTS replies_topic ON replies(topic_id);
                 CREATE INDEX IF NOT EXISTS topics_updated ON topics(updated);
             ''')
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS forum_examples(
+                    id TEXT PRIMARY KEY, payload TEXT NOT NULL, day_rank INTEGER UNIQUE,
+                    day_score INTEGER, trend TEXT);
+                CREATE VIEW IF NOT EXISTS forum_feed AS
+                SELECT t.*, NULL AS sample FROM topics t
+                UNION ALL
+                SELECT id,json_extract(payload,'$.title'),json_extract(payload,'$.body'),
+                    json_extract(payload,'$.author'),json_extract(payload,'$.category'),
+                    json_extract(payload,'$.created'),json_extract(payload,'$.updated'),
+                    'example',payload FROM forum_examples;
+            """)
+            rankings.install(db)
             # Editorial starter material, explicitly distinguished from user discussions.
             seeds = [
                 ('welcome', '欢迎来到脑域开发者论坛', 'general',
@@ -85,6 +99,8 @@ class Store:
                     raise ValueError('请选择有效分类')
                 db.execute('INSERT INTO topics VALUES (?,?,?,?,?,?,?,?)',
                            (id_, title, body, author, category, stamp, stamp, 'discussion'))
+                if data.get('question') is True:
+                    db.execute('INSERT INTO questions VALUES (?,?,NULL)', (id_, rankings.visitor_id(data)))
         return id_
 
     def list(self, query):
@@ -103,20 +119,25 @@ class Store:
             params.extend([q, q])
         where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
         if sort == 'unanswered':
-            where += (' AND ' if where else ' WHERE ') + 'NOT EXISTS (SELECT 1 FROM replies r WHERE r.topic_id=t.id)'
+            where += (' AND ' if where else ' WHERE ') + 't.sample IS NULL AND NOT EXISTS (SELECT 1 FROM replies r WHERE r.topic_id=t.id)'
         order = 't.created DESC, t.id' if sort == 'newest' else 't.updated DESC, t.id'
         with self.connect() as db:
-            total = db.execute('SELECT count(*) FROM topics t' + where, params).fetchone()[0]
-            rows = db.execute('SELECT t.id,t.title,t.author,t.category,t.created,t.updated,t.kind,substr(t.body,1,140) AS excerpt,'
-                              '(SELECT count(*) FROM replies r WHERE r.topic_id=t.id) AS replies FROM topics t' + where +
+            total = db.execute('SELECT count(*) FROM forum_feed t' + where, params).fetchone()[0]
+            rows = db.execute("SELECT t.id,t.title,t.author,t.category,t.created,t.updated,t.kind,json_extract(t.sample,'$.view') AS view,json_extract(t.sample,'$.like') AS [like],json_extract(t.sample,'$.question') AS sampleQuestion,(SELECT CASE WHEN accepted IS NULL THEN 'pending' ELSE 'resolved' END FROM questions WHERE topic_id=t.id) AS question,substr(t.body,1,140) AS excerpt,"
+                              "coalesce(json_array_length(t.sample,'$.replies'),(SELECT count(*) FROM replies r WHERE r.topic_id=t.id)) AS replies FROM forum_feed t" + where +
                               ' ORDER BY ' + order + ' LIMIT 20 OFFSET ?', [*params, (page-1)*20]).fetchall()
-            counts = dict(db.execute('SELECT category,count(*) FROM topics GROUP BY category').fetchall())
-            reply_count = db.execute('SELECT count(*) FROM replies').fetchone()[0]
+            counts = dict(db.execute('SELECT category,count(*) FROM forum_feed GROUP BY category').fetchall())
+            reply_count = db.execute("SELECT count(*) + (SELECT coalesce(sum(json_array_length(payload,'$.replies')),0) FROM forum_examples) FROM replies").fetchone()[0]
         return dict(topics=[dict(r) for r in rows], total=total, page=page, counts=counts, replyCount=reply_count)
 
     def detail(self, id_):
         with self.connect() as db:
-            topic = db.execute('SELECT * FROM topics WHERE id=?', (id_,)).fetchone()
+            sample = db.execute('SELECT payload FROM forum_examples WHERE id=?', (id_,)).fetchone()
+            if sample:
+                topic = json.loads(sample[0])
+                replies = topic.pop('replies')
+                return dict(topic=topic, replies=replies)
+            topic = db.execute("SELECT t.*, (SELECT CASE WHEN accepted IS NULL THEN 'pending' ELSE 'resolved' END FROM questions WHERE topic_id=t.id) AS question FROM topics t WHERE id=?", (id_,)).fetchone()
             if topic is None:
                 raise LookupError('主题不存在或已移除')
             replies = db.execute('SELECT * FROM replies WHERE topic_id=? ORDER BY created,id', (id_,)).fetchall()
@@ -142,7 +163,17 @@ class Handler(SimpleHTTPRequestHandler):
         if not url.path.startswith('/api/'):
             return super().do_GET()
         try:
-            if url.path == '/api/forum/topics':
+            if url.path == '/api/forum/rankings':
+                with self.server.store.connect() as db:
+                    db.execute('BEGIN')
+                    result = rankings.rankings(db)
+                    result['sampleDay'] = [
+                        dict(id=row['id'], title=row['title'], excerpt=row['body'][:90],
+                             score=row['day_score'], trend=json.loads(row['trend']))
+                        for row in db.execute("""SELECT f.id,f.title,f.body,e.day_score,e.trend
+                            FROM forum_examples e JOIN forum_feed f ON f.id=e.id
+                            WHERE e.day_rank IS NOT NULL ORDER BY e.day_rank LIMIT 5""")]
+            elif url.path == '/api/forum/topics':
                 result = self.server.store.list(parse_qs(url.query))
             elif url.path.startswith('/api/forum/topics/'):
                 result = self.server.store.detail(url.path.removeprefix('/api/forum/topics/'))
@@ -169,6 +200,11 @@ class Handler(SimpleHTTPRequestHandler):
             if not isinstance(data, dict):
                 raise ValueError('提交内容无效')
             path = urlsplit(self.path).path
+            if path.startswith('/api/forum/topics/') and path.endswith('/activity'):
+                topic_id = path.removeprefix('/api/forum/topics/').removesuffix('/activity')
+                with self.server.store.connect() as db:
+                    result = rankings.interact(db, topic_id, data, now())
+                return self.response(200, result)
             if path == '/api/forum/topics':
                 id_ = self.server.store.create(data)
             elif path.startswith('/api/forum/topics/') and path.endswith('/replies'):

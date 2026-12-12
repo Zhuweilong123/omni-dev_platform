@@ -1,4 +1,6 @@
 import json
+from datetime import datetime, timedelta, timezone
+import rankings
 import tempfile
 import threading
 import unittest
@@ -21,6 +23,38 @@ class ForumTests(unittest.TestCase):
     def topic(self, **overrides):
         return self.store.create(dict(title='A reproducible test', body='A detailed experiment record.',
                                       author='Researcher', category='hardware', **overrides))
+
+    def test_heat_windows_and_unique_activity(self):
+        key = self.topic()
+        now = datetime.now(timezone.utc)
+        with self.store.connect() as db:
+            db.execute('UPDATE topics SET created=? WHERE id=?', ((now-timedelta(days=2)).isoformat(), key))
+            result = rankings.rankings(db)
+            self.assertNotIn(key, [r['id'] for r in result['day']])
+            self.assertIn(key, [r['id'] for r in result['week']])
+            for action in ('view', 'view', 'like', 'save'):
+                state = rankings.interact(db, key, dict(visitor='a'*32, action=action, enabled=True), now.isoformat())
+            self.assertEqual(state['counts'], dict(view=1, like=1, save=1))
+            self.assertEqual(rankings.rankings(db)['classic'][0]['score'], 10)
+            rankings.interact(db, key, dict(visitor='a'*32, action='like', enabled=False), now.isoformat())
+            self.assertEqual(rankings.rankings(db)['day'][0]['score'], 5)
+
+    def test_question_ownership_and_points(self):
+        key = self.topic(question=True, visitor='a'*32)
+        reply = self.store.create(dict(author='Helper', body='Answer'), key)
+        with self.store.connect() as db:
+            self.assertEqual(rankings.rankings(db)['help'][0]['id'], key)
+            def accept(visitor):
+                return rankings.interact(db, key, dict(visitor=visitor, action='accept', reply=reply), '')
+            with self.assertRaises(ValueError):
+                accept('b'*32)
+            self.assertEqual(accept('a'*32)['accepted'], reply)
+            with self.assertRaises(ValueError):
+                accept('a'*32)
+            result = rankings.rankings(db)
+            self.assertFalse(result['help'])
+            self.assertEqual(result['contributors'][0], dict(author='Helper', points=11))
+        self.assertEqual(self.store.detail(key)['topic']['question'], 'resolved')
 
     def test_persistence_and_seed_idempotency(self):
         id_ = self.topic()
