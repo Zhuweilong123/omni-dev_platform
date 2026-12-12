@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1160 858" width="1160" height="858" role="group" aria-labelledby="title desc">
+<title id="title">脑域 Atlas 开发者平台架构</title>
+<desc id="desc">浏览器与开发机完成实验，社区服务独立运行。虚线框为拟建项目服务。下方链接切换三条案例路径。</desc>
+<style>
+text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#ecf4fa}
+.note{fill:#afc4d6}.teal{fill:#6ee6cf}.gold{fill:#ffb57d}.small{font-size:15px;letter-spacing:1px}
+.box{fill:#112439;stroke:#36536b}.plan{stroke:#cc9362;stroke-dasharray:6 5;fill:#241f22}
+a{cursor:pointer}a rect{fill:#15263a;stroke:#425975}a:hover rect,a:focus rect{stroke:white;stroke-width:2}
+#caseB,#caseC,#mi:target~#caseA,#custom:target~#caseA{display:none}
+#mi:target~#caseB,#custom:target~#caseC{display:inline}
+#mi:target~#tabs .b rect,#custom:target~#tabs .c rect,#tabs .a rect{fill:#18514f;stroke:#6ee6cf}
+#mi:target~#tabs .a rect,#custom:target~#tabs .a rect{fill:#15263a;stroke:#425975}
+</style>
+<rect width="1160" height="858" rx="18" fill="#091422"/>
+<g id="signal"/><g id="mi"/><g id="custom"/>
+<text x="42" y="43" class="teal small" font-size="15" font-weight="600">OMNI    /    BCI DEVELOPER PLATFORM                                         ATLAS    ·    01</text>
+<text x="40" y="94" class="" font-size="36" font-weight="700">脑机接口开发者平台</text>
+<text x="842" y="88" class="teal" font-size="16" font-weight="400">实线   已有能力</text>
+<text x="988" y="88" class="gold" font-size="16" font-weight="400">虚线   拟建能力</text>
+<text x="42" y="141" class="teal" font-size="20" font-weight="600">01    公开体验与本地开发</text>
+<text x="730" y="140" class="note" font-size="17" font-weight="400">公开资源随版本发布，用户文件留在本机</text>
+<rect x="40" y="162" width="344" height="166" rx="12" class="box"/>
+<text x="60" y="200" class="" font-size="20" font-weight="600">浏览器  /  React + Three.js</text>
+<text x="60" y="237" class="note" font-size="17" font-weight="400">脑区图谱、范式与设备导引</text>
+<text x="60" y="268" class="note" font-size="17" font-weight="400">信号实验、预测评估、应用回放</text>
+<text x="60" y="299" class="note" font-size="17" font-weight="400">导出报告和定制需求简报</text>
+<rect x="408" y="162" width="344" height="166" rx="12" class="box"/>
+<text x="428" y="200" class="" font-size="20" font-weight="600">开发机  /  Python</text>
+<text x="428" y="237" class="note" font-size="17" font-weight="400">下载模型、依赖和测试片段</text>
+<text x="428" y="268" class="note" font-size="17" font-weight="400">本地推理，生成预测 CSV</text>
+<text x="428" y="299" class="note" font-size="17" font-weight="400">在浏览器导入并核对试次</text>
+<rect x="776" y="162" width="344" height="166" rx="12" class="box"/>
+<text x="796" y="200" class="" font-size="20" font-weight="600">测试站  /  Nginx + Python</text>
+<text x="796" y="237" class="note" font-size="17" font-weight="400">静态目录提供网页与样例</text>
+<text x="796" y="268" class="note" font-size="17" font-weight="400">论坛 API 处理主题、回复和榜单</text>
+<text x="796" y="299" class="note" font-size="17" font-weight="400">SQLite 独立保存社区数据</text>
+<text x="42" y="378" class="gold" font-size="20" font-weight="600">02    受限项目与定制交付</text>
+<text x="722" y="378" class="note" font-size="17" font-weight="400">项目资料独立授权，公共目录不存受限文件</text>
+<rect x="40" y="400" width="240" height="128" rx="12" class="plan"/>
+<text x="61" y="437" class="gold" font-size="21" font-weight="600">项目评审</text>
+<text x="61" y="473" class="" font-size="18" font-weight="400">任务模板与版本</text>
+<text x="61" y="501" class="" font-size="18" font-weight="400">用途与成员授权</text>
+<text x="287" y="470" class="gold" font-size="25" font-weight="400">→</text>
+<rect x="320" y="400" width="240" height="128" rx="12" class="plan"/>
+<text x="341" y="437" class="gold" font-size="21" font-weight="600">试采与复核</text>
+<text x="341" y="473" class="" font-size="18" font-weight="400">设备、时钟与事件</text>
+<text x="341" y="501" class="" font-size="18" font-weight="400">标注平台交接清单</text>
+<text x="567" y="470" class="gold" font-size="25" font-weight="400">→</text>
+<rect x="600" y="400" width="240" height="128" rx="12" class="plan"/>
+<text x="621" y="437" class="gold" font-size="21" font-weight="600">资产与运行</text>
+<text x="621" y="473" class="" font-size="18" font-weight="400">私有文件与摘要</text>
+<text x="621" y="501" class="" font-size="18" font-weight="400">运行参数与质控</text>
+<text x="847" y="470" class="gold" font-size="25" font-weight="400">→</text>
+<rect x="880" y="400" width="240" height="128" rx="12" class="plan"/>
+<text x="901" y="437" class="gold" font-size="21" font-weight="600">发布与签收</text>
+<text x="901" y="473" class="" font-size="18" font-weight="400">限时访问与验收</text>
+<text x="901" y="501" class="" font-size="18" font-weight="400">更正与撤回记录</text>
+<path stroke="#324455" d="M40 564H1120"/>
+<text x="42" y="619" class="teal" font-size="20" font-weight="600">03    案例路径</text>
+<g id="tabs">
+<a class="a" xlink:href="#signal" aria-label="视觉节律"><rect x="560" y="587" width="180" height="46" rx="12" class=""/>
+<text x="612" y="617" class="" font-size="18" font-weight="600">视觉节律</text>
+</a>
+<a class="b" xlink:href="#mi" aria-label="运动想象"><rect x="750" y="587" width="180" height="46" rx="12" class=""/>
+<text x="802" y="617" class="" font-size="18" font-weight="600">运动想象</text>
+</a>
+<a class="c" xlink:href="#custom" aria-label="定制采集"><rect x="940" y="587" width="180" height="46" rx="12" class=""/>
+<text x="992" y="617" class="" font-size="18" font-weight="600">定制采集</text>
+</a>
+</g>
+<g id="caseA">
+<rect x="40" y="662" width="332" height="102" rx="12" class="box"/>
+<text x="60" y="702" class="" font-size="21" font-weight="600">三通道合成信号</text>
+<text x="60" y="737" class="note" font-size="17" font-weight="400">250 Hz · 250 个采样点</text>
+<text x="379" y="721" class="teal" font-size="25" font-weight="400">→</text>
+<rect x="414" y="662" width="332" height="102" rx="12" class="box"/>
+<text x="434" y="702" class="" font-size="21" font-weight="600">选择通道并计算频谱</text>
+<text x="434" y="737" class="note" font-size="17" font-weight="400">去均值 · 1–60 Hz</text>
+<text x="753" y="721" class="teal" font-size="25" font-weight="400">→</text>
+<rect x="788" y="662" width="332" height="102" rx="12" class="box"/>
+<text x="808" y="702" class="" font-size="21" font-weight="600">导出实验报告</text>
+<text x="808" y="737" class="note" font-size="17" font-weight="400">无干扰时主峰为 10 Hz</text>
+<text x="42" y="814" class="teal" font-size="18" font-weight="400">验证读取和计算流程。合成样例不能说明真实受试者的分类表现。</text>
+</g>
+<g id="caseB">
+<rect x="40" y="662" width="332" height="102" rx="12" class="box"/>
+<text x="60" y="702" class="" font-size="21" font-weight="600">IV-2b 测试片段</text>
+<text x="60" y="737" class="note" font-size="17" font-weight="400">S01 · 试次 1、2、6、11</text>
+<text x="379" y="721" class="teal" font-size="25" font-weight="400">→</text>
+<rect x="414" y="662" width="332" height="102" rx="12" class="box"/>
+<text x="434" y="702" class="" font-size="21" font-weight="600">本地推理与网页核验</text>
+<text x="434" y="737" class="note" font-size="17" font-weight="400">比较真值、预测和方向</text>
+<text x="753" y="721" class="teal" font-size="25" font-weight="400">→</text>
+<rect x="788" y="662" width="332" height="102" rx="12" class="box"/>
+<text x="808" y="702" class="" font-size="21" font-weight="600">导出项目报告</text>
+<text x="808" y="737" class="note" font-size="17" font-weight="400">四次向左 · 正确 2 / 4</text>
+<text x="42" y="814" class="teal" font-size="18" font-weight="400">试次 1 的真值为右手，预测为左手。小车应向左，错误试次仍保留。</text>
+</g>
+<g id="caseC">
+<rect x="40" y="662" width="332" height="102" rx="12" class="box"/>
+<text x="60" y="702" class="" font-size="21" font-weight="600">配置任务与规模</text>
+<text x="60" y="737" class="note" font-size="17" font-weight="400">导出简报和示例事件表</text>
+<text x="379" y="721" class="teal" font-size="25" font-weight="400">→</text>
+<rect x="414" y="662" width="332" height="102" rx="12" class="plan"/>
+<text x="434" y="702" class="" font-size="21" font-weight="600">试采验收（拟建）</text>
+<text x="434" y="737" class="note" font-size="17" font-weight="400">核对授权、同步与有效量</text>
+<text x="753" y="721" class="teal" font-size="25" font-weight="400">→</text>
+<rect x="788" y="662" width="332" height="102" rx="12" class="plan"/>
+<text x="808" y="702" class="" font-size="21" font-weight="600">受限交付（拟建）</text>
+<text x="808" y="737" class="note" font-size="17" font-weight="400">文件清单、质控与签收</text>
+<text x="42" y="814" class="teal" font-size="18" font-weight="400">当前简报用于沟通需求。完成试采评审、授权核对后，才可进入批量执行。</text>
+</g>
+</svg>
