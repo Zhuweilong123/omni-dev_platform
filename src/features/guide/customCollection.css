@@ -71,3 +71,6 @@
  .ccShow{margin-top:14px}
  .ccConfig label{font-size:13px}
 }
+
+.ccWave .ccOfficeEvents button{display:flex;flex-wrap:wrap;gap:0 6px}
+@media(max-width:760px){.ccWave .ccOfficeEvents button{align-items:center}}

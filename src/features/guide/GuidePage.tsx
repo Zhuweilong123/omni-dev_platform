@@ -48,5 +48,5 @@ export function GuidePage({chapter,workbench=false}:{chapter:Exclude<Chapter,'br
   <a className="guideBack" href={workbench?'#/guide/brain/launch':'#/guide/brain/decoding'}>← 探索大脑 · {workbench?'开始项目':'信号解码'}</a>
   <div className="guideLayout"><div className="guideBody"><BeginnerExperience project={workbench}/></div></div>
  </div></main>
- return <main data-chapter={chapter} className="guideBook paradigmGuidePage"><div className="guideInner"><a className="guideBack" href="#/atlas">← 返回脑区图谱</a><div className="guideLayout"><EdgeNavigation/><div className="guideBody"><Paradigms/></div></div></div></main>
+ return <main data-chapter={chapter} className="guideBook paradigmGuidePage"><div className="guideInner"><a className="guideBack" href="#/atlas">← 返回脑区图谱</a><div className="guideLayout"><EdgeNavigation/><div className="guideBody"><Paradigms key={location.hash} entry={location.hash.split('/')[3]}/></div></div></div></main>
 }

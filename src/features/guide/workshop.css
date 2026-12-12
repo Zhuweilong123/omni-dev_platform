@@ -1,0 +1,97 @@
+.guideBook .kDetail:has(.workshop){--trace:#88deff}
+.kLesson.workshop{--data:#78dfff;--ref:#bdadff}
+.workshop .lessonMode{color:#849bb3;font-size:12px}
+.workshop .kCopy h3{font-size:clamp(31px,3.25vw,54px)}
+.workshop .kCopy em{white-space:normal}
+.lessonCanvas{min-width:0;color:var(--data);padding-inline:4%}
+.lessonCanvas:has(.kFilms){padding:0}
+.guideBook .workshop .kCopy .kLink,.guideBook .lessonGameLink{display:block;width:fit-content;text-decoration:none;color:var(--sub);font-size:14px;margin-bottom:5px}
+.workshop .lessonGameLink:hover{color:#fff}
+.guideBook .kLesson .lessonChoices{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;margin:24px auto 0;gap:8px}
+.guideBook .lessonChoices button,.guideBook .soundControls button{padding:12px 8px;font:15px var(--mono)}
+.guideBook .lessonChoices [aria-pressed=true]{color:#b6f1ff;box-shadow:0 2px #45caff}
+.lessonEye,.motorCue svg,.motorRoad svg{display:block;width:100%;max-height:clamp(136px,19vh,230px);margin:0 auto 16px;filter:drop-shadow(0 0 8px #179aff80)}
+.lessonMeta,.lessonLegend,.lessonSpectrum figcaption,.lessonAxis,.labSync label,.epochSlider,.labAudit small{font:13px/1.6 var(--mono);color:#93abc4}
+.lessonLegend,.lessonAxis,.lessonSpectrum figcaption,.labSync label,.epochSlider{display:flex;justify-content:space-between;align-items:center}
+.lessonLegend{justify-content:center;gap:36px;margin-bottom:18px}
+.lessonLegend span{display:inline-flex;gap:9px;align-items:center}
+.lessonLegend span:before{content:"";width:22px;height:2px;background:var(--data)}
+.lessonLegend span+span:before{background:var(--ref)}
+.lessonWave svg,.labSync svg,.labSwitches svg{display:block;width:100%;height:clamp(88px,13vh,164px);overflow:visible}
+.lessonWave polyline,.labSync polyline,.labSwitches polyline{fill:none;stroke:currentColor;stroke-width:1.75;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px #009fff88)}
+.lessonWave .lessonRef,.restSecond{color:var(--ref)}
+.restSecond{margin-top:26px}
+.lessonAxis{margin:7px 0;color:#8297af;font-size:12px}
+.lessonSpectrum{margin:0}
+.lessonSpectrum b,.epochSlider b{color:var(--data);font-weight:400}
+.lessonBars{height:clamp(135px,21vh,265px);display:flex;gap:1.7%;align-items:flex-end;margin:16px 0 0;border-bottom:1px solid #21334a;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#0c1b29 calc(25% - 1px) 25%)}
+.lessonBars span{position:relative;border-radius:2px 2px 0 0;flex:1;background:#32506b;transition:height .28s}
+.lessonBars .peak,.lessonBars .harmonic{background:linear-gradient(#b6faff,#00baff 25%,#007aff21);box-shadow:0 -2px 12px #00bfff42}
+.lessonBars .harmonic{background:linear-gradient(#e0cbff,#a576fe 35%,#865aff30)}
+.lessonBars b{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-6px);font:13px var(--mono)}
+.visualKeys,.motorBars>div,.labSwitches button,.labAudit :is(button,div){display:grid;align-items:center}
+.visualKeys{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:25px}
+.guideBook .visualKeys button{font:clamp(34px,4vw,66px)/1.2 var(--mono);color:#7893ac}
+.visualKeys small{display:block;letter-spacing:0;color:#849bb3;margin-top:12px}
+.guideBook .visualKeys [aria-pressed=true]{text-shadow:0 0 26px #00adff;color:#fff;background:radial-gradient(ellipse,#00366085,transparent 70%)}
+.visualKeys [aria-pressed=true] small{color:#9deaff}
+.motorSelect{display:flex;gap:12px;align-items:center;color:var(--sub);font-size:13px;margin-bottom:20px}
+.guideBook .motorSelect select{background:#081521;color:#bae8ff;font:13px var(--mono);padding:8px;border:0;border-radius:3px;min-width:0}
+.guideBook .kFilms[data-sand=false] button.kPlay{color:var(--data)}
+.motorCue svg{max-height:255px}
+.motorCue[data-side="1"] svg{transform:scaleX(-1)}
+.motorBars{display:grid;gap:24px;margin-block:30px}
+.motorBars>div{grid-template-columns:3em 1fr 5em;gap:20px;color:#b0c3d7;font:15px var(--mono)}
+.motorBars>div[data-winner=true]{color:var(--data)}
+.motorBars span{text-align:right}
+.motorBars i{background:#142134;height:5px}
+.motorBars b{display:block;height:100%;background:currentColor;box-shadow:0 0 12px #1fbfff70;transition:width .28s}
+.motorRoad{position:relative}
+.motorRoad svg{max-height:260px}
+.motorRoad span{position:absolute;inset:0;display:grid;place-items:center;font:clamp(42px,6vw,98px) var(--mono);color:white;text-shadow:0 0 15px #00aeff}
+.guideBook .labSwitches button{grid-template-columns:5em minmax(0,1fr) 5em;text-align:left;justify-items:start;width:100%;font-size:14px;gap:14px;padding:19px 0}
+.labSwitches svg,.labSync svg{height:clamp(52px,8vh,92px)}
+.labSwitches button span:last-child{justify-self:end}
+.labSwitches button[aria-pressed=true] :is(svg,span:last-child),.labSync .lessonMeta{color:var(--data)}
+.labSwitches button[aria-pressed=false] svg{filter:grayscale(1);opacity:.45}
+.labSync>div+div,.labSync label,.epochSlider{margin-top:26px}
+.labSync label,.epochSlider{gap:20px}
+.workshop input[type=range]{accent-color:var(--data);cursor:pointer;flex:1;min-width:0;width:100%;padding:0;background:none}
+.guideBook .labSync button{font-size:13px}
+.labAudit :is(button,div){width:100%;grid-template-columns:repeat(4,1fr);font:18px/1.6 var(--mono);text-align:center;letter-spacing:.03em}
+.labAudit>div{font-size:13px;color:#7b99af;margin-bottom:13px}
+.guideBook .labAudit button{padding:13px 0}
+.guideBook .labAudit button[aria-pressed=true]{color:var(--data);background:linear-gradient(90deg,transparent,#08335196,transparent)}
+.labAudit small{display:block;text-align:right;margin-top:18px}
+.soundControls{display:flex;gap:0 12px;flex-wrap:wrap;align-items:center}
+.guideBook .soundControls button{padding-inline:0;font-size:14px}
+.guideBook .soundControls .startNotes{color:#b7f2ff}
+.soundLog{display:grid;grid-template-columns:repeat(8,1fr);margin-top:24px;gap:5px}
+.guideBook .soundLog button{display:flex;flex-direction:column;align-items:center;font-size:13px;gap:10px;min-height:210px}
+.soundLog i{width:7px;margin-top:auto;background:#314966;border-radius:2px}
+.soundLog button[aria-pressed=true] i{background:linear-gradient(#c6f6ff,#0e9dff);box-shadow:0 0 15px #14adff77}
+.soundLog small{color:inherit}
+@media(max-width:1000px){
+ .workshop .lessonMode{display:none}
+ .lessonCanvas{padding:0}
+ .guideBook .lessonChoices button{padding:11px 4px;font-size:14px}
+ .workshop .kCopy h3{font-size:clamp(26px,3.2vw,33px)}
+}
+@media(max-width:760px){
+ .workshop .kCopy h3{font-size:clamp(22px,5.6vw,30px)}
+ .workshop .kCopy br:not(.valueSplit){display:none}
+ .workshop .kScene{gap:16px}
+ .guideBook .lessonChoices{margin-top:12px}
+ .guideBook .lessonChoices button{font-size:13px;padding:10px 3px}
+ .guideBook .motorBars>div{gap:10px}
+ .motorSelect{margin-bottom:8px}
+ .guideBook .labSwitches button{gap:6px;font-size:13px}
+ .guideBook .labAudit button{font-size:16px}
+ .lessonMeta,.lessonAxis,.lessonLegend,.lessonSpectrum figcaption{font-size:12px}
+ .guideBook .soundLog button{font-size:12px}
+ .lessonEye{max-height:108px}
+ .lessonWave svg{height:88px}
+ .motorBars{gap:18px}
+ .guideBook .workshop .kCopy .kLink,.guideBook .lessonGameLink{display:inline-block;margin-right:20px}
+}
+@media(prefers-reduced-motion:reduce){.lessonBars span,.motorBars b{transition:none}}

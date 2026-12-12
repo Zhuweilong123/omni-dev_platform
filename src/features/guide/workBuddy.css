@@ -1,0 +1,33 @@
+.wbPractice,.wbDesktop{text-align:center}
+.wbPractice small,.wbDesktop small,.wbReview small{font:14px/1.65 var(--mono)}
+.wbDial{position:relative;width:min(100%,32vh,310px);margin:14px auto;color:#c4f8ff}
+.wbDial svg{display:block;fill:none;stroke:var(--data);filter:drop-shadow(0 0 8px #46deff99);transform:rotate(-90deg)}
+.wbDial strong,.wbDial span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:normal 60px/1 Arial,sans-serif;text-shadow:0 0 28px #35ceff}
+.wbDial span{top:70%;font-size:18px;font-family:inherit}
+.wbClock{stroke-width:2;animation:wbSweep linear forwards}
+@keyframes wbSweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.wbActions,.wbTasks{display:flex;justify-content:center;align-items:center;gap:clamp(15px,3vw,48px);margin-top:14px}
+.wbTasks{margin:35px auto 42px;justify-content:space-evenly}
+.wbTasks>div{position:relative;color:#71839a;font-size:clamp(14px,1.2vw,18px);transition:color .3s}
+.wbTasks svg{display:block;width:clamp(45px,5vw,73px);margin:0 auto 10px}
+.wbTasks [aria-current=true]{color:#c8faff;text-shadow:0 0 13px #36b7fb}
+.wbTasks [aria-current=true] svg{filter:drop-shadow(0 0 9px #29dcff)}
+.wbTasks [aria-current=true]:after{content:'';position:absolute;inset:-40px;background:radial-gradient(#00c3ff26,transparent 68%);pointer-events:none}
+.wbTasks [aria-current=true]:before{content:'';position:absolute;bottom:-14px;width:6px;height:6px;left:calc(50% - 3px);border-radius:50%;background:#bff;box-shadow:0 0 10px #0ef}
+.guideBook .workshop :is(.wbPractice,.wbActions) button{color:#afdcf9;font-size:16px;padding:10px 6px}
+.guideBook .workshop :is(.wbPractice,.wbActions) button:hover{color:white;text-shadow:0 0 12px #1ad4ff}
+.wbReview{margin:auto;width:min(100%,440px)}
+.guideBook .workshop .wbReview h4{margin:18px 0 0;color:white;font-size:27px;font-weight:400}
+.guideBook .workshop .wbReview p{white-space:pre-line;user-select:text;color:#cbdbea;font-size:16px;margin:16px 0 28px}
+.wbReview .wbActions{justify-content:flex-start}
+.guideBook .workshop .wbReview button:last-child{color:white;box-shadow:0 1px var(--data)}
+@media(max-width:760px){
+ .wbTasks{gap:8px}
+ .wbDesktop small,.wbReview small{font-size:12px}
+ .wbReview{padding-bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){.wbClock{animation:none}}
+
+.officeChapters{display:flex;justify-content:space-evenly;gap:4px}
+.guideBook .kFilms .officeChapters button{font-size:clamp(12px,1.05vw,15px);padding:9px 4px}
+.guideBook .kFilms .officeChapters button[aria-current]{color:var(--data);text-shadow:0 0 12px #27bbff70}

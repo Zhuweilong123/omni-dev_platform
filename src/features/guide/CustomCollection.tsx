@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import {hardware} from './hardware'
+import {phases,plannedEvents,trialSeconds} from './workBuddyProtocol'
 import './customCollection.css'
 
 const tasks=[
@@ -8,7 +9,8 @@ const tasks=[
  {id:'ssvep',name:'视觉稳态响应',goal:'识别注视目标，验证字符选择器',events:['准备','目标提示','注视','结束'],labels:'目标编号、刺激参数、起止时间',check:'核对目标编号与刺激参数的映射，检查事件遗漏。'},
  {id:'erp',name:'事件相关电位',goal:'比较目标音和普通音下的事件相关响应',events:['基线','目标音','按键','结束'],labels:'刺激类型、按键时间、反应结果',check:'按试次对齐声音和按键，区分漏按、误按和正确反应。'},
  {id:'lab',name:'自定义任务',goal:'同步记录任务提示、脑电与行为反馈',events:['准备','提示','响应','结束'],labels:'任务条件、响应时间、完成状态',check:'逐项核对事件字典，检查缺失标记和时间偏差。'},
- {id:'k12',name:'教学演示',goal:'使用模拟或预录数据演示图形识别任务',events:['准备','图形出现','按键','回顾'],labels:'图形编号、按键事件、试次编号',check:'确认演示数据来源，核对提示与响应的对应关系。'}
+ {id:'k12',name:'教学演示',goal:'使用模拟或预录数据演示图形识别任务',events:['准备','图形出现','按键','回顾'],labels:'图形编号、按键事件、试次编号',check:'确认演示数据来源，核对提示与响应的对应关系。'},
+ {id:'workbuddy',name:'脑控办公 · WorkBuddy',goal:'区分左手想象、右手想象和空闲，验证桌面选择与人工复核',events:phases.map(p=>p.name),labels:'组号、试次、提示类别、预测、焦点前后、确认或取消、有效性',check:'分组评估左右手与空闲，单独统计阅读、打字时每分钟误触次数。'}
 ]
 const colors=['#a893ff','#55dcc9','#ffac70','#a0c6ff']
 const steps=[
@@ -40,7 +42,7 @@ export function CustomCollection({preset}:{preset?:string}){
  const [event,mark]=useState(1)
  const [people,setPeople]=useState('12')
  const [rounds,setRounds]=useState('2')
- const [minutes,setMinutes]=useState('20')
+ const [minutes,setMinutes]=useState(preset==='workbuddy'?'40':'20')
  const [channels,setChannels]=useState(32)
  const [rate,setRate]=useState(500)
  const [drafts,setDrafts]=useState(()=>tasks.map(({goal,labels})=>({goal,labels})))
@@ -56,8 +58,14 @@ export function CustomCollection({preset}:{preset?:string}){
  const teaching=task.id==='k12'
  const fields=[[teaching?'示例记录数':'参与人数',people,setPeople],[teaching?'每组场次':'每人场次',rounds,setRounds],['每场分钟',minutes,setMinutes]] as const
  const valid=[people,rounds,minutes].every(v=>/^[1-9]\d{0,3}$/.test(v))&&goal.trim()&&labels.trim()&&outputs.length
- const events=task.events.map((name,i)=>({event:name,code:101+i,onset_s:i*2,sample:i*2*rate}))
- const manifest={任务:task.name,开发目标:goal,数据来源:teaching?'模拟或预录':'拟定制采集',规模:{[teaching?'示例记录数':'参与人数']:+people,[teaching?'每组场次':'每人场次']:+rounds,每场分钟:+minutes,合计分钟:total},脑电通道:channels,采样率Hz:rate,参考设备:device.name,标签:labels,示意事件表:events,质控关注:task.check,期望交付:outputs,补充需求:notes,说明:'仅供需求沟通。事件时间为模拟值，正式执行前需确认数据授权、任务协议、同步精度与交付范围。'}
+ const office=task.id==='workbuddy'
+ const events=task.events.map((name,i)=>{
+  const onset=office?phases[i].onset:i*2
+  return {event:name,code:office?phases[i].code:101+i,onset_s:onset,sample:onset*rate}
+ })
+ const span=office?trialSeconds:8
+ const from=events[event].onset_s,until=events[event+1]?.onset_s??span
+ const manifest={任务:task.name,开发目标:goal,数据来源:teaching?'模拟或预录':'拟定制采集',规模:{[teaching?'示例记录数':'参与人数']:+people,[teaching?'每组场次':'每人场次']:+rounds,每场分钟:+minutes,合计分钟:total},脑电通道:channels,采样率Hz:rate,参考设备:device.name,标签:labels,示意事件表:events,...(office?{试次时长秒:trialSeconds,组内各条件试次数:{left:10,right:10,idle:10},建议组数:4,交接范围:'人工复核后的任务文本'}:{}),质控关注:task.check,期望交付:outputs,补充需求:notes,说明:'仅供需求沟通。事件时间为模拟值，正式执行前需确认数据授权、任务协议、同步精度与交付范围。'}
  function exportPlan(){
   save('EEG-'+task.id+'-brief.json',JSON.stringify(manifest,null,2))
   setStatus('已生成 JSON 需求单，可交给项目团队评估。')
@@ -78,14 +86,14 @@ export function CustomCollection({preset}:{preset?:string}){
      <svg viewBox="0 0 750 240" preserveAspectRatio="none" aria-label="四路示意脑电与事件时间轴">
       <defs><pattern id="ccGrid" patternUnits="userSpaceOnUse" width="46.875" height="30"><path d="M0 30V0H46.875" fill="none" stroke="#ffffff20"/></pattern></defs>
       <rect width="750" height="240" fill="url(#ccGrid)"/>
-      <rect x={event*187.5} width="187.5" height="240" fill={colors[event]} opacity=".09"/>
+      <rect x={from*750/span} width={(until-from)*750/span} height="240" fill={colors[event]} opacity=".09"/>
       {lines[index].map((line,i)=><polyline key={i} points={line} stroke={colors[i]} fill="none" strokeWidth="1.4" vectorEffect="non-scaling-stroke"/>)}
-      <path d={'M'+(event*187.5+1)+' 0v240'} stroke={colors[event]} strokeWidth="2"/>
+      <path d={'M'+(from*750/span+1)+' 0v240'} stroke={colors[event]} strokeWidth="2"/>
      </svg>
-     <div>{events.map((e,i)=><button key={i} aria-pressed={event===i} onClick={()=>mark(i)} style={{color:event===i?colors[i]:undefined}}>{e.onset_s}s　{e.event}</button>)}</div>
+     <div className={office?'ccOfficeEvents':undefined} style={office?{gridTemplateColumns:events.map((e,i)=>((events[i+1]?.onset_s??span)-e.onset_s)+'fr').join(' ')}:undefined}>{events.map((e,i)=><button key={i} aria-pressed={event===i} onClick={()=>mark(i)} style={{color:event===i?colors[i]:undefined}}>{office?<><span>{e.onset_s}s</span><span>{e.event}</span></>:<>{e.onset_s}s　{e.event}</>}</button>)}</div>
     </div>
     <div className="ccLine"><span aria-live="polite">事件 {events[event].code}　/　样本索引 {events[event].sample.toLocaleString()}</span>
-    <button className="ccCsv" onClick={()=>save(task.id+'-example-events.csv','\uFEFFevent,code,onset_s,sample\n'+events.map(e=>Object.values(e).join(',')).join('\n'))}>示例事件表 ↓</button></div>
+    {office?<button className="ccCsv" onClick={()=>save('workbuddy-plan.csv',plannedEvents(rate))}>4 组随机排程 ↓</button>:<button className="ccCsv" onClick={()=>save(task.id+'-example-events.csv','\uFEFFevent,code,onset_s,sample\n'+events.map(e=>Object.values(e).join(',')).join('\n'))}>示例事件表 ↓</button>}</div>{office&&<p>每组 30 次，左手、右手与放松各 10 次。每次下载重新随机排列，时间和样本索引从每组起点算起。</p>}
    </div>
    <div className="ccExplain" aria-live="polite"><small>0{stage+1}　/　{steps[stage][0]}</small>
     <h2>{[goal||'填写你的开发目标',device.name+' · '+rate+' Hz',task.check.split('，')[0],outputs.length+' 项交付内容'][stage]}</h2>

@@ -1,9 +1,11 @@
 import {scatterToDetails} from './scatterToDetails'
-import {useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {lazy,Suspense,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {regionUrl} from '../../app/routes'
 import {ShowcaseLane} from './ShowcaseLane'
 import {ParadigmArt} from './ParadigmArt'
 import './paradigms.css'
+import {K12Classroom} from './K12Classroom'
+const Workshop=lazy(()=>import('./ParadigmWorkshop'))
 const cases=[
  {name:'静息态',media:'rest',code:'REST',category:1,caption:'比较睁眼与闭眼的基础节律',setup:'注视点、枕区电极与条件标记',application:'比较睁眼和闭眼的基础节律',purpose:'比较睁眼与闭眼条件下的基础节律。',scene:'在安静房间中，让参与者坐定，分段记录睁眼注视和闭眼静息。采集员在切换条件时写入标记，并备注眨眼或身体移动。',title:'睁眼与闭眼时，背景节律怎样变化？',task:'分别记录睁眼、闭眼的安静片段。',event:'在每段开始与结束时标注条件，单独保留基线。',analysis:'比较两种条件的枕区功率谱，检查眼动、眨眼和异常通道。',example:'PhysioNet 的 EEGMMIDB 前两个 run 分别记录睁眼和闭眼，每段一分钟。',source:'PhysioNet 数据与协议',url:'https://physionet.org/content/eegmmidb/1.0.0/',next:'练习读取波形',href:'#/guide/brain/lab'},
  {name:'运动想象',media:'mi',code:'MI',category:1,caption:'想象左右手运动，控制小车转向',setup:'方向提示屏、中央区电极与试次标记',application:'用运动想象控制小车转向',purpose:'从试次脑电中区分想象动作的类别。',scene:'屏幕交替提示左手或右手，参与者保持双手放松，按提示想象动作。每次提示后设置休息段，同时记录类别和试次编号。',title:'能否从脑电区分想象中的左右手运动？',task:'看到提示后想象相应手部动作，按试次安排休息。',event:'保留提示时刻、类别和 run 编号，同一事件码的含义取决于任务。',analysis:'按提示截取片段，比较感觉运动区节律；用独立测试试次评估分类。',example:'EEGMMIDB 同时包括实际运动与运动想象。平台另有独立的 CSP / LDA 模型回放，可观察预测如何驱动小车。',source:'PhysioNet 实验设计',url:'https://physionet.org/content/eegmmidb/1.0.0/',next:'查看运动想象模型',href:regionUrl('left-frontal','models')},
@@ -12,11 +14,25 @@ const cases=[
 ]
 const gallery=[...cases,{name:'受控实验室采集',media:'lab',code:'LAB',category:2,caption:'同步记录脑电、提示与按键事件',title:'在真实工作场景中，怎样采集脑电？',purpose:'从设备布置，到数据与事件对齐。',setup:'参与者区、脑电放大器与观察控制区',application:'提示—反应任务中的脑电与事件记录',scene:'参与者在独立区域跟随屏幕提示完成按键任务，采集员在观察控制区监测波形。这里展示共用采集场景，具体试次设计由研究方案决定。',task:'先注视中心，出现目标提示后按键，再进入休息段。',event:'分别记录提示出现与按键响应时刻；光电检测、眼动、肌电和摄像按需配置。Trigger 接口仍待验证。',analysis:'保存原始脑电与事件，检查时间对齐、异常通道及行为记录。',example:'本例根据提供的实验室场景图简化绘制。波形与事件均为教学示意，不代表实际采集结果；辅助设备与同步方式需按实际方案验证。',source:'查看设备与采集准备',url:'#/guide/devices',next:'比较设备参数',href:'#/guide/devices'}]
 gallery.push({name:'K12 教学体验',media:'k12',code:'K12',category:2,caption:'在课堂中观察信号与干扰',title:'把脑电变成一堂看得见的科学课',purpose:'通过观察、回应和讨论，认识脑电信号、事件与干扰。',setup:'教学大屏、教师电脑、学生反应键与可选脑电演示设备',application:'图形提示任务与脑电示例观察',scene:'教师组织一节约 15–20 分钟的科学体验课：先搭建课堂场景，再让学生观察静态图形提示、用按键回应，最后一起解释示例波形。默认使用模拟或预录脑电，可由教师演示设备。',task:'看到圆形时按键，其他图形保持等待；每次提示之间留出休息，不使用闪烁刺激。',event:'记录提示类型与按键事件；将其与示例脑电时间轴并列讲解。示例脑电不代表本次学生的实际反应。',analysis:'识别提示和响应的先后关系，再比较平稳片段与眨眼干扰示例。波形不能直接用于给学生的专注力、智力或成绩打分。',example:'建议分层：小学低年级以教师演示、图形观察为主；小学高年级练习事件记录和干扰识别；初高中可进一步讨论采样、时间对齐与实验变量。实际佩戴采集需确认设备适龄适配，在监护人同意和学生自愿的前提下开展；不公开个人脑电或做学生排名。本卡为教学方案示例，参考资料并非本方案的有效性验证。',source:'课堂脑电科普 · Frontiers for Young Minds',url:'https://kids.frontiersin.org/articles/10.3389/frym.2020.00096/full',next:'进入脑电信号实验',href:'#/guide/brain/lab'})
+gallery.push({
+ name:'脑控办公',media:'workbuddy',code:'WorkBuddy',category:2,caption:'用运动想象选择 WorkBuddy 任务',
+ title:'怎样用脑电在电脑上选择一项办公任务？',purpose:'验证左右手运动想象能否可靠切换任务焦点。',
+ setup:'脑电帽、放大器、提示屏和同步事件记录端。重点查看 C3、Cz、C4 周围通道。',
+ application:'在本地任务栏选择总结要点、提取待办或生成提纲，复核后再交给 WorkBuddy。',
+ scene:'先在安静环境校准，再加入阅读、打字等无控制意图的办公片段，测量误触。',
+ task:'每轮注视 2 秒、提示 1 秒、想象或保持放松 3 秒、休息 2 秒。',
+ event:'分别记录提示、预测、焦点变化和人工确认。',
+ analysis:'按整组留出测试，比较每分钟误触次数、选对率和完成耗时。',
+ example:'试跑只生成浏览器事件。桌面回放使用已有运动想象模型的离线预测，空闲为模拟示例。正式对接需注册第三方应用、在服务端签名，用户在 WorkBuddy 内检查并发送。',
+ source:'腾讯 WorkBuddy 电脑端接入文档',url:'https://open.workbuddy.cn/docs/third-party-app',
+ next:'查看运动想象范式',href:'#/guide/paradigms/mi'
+})
 const batch=12
 const number=(i:number)=>String(i+1).padStart(2,'0')
 const categories=['全部','经典范式','场景实践']
-export function Paradigms(){
- const [selection,setSelection]=useState<{index:number}|null>(null)
+export function Paradigms({entry}:{entry?:string}){
+ const initial=gallery.findIndex(item=>item.media===entry)
+ const [selection,setSelection]=useState<{index:number}|null>(()=>initial<0?null:{index:initial})
  const [filter,setFilter]=useState(0)
  const windowRef=useRef<HTMLDivElement>(null),detail=useRef<HTMLElement>(null),landing=useRef<HTMLDivElement>(null)
  const [mode,setMode]=useState<'show'|'grid'>('show')
@@ -55,34 +71,6 @@ export function Paradigms(){
   setSelection(null);setLimit(batch);setHover(false);setFocused(false)
  }
  const current=selection&&gallery[selection.index]
- const [activeVideo,setActiveVideo]=useState<string|null>(null)
- const [playbackNotice,setPlaybackNotice]=useState('')
- const playbackRequest=useRef(0)
- useEffect(()=>{
-  playbackRequest.current++
-  setActiveVideo(null)
-  setPlaybackNotice('')
- },[selection])
- async function playStage(step:number){
-  const request=++playbackRequest.current
-  const sand=current?.media==='lab'||current?.media==='k12'
-  const type=sand?(step===0?'setup':'application'):(step===0||step===2?'setup':'application')
-  const video=detail.current?.querySelector<HTMLVideoElement>('video[data-guide="'+type+'"]')
-  if(!video)return
-  detail.current?.querySelectorAll('video').forEach(item=>item.pause())
-  setActiveVideo(type)
-  setPlaybackNotice('')
-  video.muted=true
-  try{
-   // Seeking before metadata loads is handled after play has initialized the resource.
-   await video.play()
-   if(request!==playbackRequest.current){return}
-   video.currentTime=sand?[0,26.4,29.6,32.8][step]:(step===2||step===3?6:0)
-   video.closest('figure')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'})
-  }catch{
-   if(request===playbackRequest.current)setPlaybackNotice('请点击视频播放按钮，查看本阶段演示。')
-  }
- }
  useLayoutEffect(()=>{
   if(!selection||!detail.current||!landing.current)return
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -91,12 +79,15 @@ export function Paradigms(){
    panel.focus({preventScroll:true})
    panel.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'})
   }
+  if(initial>=0&&!activeCard.current){panel.scrollIntoView({behavior:'instant',block:'start'});return}
   if(reduced||!windowRef.current){reveal();return}
   const origin=activeCard.current?.parentElement
   return scatterToDetails(origin??windowRef.current,landing.current,panel,reveal)
- },[selection])
+ },[selection,initial])
  function backToGallery(){
   detail.current?.querySelectorAll('video').forEach(video=>video.pause())
+  if(initial>=0){location.hash='#/guide/paradigms';return}
+  setSelection(null)
   const card=activeCard.current?.isConnected?activeCard.current:windowRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')
   card?.focus({preventScroll:true})
   card?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -172,45 +163,18 @@ export function Paradigms(){
   {mode==='grid'&&matches.length===0&&<p className="noParadigms">没有找到匹配的范式。<button onClick={()=>{setQuery('');setFilter(0)}}>清除筛选</button></p>}
   {mode==='grid'&&matches.length>limit&&<button type="button" className="moreParadigms" onClick={()=>setLimit(n=>n+batch)}>加载更多 ↓</button>}
  </section>
- {current&&selection&&<section className={'paradigmDetails guidePanel tone'+selection.index%6} id="paradigmDetails" ref={detail} tabIndex={-1} aria-labelledby="paradigmDetailTitle">
+ {current&&selection&&<section className={'paradigmDetails guidePanel tone'+selection.index%6+' kDetail'} id="paradigmDetails" ref={detail} tabIndex={-1} aria-labelledby="paradigmDetailTitle">
  <button className="paradigmReturn" onClick={backToGallery}>↑　返回范式橱窗</button>
  <div className={'paradigmLanding tone'+selection.index%6} ref={landing}>
  <svg viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><polyline points={traces[selection.index]??traces[0]}/></svg>
  <div><small>{number(selection.index)}　/　{current.code}</small><h2 id="paradigmDetailTitle">{current.name}</h2><p>{current.title}</p></div></div>
-<ExperimentFlow key={current.media} current={current} onStage={playStage}/>{playbackNotice&&<p role="status">{playbackNotice}</p>}<div className="paradigmMedia">
- {([['setup','设备布置',current.setup],['application','典型应用',current.application]] as const).map(([type,label,description])=>{
-  const path='./paradigm-media/'+current.media+'-'+type
-  const sand=current.media==='lab'||current.media==='k12'
-  const revision=sand?'?v=sand-flow-v3':''
-  return <figure key={path} className={activeVideo===type?'playingGuide':undefined}><figcaption><h3>{label}</h3><span>{description}</span></figcaption>
-   <video data-guide={type} controls playsInline preload="metadata" poster={path+(sand?'.png':'.webp')+revision} src={path+'.mp4'+revision} aria-label={current.name+' · '+description} onPlay={e=>{const active=e.currentTarget;setActiveVideo(type);detail.current?.querySelectorAll('video').forEach(v=>{if(v!==active)v.pause()})}}/>
-  </figure>
- })}
- </div><details className="paradigmNotes"><summary>实验说明与经典案例</summary>
- <p>{current.purpose}{current.scene}</p><p>视频为教学示意。电极图标出本例关注的通道，参考与接地请按所用设备的说明设置。</p>
- <p>{current.example}</p><a href={current.url} target="_blank" rel="noreferrer">{current.source} ↗</a>
- </details><div className="guideActions">{current.media==='mi'&&<a href="#/guide/brain/project">动手复现运动想象项目 →</a>}<a href={'#/guide/custom/'+current.media}>按此任务定制采集 →</a><a href={current.href}>{current.next} →</a></div></section>}</>
-}
-
-function ExperimentFlow({current,onStage}:{current:typeof cases[number],onStage:(step:number)=>void}){
- const [step,setStep]=useState(0)
- const steps=[
-  {name:'布置设备',text:current.setup,role:'刺激设备 → 参与者 → 放大器 → 采集电脑'},
-  {name:'执行任务',text:current.task,role:'参与者 · 跟随提示'},
-  {name:'记录事件',text:current.event,role:'采集端 · 对齐任务时间'},
-  {name:'观察结果',text:current.analysis,role:'分析端 · 比较脑电响应'}
- ]
- const selected=steps[step]
- return <div className="experimentFlow">
-  <div className="experimentSteps" aria-label="实验流程">
-   {steps.map((item,index)=><button key={item.name} type="button" aria-pressed={step===index} aria-controls="experimentStage" onClick={()=>{setStep(index);onStage(index)}}>
-    <span aria-hidden="true">0{index+1}</span>{item.name}
-   </button>)}
-  </div>
-  <div id="experimentStage" className={'experimentStage stage'+step} aria-live="polite">
-   <div><small>{selected.role}</small><p>{selected.text}</p></div>
-  </div>
- </div>
+ {current.media==='k12'?<K12Classroom/>:<Suspense fallback={<p role="status">正在加载体验…</p>}>
+  <Workshop key={current.media} current={current}/>
+ </Suspense>}
+ <details className="paradigmNotes"><summary>{current.media==='k12'?'教学说明与参考资料':current.media==='workbuddy'?'采集设计与接入说明':'实验说明与经典案例'}</summary>
+ {current.media!=='k12'&&<><p>{current.purpose}{current.scene}</p><p>设备布置　{current.setup}</p><p>典型应用　{current.application}</p><p>{current.task}{current.event}{current.analysis}</p><p>视频为教学示意。电极图标出本例关注的通道，参考与接地请按所用设备的说明设置。</p></>}
+ <p>{current.example}</p><a href={current.url} target={current.url.startsWith('#')?undefined:'_blank'} rel="noreferrer">{current.source} ↗</a>
+ </details><div className="guideActions">{current.media==='workbuddy'&&<a href="./paradigm-media/workbuddy-protocol.md" download>下载采集方案 ↓</a>}{current.media==='mi'&&<a href="#/guide/brain/project">动手复现运动想象项目 →</a>}<a href={'#/guide/custom/'+current.media}>按此任务定制采集 →</a><a href={current.href}>{current.next} →</a></div></section>}</>
 }
 
 // 卡面以示意曲线区分自发节律、幅度变化、周期响应和事件瞬变。

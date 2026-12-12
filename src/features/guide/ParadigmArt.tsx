@@ -128,6 +128,11 @@ function animateArt(c:CanvasRenderingContext2D,media:string,t:number,parts?:Anat
     light(x*89+y*13,y*64-29*z+16,11,(1-k)**3)
    }
   }
+ }else if(media==='workbuddy'){
+  const p=t*.55%1
+  light(-185+240*p,-8,18,.95)
+  light(55,-8,25,.6)
+  ring(55,-8,10+23*p,1-p)
  }else if(media==='k12'){
   const nodes=[[-65,-26],[-35,-44],[-17,-20],[13,-54],[39,-26],[70,-42],[13,-4],[-3,11]]
   for(let i=0;i<36;i++){

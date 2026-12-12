@@ -1,7 +1,7 @@
 export type CoverPart={points:Float32Array;normals:Int8Array;fold:Uint8Array}
 const tau=2*Math.PI
 const {sin,cos,exp,pow}=Math
-export const inks:Record<string,string>={rest:'#47e3ed',mi:'#ae8aff',ssvep:'#54adff',erp:'#ff91b6',lab:'#49dfb0',k12:'#ffb85c'}
+export const inks:Record<string,string>={rest:'#47e3ed',mi:'#ae8aff',ssvep:'#54adff',erp:'#ff91b6',lab:'#49dfb0',k12:'#ffb85c',workbuddy:'#54e1ee'}
 
 // Draw each cover once. The highlights and pointer response use the cached picture.
 export function draw(canvas:HTMLCanvasElement|OffscreenCanvas,media:string,parts?:CoverPart[]){
@@ -161,6 +161,26 @@ export function draw(canvas:HTMLCanvasElement|OffscreenCanvas,media:string,parts
    const a=rand()*tau
    dot(cos(a)*92+noise()*2,sin(a)*31+19+noise()*2,rand()*.73,.95)
   }
+ }else if(media==='workbuddy'){
+  for(let i=0;i<3;i++){
+   const w=i*1.7
+   line([[-96-w,-64-w],[106+w,-64-w],[106+w,46+w],[-96-w,46+w],[-96-w,-64-w]],.9-i*.32,.8)
+  }
+  line([[-12,50],[-17,68],[27,68],[22,50]],.68,1)
+  line([[-53,69],[63,69]],.84,1)
+  for(let i=0;i<24;i++){
+   const wave=Array.from({length:320},(_,j)=>{
+    const x=j*.88-197
+    const y=sin(j*.115+i*.095)*exp(-((x+90)**2)/3300)*(12+22*sin(i*.28))+sin(j*.024+i*.2)*6
+    if(rand()<.23)dot(x,y+noise()*6,.8)
+    return [x,y-8]
+   })
+   line(wave,.18,.55)
+  }
+  for(const x of [-45,5,55]){star(x,-8,1.8);orbit(x,-8,12,12,0,.7)}
+  glow(55,-8,46,.45)
+  line([[57,0],[68,44],[76,31],[91,49],[100,42],[84,24],[100,21],[57,0]],1,1.7,'#e8fcff')
+  for(const x of [-96,106])for(const y of [-64,46])star(x,y,1)
  }else if(media==='k12'){
   for(const sign of [-1,1]){
    for(let i=0;i<26;i++){

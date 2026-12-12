@@ -122,24 +122,6 @@
 .paradigmLanding polyline{fill:none;stroke:var(--trace);stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px var(--trace))}
 .paradigmGuidePage .paradigmLanding h2 {font-size:clamp(28px,3vw,44px);font-weight:400;margin:5px 0}
 .paradigmGuidePage .paradigmLanding p {margin:0;color:#aebccc}
-.experimentSteps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.guideBook .experimentSteps button {
- background:none;border:0;border-bottom:1px solid #26303b;color:#9da9b8;border-radius:0;padding:14px 0;
- display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px
-}
-.experimentSteps button span{font:13px Consolas,monospace}
-.guideBook .experimentSteps button:is([aria-pressed=true],:hover) {color:#fff;border-color:var(--trace);background:linear-gradient(0deg,color-mix(in srgb,var(--trace) 9%,transparent),transparent)}
-.experimentSteps button[aria-pressed=true] span,.paradigmGuidePage .experimentStage small{color:var(--trace)}
-.experimentStage {padding:22px 0;min-height:107px}
-.paradigmGuidePage .experimentStage p {margin:6px 0;color:#d0dbe8}
-.paradigmMedia {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.paradigmMedia figure {margin:0;min-width:0;display:flex;flex-direction:column}
-.paradigmMedia figcaption {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
-.paradigmMedia figcaption span {font-size:13px;color:#91a2b6}
-.paradigmMedia figure h3 {margin:0;font-weight:500;font-size:19px}
-.paradigmMedia video {margin-top:auto;display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#060a0e;outline:1px solid #ffffff1c}
-.paradigmMedia .playingGuide video {outline-color:var(--trace)}
-.paradigmMedia .playingGuide h3 {color:var(--trace)}
 .paradigmNotes{border-top:1px solid #1b2028;margin-top:30px;padding:20px 0}
 .paradigmNotes summary{color:#d0dce7;cursor:pointer}
 .paradigmGuidePage .paradigmNotes p{color:#a7b5c6;max-width:78ch}
@@ -162,9 +144,7 @@
  .paradigmHead{align-items:start;flex-direction:column;gap:12px}
  .paradigmFilters{gap:28px}
  .paradigmWindow{gap:12px}
- .paradigmMedia{grid-template-columns:1fr}
  .paradigmLanding svg{width:34%;height:54px}
- .guideBook .experimentSteps button{flex-direction:column;gap:6px;font-size:14px}
  .paradigmGuidePage .chapterHandle{width:20px;left:-1px}
 }
 @media(max-width:620px){

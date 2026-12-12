@@ -1,0 +1,108 @@
+.guideBook .kDetail{--trace:#81dcff;padding-top:20px}
+.kDetail .paradigmLanding{margin:16px 0 18px}
+.kDetail .paradigmLanding h2{font-size:clamp(24px,2.3vw,36px)}
+.kDetail .paradigmLanding p{display:none}
+.kDetail .paradigmLanding svg{height:58px;width:34%}
+.kLesson{--sub:#97abc2;--mono:Consolas,monospace;color:#edf7ff}
+.guideBook .kLesson button{background:none;border:0;border-radius:0;color:var(--sub);padding:9px 0;cursor:pointer;font-weight:400}
+.guideBook .kLesson button:is(:hover,[aria-pressed=true]){background:none;color:white}
+.kLesson .kBar,.kSteps,.kFilms>[role=group],.kQuestion,.kLesson .kSequence,.kTrials,.kPlots>div{display:flex;align-items:center}
+.kLesson .kBar{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kSteps,.kFilms>[role=group]{gap:clamp(20px,3.6vw,64px)}
+.kSteps button,.kFilms button{position:relative;font-size:16px}
+.kSteps span{margin-right:10px;font:13px var(--mono);color:#62738a}
+.kSteps button[aria-pressed=true] span,.kLesson small{color:var(--trace)}
+.kSteps button[aria-pressed=true]:after,.kFilms button[aria-pressed=true]:after{
+ content:'';position:absolute;width:5px;height:5px;left:50%;bottom:-4px;background:#31ccff;border-radius:100%;box-shadow:0 0 9px #00bfff
+}
+.kBar label{display:flex;gap:12px;align-items:center;color:var(--sub);font-size:13px}
+.guideBook .kLesson select{font:inherit;color:var(--trace);background:#000;border:0;border-radius:0;cursor:pointer;padding:8px 3px}
+.kScene{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:4%;align-items:center;min-height:clamp(390px,53vh,620px);margin:24px 0}
+.kLesson .kCopy h3{font-size:clamp(32px,3.6vw,60px);font-weight:400;line-height:1.3;letter-spacing:.01em;margin:18px 0}
+.kLesson em{color:var(--trace);font-style:normal}
+.guideBook .kLesson p{color:#a7b7cb;font-size:15px;line-height:1.85;margin:10px 0 16px}
+.kCopy p{max-width:25em}
+.kCopy em{white-space:nowrap}
+.guideBook .kLesson .kPrimary{font-size:16px;color:#ace9ff;display:inline-flex;align-items:center;gap:22px}
+.kPrimary span{font-size:23px;transition:transform .3s}
+.kPrimary:hover span{transform:translateX(6px)}
+.guideBook .kLesson .kLink{color:#a9bdd1;font-size:14px;margin-right:18px}
+.kPrimary+.kLink{margin-left:24px}
+.kFilms video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.kFilms>[role=group]{justify-content:center;gap:40px;margin-top:12px}
+.kFilms button{font-size:14px}
+.kFilmStage{position:relative}
+.guideBook .kFilmStage button.kPlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:3%;color:#ffe1b8}
+.kPlay span{padding:6px 0 6px 20px;background:linear-gradient(90deg,transparent,#000);font-size:clamp(12px,1.1vw,15px)}
+.kPlay:hover span{color:white}
+.kQuestion{gap:24px;margin:12px 0 20px}
+.kQuestion small{white-space:nowrap;letter-spacing:.14em}
+.guideBook .kQuestion p{color:#dae9f7;margin:0;font-size:clamp(16px,1.35vw,21px)}
+.kTeacher{color:#90aac0;padding-top:12px}
+.kTeacher summary{cursor:pointer;color:#abc2d8;font-size:14px}
+.kTeacher ol{padding:0;list-style:none;display:grid;gap:14px}
+.kTeacher li{display:flex;align-items:baseline;gap:22px;font-size:14px}
+.kTeacher li small{flex:none}
+.kSequence{gap:9px;margin:24px 0 12px}
+.kSequence i{width:26px;height:3px;border-radius:2px;background:#172434}
+.kSequence .done{background:#358ebb}
+.kSequence .active{background:var(--trace);box-shadow:0 0 10px #00bfff}
+.guideBook .kLesson .kTarget{display:grid;justify-items:center;align-content:center;gap:16px;margin:auto;width:100%;min-height:360px;touch-action:manipulation;user-select:none;color:#b1c6df;font-size:16px}
+.kTarget small{font-size:14px}
+.kOrbit{display:grid;place-items:center;position:relative;width:clamp(195px,28vh,340px);aspect-ratio:1;color:#b2f4ff;background:radial-gradient(circle,#06365d66 15%,transparent 69%)}
+.kOrbit:before,.kOrbit:after{content:"";position:absolute;inset:3%;border-radius:100%;border:1px dashed #22506a}
+.kOrbit:after{inset:0;border:1px solid #142539}
+.guideBook.paradigmGuidePage .kTarget:focus-visible{outline:none}
+.kTarget:focus-visible .kOrbit:after{border-color:#79d9ff;box-shadow:0 0 15px #14bbff3b}
+.kOrbit svg{width:55%;filter:drop-shadow(0 0 8px #008fff)}
+.kOrbit b{font:300 28px var(--mono)}
+.kEvents>small{display:block;text-align:center;margin-bottom:12px;color:var(--sub)}
+.kTrials{justify-content:space-between}
+.guideBook .kTrials button{display:grid;justify-items:center;gap:13px;flex:1;font-size:13px}
+.kTrials button small{color:inherit;font:12px var(--mono)}
+.kTrials svg{width:clamp(25px,3vw,50px)}
+.kTrials button:is([aria-pressed=true],:hover) svg{color:var(--trace);filter:drop-shadow(0 0 6px #00a2ff)}
+.kTrack{position:relative;margin:48px 5% 68px;font:13px var(--mono);color:#bad5ea}
+.kTrack>div{height:2px;background:#22374c;margin:18px 0 10px}
+.kTrack i{display:block;position:relative;height:2px;background:linear-gradient(90deg,#33baff,#abf5ff)}
+.kTrack i.noKey{background:none}
+.kTrack i:before,.kTrack i:not(.noKey):after{content:"";width:9px;height:9px;border-radius:100%;background:#5cd9ff;position:absolute;top:-4px;left:-2px;box-shadow:0 0 15px #38baff}
+.kTrack i:not(.noKey):after{left:auto;right:-4px;background:white}
+.kTrack strong{position:absolute;top:75px;color:white;font-weight:400}
+.kTrack small{display:inline-block;width:33.33%;color:#82a0b9}
+.kTrack small:nth-last-child(2){text-align:center}
+.kTrack small:last-child{text-align:right}
+.guideBook .kLesson :is(.kEvents,.kPlots) p{text-align:center;margin:22px 0 0;font-size:13px}
+.guideBook .kPlots button{display:flex;align-items:center;width:100%;gap:12px;font:18px var(--mono);color:#83dfff}
+.kPlots svg{display:block;min-width:0;width:100%;height:clamp(90px,14vh,160px)}
+.kPlots button span{flex:0 0 24px}
+.kPlots polyline{stroke:currentColor;stroke-width:1.6;vector-effect:non-scaling-stroke;fill:none;filter:drop-shadow(0 0 4px #007ac2)}
+.kPlots .kReference{stroke:#ffc289;stroke-dasharray:4 4;filter:none}
+.kPlots>div{margin-left:36px;justify-content:space-between;color:#94a8c1;font:12px var(--mono)}
+@media(max-width:900px){
+ .kScene{gap:2%;grid-template-columns:2fr 3fr}
+ .kLesson .kCopy h3{font-size:30px}
+ .kSteps{gap:20px}.kSteps button{font-size:14px}
+}
+@media(max-width:760px){
+ .kDetail .paradigmLanding svg{height:40px}
+ .kScene{grid-template-columns:100%;gap:20px;min-height:0;margin:30px 0 24px}
+ .kLesson .kBar{gap:6px}
+ .kBar label{width:100%;justify-content:space-between}
+ .kSteps{order:1;justify-content:space-between;width:100%;gap:3px}
+ .guideBook .kSteps button{font-size:clamp(12px,3.45vw,15px);display:grid;gap:5px;text-align:left}
+ .kSteps span{font-size:12px}
+ .kCopy p{max-width:none}
+ .kLesson .kCopy h3{font-size:clamp(24px,6vw,32px);margin:10px 0}
+ .kCopy h3 br{display:none}
+ .kReview h3 em{margin-left:.42em}
+ .guideBook .kLesson p{font-size:14px;line-height:1.7;margin:8px 0}
+ .kFilms>[role=group]{margin-top:4px}
+ .kQuestion{align-items:baseline;gap:14px}
+ .kSequence{margin:14px 0 6px}
+ .guideBook .kLesson .kTarget{min-height:240px;gap:6px}
+ .kOrbit{width:185px}
+ .kTrack{margin:25px 5% 62px}
+ .kPlots svg{height:95px}
+}
+@media(prefers-reduced-motion:reduce){.kPrimary span{transition:none}}
