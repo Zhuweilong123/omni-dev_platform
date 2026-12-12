@@ -1,0 +1,167 @@
+body:has(.rsPage){background:#000}
+main.resourceWorkspace.rsPage{
+ --ice:#96dcff;--accent:#00bfff;--muted:#a1b2c6;--quiet:#8398b0;--rule:#17232d;
+ --mono:"Cascadia Mono",Consolas,monospace;
+ background:#000;color:#edf6ff;display:flex;flex-direction:column;
+ width:100%;max-width:1840px;min-height:100svh;margin:auto;padding:0 6vw
+}
+.rsPage nav{margin:0}
+.rsPage nav a[aria-current]{background:transparent}
+.rsPage nav a,.rsPage .rsControls button{border-radius:0;background:none;border:0;padding:0;color:inherit}
+.rsPage :is(a,button,summary):focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+.rsPage a,.rsPage button{transition:color .18s}
+.rsPage a:hover,.rsPage button:hover{color:white}
+.rsTop,.rsUtilities,.rsFoot,.rsControls,.rsSides,.rsLinks,.rsIdentity>div,.rsGameIdentity,.rsExperimentHead{display:flex;align-items:center}
+.rsTop,.rsFoot{justify-content:space-between}
+.rsTop{height:clamp(72px,10svh,108px);font-size:14px;color:var(--quiet);position:relative}
+.rsUtilities{gap:22px}
+.rsTabs{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(30px,4vw,80px);white-space:nowrap}
+.rsPage .rsTabs a{position:relative;padding:16px 0;letter-spacing:.05em}
+.rsTabs sup{font:11px var(--mono);margin-left:6px;color:#718498}
+.rsPage .rsTabs a[aria-current]{color:#f1f8ff}
+.rsTabs [aria-current] sup,.rsPage .rsSides [aria-current]{color:var(--ice)}
+.rsTabs [aria-current]:after,.rsRegions [aria-current]:after{content:"";width:5px;height:5px;background:var(--accent);box-shadow:0 0 12px #17cbff;border-radius:50%;position:absolute;bottom:1px;left:50%;transform:translateX(-50%)}
+.rsStage{flex:1;display:grid;grid-template-columns:46% 54%;grid-template-rows:1fr auto auto 1fr;align-items:center;padding:2.6vh 0 3.5vh;isolation:isolate}
+.rsIdentity,.rsContent{grid-column:1;min-width:0;padding-left:2vw;position:relative;z-index:1}
+.rsIdentity{grid-row:2}
+.rsIdentity small{font:13px var(--mono);color:var(--ice);letter-spacing:.13em;text-transform:uppercase}
+.rsIdentity>div{gap:22px;margin:16px 0 0;align-items:baseline}
+.rsIdentity h1{font-size:clamp(52px,5.2vw,86px);font-weight:450;letter-spacing:.03em;margin:0;line-height:1.14}
+.rsIdentity>div>span{font-size:clamp(16px,1.4vw,23px);color:var(--accent);font-weight:400}
+.rsContent{grid-row:3;margin-top:clamp(24px,3.6vh,52px);animation:rsEnter .4s both}
+@keyframes rsEnter{from{opacity:0;transform:translateY(6px)}}
+.rsPage h2{margin:0;font-size:clamp(18px,1.45vw,25px);line-height:1.5;font-weight:450;letter-spacing:.02em}
+.rsContent p,.rsExperiment>p,.rsHelp p{font-size:14px;line-height:1.85;color:var(--muted);margin:12px 0 16px}
+.rsMeta,.rsSource{font:13px/1.8 var(--mono);color:var(--quiet);margin-top:6px}
+.rsVisual{grid-column:2;grid-row:1/5;position:relative;margin:0 -3vw 0 0;height:clamp(420px,60svh,780px);min-width:0}
+.rsVisual .avCloud{width:100%;height:100%}
+.rsVisual .avCloud canvas{min-width:0;min-height:0}
+.rsVisual .avCloud button{border:0;background:none;color:var(--ice)}
+.rsControls,.rsSides{gap:22px;font-size:13px;color:var(--quiet)}
+.rsControls{position:absolute;justify-content:center;bottom:0;left:0;right:0;pointer-events:none}
+.rsControls>*{pointer-events:auto}
+.rsPage .rsControls button,.rsSides a{padding:8px 0}
+.rsPage .rsControls button:hover{color:#fff}
+.rsLinks{flex-wrap:wrap;gap:10px 32px;margin-top:18px}
+.rsLinks a{font-size:15px;color:var(--ice);padding:4px 0}
+.rsLinks a>span{font-size:19px}
+.rsSignal,.rsMetrics{margin:22px 0}
+.rsPage figcaption,.rsAxis,.rsChannel{display:flex;align-items:center;justify-content:space-between;font:12px/1.6 var(--mono);font-variant-numeric:tabular-nums;color:var(--quiet)}
+.rsSignal output{color:var(--ice)}
+.rsTrace{height:clamp(108px,15svh,173px);position:relative;margin:8px 0 6px}
+.rsTrace svg,.rsTrace input{position:absolute;inset:0 57px 0 31px;width:calc(100% - 88px);height:100%;margin:0}
+.rsTrace svg{overflow:visible}
+.rsTrace input{cursor:crosshair;opacity:0;touch-action:pan-y}
+.rsTrace:has(input:focus-visible){outline:1px dashed var(--ice);outline-offset:3px}
+.rsChannel{height:33.333%;pointer-events:none}
+.rsChannel span:first-child{color:var(--ice)}
+.rsChannel span+span{color:#b1c7dd}
+.rsAxis{margin:0 57px 0 31px;font-size:11px}
+.rsAxis span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.rsModels{margin-top:-8px}
+.rsModel+.rsModel,.rsChoices a+a{border-top:1px solid var(--rule)}
+.rsModel h2 button,.rsChoices a{display:flex;align-items:center;text-align:left;width:100%;background:none;padding:16px 0;gap:18px;font-size:clamp(15px,1.2vw,20px);font-weight:400;border:0;color:#c3d4e6}
+.rsModel button>span,.rsChoices a>span{font:13px var(--mono);color:var(--quiet);flex:none}
+.rsModel button>i,.rsChoices i{font:19px var(--mono);margin-left:auto;color:var(--ice)}
+.rsModel button[aria-expanded=true],.rsModel button[aria-expanded=true] span{color:var(--ice)}
+.rsModel>div{padding:0 0 22px 32px;animation:rsEnter .3s both}
+.rsModel .rsSource{margin-top:0}
+.rsModel p{margin:8px 0;font-size:14px}
+.rsModel .rsLinks{margin-top:12px}
+.rsMetrics{margin:14px 0}
+.rsMetrics figcaption{margin-bottom:10px}
+.rsMetrics>div{display:grid;grid-template-columns:8.5em 1fr 6.5em 4em;align-items:center;gap:12px;font:13px/2.05 var(--mono);color:#c5d5e7}
+.rsMetrics i{height:3px;background:#172833}
+.rsMetrics b{display:block;height:100%;background:linear-gradient(90deg,#005e94,#35cdff);box-shadow:0 0 9px #00aeff55}
+.rsMetrics i+span,.rsMetrics strong{text-align:right}
+.rsMetrics strong{font-weight:400;color:var(--ice)}
+.rsPipeline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0;font-size:14px;color:var(--ice)}
+.rsPipeline i{font-style:normal;color:#5a7994;margin-right:12px}
+.rsChoices{margin-top:24px}
+.rsChoices a{font-size:16px;gap:22px}
+.rsChoices a>span{min-width:5em}
+.rsChoices a:hover i,.rsLinks a:hover{color:white}
+.rsBottom{margin-top:auto}
+.rsPage .rsRegions{max-width:1020px;justify-content:space-between;margin:12px auto 0}
+.rsPage .rsRegions a{display:grid;justify-items:center;gap:6px;position:relative;color:#98aabd;width:14%;font-size:14px;padding-bottom:15px}
+.rsRegions svg{transform:scaleX(-1);width:clamp(42px,4vw,68px);color:#83a7c2}
+.rsPage .rsRegions a[aria-current],.rsRegions [aria-current] svg,.rsPage .rsRegions a:hover,.rsRegions a:hover svg{color:var(--accent)}
+.rsFoot{height:clamp(58px,8svh,88px);color:var(--quiet);font-size:13px}
+.rsFoot a{color:#aec1d6;padding:10px 0}
+.rsGameBody{padding:1.8vh 2vw 28px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px}
+.rsGameIdentity{gap:24px}
+.rsGameIdentity .rsIdentity{padding:0}
+.rsGameIdentity .rsIdentity>div{margin-top:6px}
+.rsGameIdentity h1{font-size:clamp(30px,3.3vw,52px)}
+.rsGameIdentity .rsIdentity>div>span{display:none}
+.rsGameIdentity .rsSides{align-self:end;margin-bottom:4px}
+.rsExperiments{display:contents}
+.rsGameBody .scenarioHub{justify-content:flex-end;gap:clamp(24px,4vw,88px);align-items:center}
+.rsGameBody .scenarioHub a{display:flex;gap:12px;align-items:center;color:var(--quiet);font-size:16px}
+.rsGameBody .scenarioHub a[aria-current],.rsGameBody .scenarioHub a:hover{color:var(--ice)}
+.rsGameBody .scenarioHub small{display:block;font:12px/1.8 var(--mono);letter-spacing:.01em;color:inherit;opacity:.86}
+.rsExperiment{grid-column:1/-1;min-width:0}
+.rsExperimentHead{gap:22px;padding:14px 0;color:var(--quiet);font-size:13px}
+.rsExperiment:not([data-scenario=visual-demo]) .rsExperimentHead h2{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.rsExperimentHead h2{color:#eaf6ff;font-weight:400}
+.rsHelp{position:relative;margin-left:auto}
+.rsHelp summary{cursor:pointer;color:var(--ice)}
+.rsHelp>div{position:absolute;z-index:10;top:100%;right:0;width:min(76vw,370px);background:#050a10;padding:12px 20px;box-shadow:0 12px 45px #000}
+.rsHelp p+p{color:var(--ice)}
+@media(max-width:1050px){
+ main.resourceWorkspace.rsPage{padding-inline:4vw}
+ .rsStage{grid-template-columns:50% 50%}
+ .rsIdentity,.rsContent{padding-left:0}
+ .rsGameBody{padding-inline:0}
+ .rsGameBody .scenarioHub{gap:24px}
+ .rsGameIdentity{gap:12px}
+ .rsTabs{gap:24px}
+ .rsUtilities{gap:12px}
+}
+@media(max-width:860px){
+ .rsUtilities a:first-child,.rsGameBody .scenarioHub small{display:none}
+ .rsGameBody .scenarioHub a{font-size:14px;gap:7px}
+ .rsGameBody .scenarioHub svg{width:23px}
+ .rsGameBody{gap:16px}
+ .rsGameIdentity .rsSides{gap:10px}
+ .rsMetrics>div{font-size:12px;gap:7px}
+}
+@media(max-width:760px){
+ main.resourceWorkspace.rsPage{padding-inline:5vw}
+ .rsTop{height:auto;min-height:100px;flex-wrap:wrap;padding-top:15px;gap:10px}
+ .rsTop .brand{font-size:17px}
+ .rsUtilities a:first-child{display:inline}
+ .rsUtilities,.rsTabs{font-size:13px}
+ .rsTabs{order:3;position:relative;transform:none;left:auto;width:100%;justify-content:space-around}
+ .rsStage{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:25px}
+ .rsIdentity small{font-size:11px}
+ .rsIdentity>div{margin-top:6px;gap:14px}
+ .rsIdentity h1{font-size:40px}
+ .rsVisual{height:clamp(235px,35svh,365px);margin:0}
+ .rsVisual .avCloud{height:calc(100% - 22px)}
+ .rsControls{bottom:-4px}
+ .rsContent{margin:32px 0 10px}
+ .rsModel>div{padding-left:0}
+ .rsMeta{font-size:12px}
+ .rsModel h2 button,.rsChoices a{gap:12px;font-size:15px}
+ .rsMetrics>div{font-size:11px;gap:6px}
+ .rsPage .rsRegions a{font-size:12px}
+ .rsRegions svg{width:min(11vw,54px)}
+ .rsFoot{font-size:12px}
+ .rsFoot span{display:none}
+ .rsGameBody{display:flex;flex-direction:column;align-items:stretch;padding-top:20px;gap:24px}
+ .rsGameIdentity{justify-content:space-between}
+ .rsGameBody .scenarioHub{gap:6px;justify-content:space-between}
+ .rsGameBody .scenarioHub a{gap:6px;font-size:13px}
+ .rsExperimentHead{gap:10px;font-size:12px}
+ .rsExperimentHead h2{font-size:17px}
+}
+@media(max-width:410px){
+ .rsUtilities a:first-child,.rsExperiment[data-scenario=visual-demo] .rsExperimentHead>span{display:none}
+ .rsTabs{gap:8px}
+ .rsGameBody .scenarioHub svg{width:18px}
+ .rsGameIdentity h1{font-size:30px}
+ .rsGameIdentity .rsIdentity small{letter-spacing:.04em}
+ .rsMetrics>div{grid-template-columns:7.5em 1fr 6.4em 4em}
+}
+@media(prefers-reduced-motion:reduce){.rsPage *{animation:none!important;transition:none!important}}

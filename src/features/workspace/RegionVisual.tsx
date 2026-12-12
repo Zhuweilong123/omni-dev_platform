@@ -4,9 +4,9 @@ import type {Region} from '../atlas/regions'
 import {regionUrl} from '../../app/routes'
 import './regionVisual.css'
 
-type Part={positions:Float32Array;indices:Uint16Array|Uint32Array;points:Float32Array}
+type Part={center:number[];positions:Float32Array;indices:Uint16Array|Uint32Array;points:Float32Array;normals:Int8Array;fold:Uint8Array}
 let anatomyPromise:Promise<Part[]>|undefined
-function loadAnatomy(){
+export function loadAnatomy(){
  if(!anatomyPromise)anatomyPromise=(async()=>{
   const response=await fetch(new URL('atlas-themes/anatomy.bin',document.baseURI))
   if(!response.ok||!response.body||typeof DecompressionStream==='undefined')throw Error('model unavailable')
@@ -15,12 +15,12 @@ function loadAnatomy(){
   const take=<T extends Int16Array|Uint16Array|Uint32Array|Int8Array|Uint8Array>(ctor:{new(buffer:ArrayBuffer):T;BYTES_PER_ELEMENT:number},n:number)=>{const size=n*ctor.BYTES_PER_ELEMENT,a=new ctor(buffer.slice(offset,offset+size));offset=(offset+size+3)&~3;return a}
   const count=u32(),scale=f32(),parts:Part[]=[]
   for(let i=0;i<count;i++){
-   const points=u32(),vertices=u32(),indices=u32(),large=u32();f32();f32();f32()
-   const dx=take(Int16Array,points),dy=take(Int16Array,points),dz=take(Int16Array,points);take(Int8Array,points*3);take(Uint8Array,points)
+   const points=u32(),vertices=u32(),indices=u32(),large=u32(),center=[f32(),f32(),f32()]
+   const dx=take(Int16Array,points),dy=take(Int16Array,points),dz=take(Int16Array,points),normals=take(Int8Array,points*3),fold=take(Uint8Array,points)
    const cloud=new Float32Array(points*3);let x=0,y=0,z=0
    for(let j=0;j<points;j++){x+=dx[j];y+=dy[j];z+=dz[j];cloud[j*3]=x*scale;cloud[j*3+1]=y*scale;cloud[j*3+2]=z*scale}
    const raw=take(Int16Array,vertices*3),index=large?take(Uint32Array,indices):take(Uint16Array,indices)
-   parts.push({positions:Float32Array.from(raw,v=>v*scale),indices:index,points:cloud})
+   parts.push({center,positions:Float32Array.from(raw,v=>v*scale),indices:index,points:cloud,normals,fold})
   }
   return parts
  })().catch(error=>{anatomyPromise=undefined;throw error})

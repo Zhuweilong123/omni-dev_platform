@@ -42,7 +42,7 @@ function advance(state:typeof initial,action:GameAction){
   return {...state,x,y,steps:state.steps+1,trail:new Set(state.trail).add(x+','+y),hint:'',won:x===exitX&&y===board.length-2}
 }
 export function MazeGame(){
-  return <GamePanel model="maze" launch={{title:'四向迷宫',hint:'沿通道走到菱形出口，共 3 张逐级变大的迷宫。',keys:['↑ ↓ ← → 移动','或使用右侧模型回放']}} initial={initial} advance={advance} next={s=>begin(s.level+1)} canContinue={s=>s.level<levels.length-1}>
+  return <GamePanel model="maze" launch={{title:'四向迷宫',hint:'沿通道走到菱形出口，共 3 张逐级变大的迷宫。',keys:['↑ ↓ ← → 移动','或使用模型回放']}} initial={initial} advance={advance} next={s=>begin(s.level+1)} canContinue={s=>s.level<levels.length-1}>
     {s=>{
       const board=levels[s.level],size=board.length
       return <section className="mazeStage">

@@ -20,7 +20,7 @@ macOS / Linux 可将 `npm.cmd` 替换为 `npm`；如果 Python 命令为 `python
 常用入口：
 
 - 探索大脑：`/#/guide/brain`
-- 新手模式：`/#/guide/start`
+- 开始项目：`/#/guide/brain/launch`
 - 采集范式：`/#/guide/paradigms`
 - 脑电设备：`/#/guide/devices`
 - 开发者论坛：`/#/forum`
@@ -54,12 +54,12 @@ Git 仓库包含源码、公开资源、模型、演示媒体、工具、配置�
 实验室与 K12 卡片的四段 36 秒视频采用 V3 无手流沙效果。访问 `/previews/k12-sand-v3/index.html` 可拖动查看教学大屏的成形过程。制作与导出说明见 `tools/lab-scene/UNIFIED-SAND.md`。原有的手绘试作保留在 `/previews/k12-sand-v2/index.html`。
 
 
-## 新手模式与第一个项目
+## 探索大脑与第一个项目
 
-顶部“开始开发”进入新手模式，包含“认识脑电信号”和“完成第一个项目”两个学习入口。
+“探索大脑”第三屏提供信号实验，第四屏介绍运动想象项目。顶部“开始开发”直接进入项目工作台。
 
-- 信号实验入口为 `/#/guide/start`。
-- 运动想象项目入口为 `/#/guide/start/project`。
+- 信号实验入口为 `/#/guide/brain/lab`，兼容 `/#/guide/start`。
+- 运动想象项目入口为 `/#/guide/brain/project`，兼容 `/#/guide/start/project`。
 - 旧的 `/#/projects/mi/v1`、`v2`、`v3` 链接兼容进入整合后的项目。
 
 项目依次包含认识数据、本地运行、检验结果、驱动小车、交付项目五个步骤。检验和控制步骤提供并排工作台，最后可导出报告并携带上下文到论坛提问。步骤和学习入口切换保留当前结果，切回信号实验时暂停小车播放。刷新页面后需要重新导入 CSV。

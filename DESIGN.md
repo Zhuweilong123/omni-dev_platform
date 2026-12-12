@@ -1,16 +1,10 @@
 # 脑机接口开发者平台 · 首版设计
 
-## 当前状态（2026-11-27）
+## 当前状态（2026-12-12）
 
-首页图谱由 `public/atlas-demo7/index.html` 经 iframe 提供（由 `tools/integrate_demo7.py` 从根目录 `brain-regions_demo7.html` 生成），不再使用 React 内的 Three.js 图谱。原 `AtlasPage.tsx`、`brain.ts`、`particleSurface.ts`、`goldInlay.ts` 和 `cortex.glb` 已移出源码（存档于仓库外的 `_archive/dead-atlas-code/`）。
+首页与探索大脑统一使用黑曜石。首页由 `DemoAtlasPage.tsx` 加载 `public/atlas-themes/obsidian.html`，通过 `entrance.js` 控制进场时间线。首页和探索大脑共用 `brainSurface.ts` 中的曲面采样逻辑和 `brainMaterial.ts` 中的黑曜石配色。首页在 `obsidianHome.ts` 中叠加七个脑区各自的颜色。
 
-因此下文凡涉及“光点显示”“表面质感修订”“当前右键交互”“当前生效资产”“当前模型重建”的内容，描述的是已存档的旧实现，仅作历史参考；`build_anatomical_atlas.py`、`rebuild_atlas.py`、`build_cortex.py` 仍生成 `cortex.glb`，但当前页面不再加载它。三场景模型适配、运动想象离线接入、资源结构和使用路径（场景部分）仍然有效。
-
-网格数据已从 HTML 拆出：`tools/integrate_demo7.py` 现在把原内嵌的 JSON 写成 `public/atlas-demo7/anatomical-data.json`（约 14.3 MB），页面为约 33 KB 的外壳，以模块脚本经 `fetch` 读取数据，读取完成前显示“正在加载脑模型…”，并用 `preload` 提前开始下载。因此图谱页必须通过 HTTP 访问，直接用 `file://` 打开会因 `fetch` 被拒而空白。该 JSON 内部仍是 base64 编码的量化顶点，由服务器压缩时约 8.5 MB。
-
-镜头推进进入脑区（2026-11-27）：图谱侧边面板点击“进入…”不再整页跳转，而是镜头压入该脑区并染上脑区主题色（约 0.85 秒，`prefers-reduced-motion` 下直接跳转），随后跳到资源页，资源页以同色遮罩淡出（`App.tsx` 的 `DiveArrival`，经 `sessionStorage` 传色）；返回首页时 URL 带 `?view=brain&from=<区域id>`，镜头从该脑区拉出回到全脑。逻辑在 `tools/integrate_demo7.py` 的补丁里，改后需重新运行该脚本。
-
-已知待办：进一步缩小需要把 base64 改为二进制（`.glb` + Draco/meshopt）并同步修改页面解码代码。
+从项目根目录运行 `npm run dev`，通过 HTTP 加载 `public/atlas-themes/anatomy.bin`。首页 `/#/` 播放进场，`/#/atlas` 直接查看脑体，`/#/guide/brain` 打开探索大脑。以下关于旧版图谱和模型构建的说明仅作历史参考。
 
 ## 光点显示
 

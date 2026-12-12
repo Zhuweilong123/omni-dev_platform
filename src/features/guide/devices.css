@@ -1,3 +1,77 @@
-.deviceGuide{min-width:0}.deviceBrand{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-left:3px solid #e37b39;padding:6px 0 6px 15px}.deviceBrand>span{font-size:21px;font-weight:650}.deviceCategories{margin:24px 0 12px}.deviceModels{margin-bottom:20px}.deviceProductLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center}.deviceProduct figure{margin:0;min-width:0}.deviceProduct img{width:100%;height:340px;object-fit:contain;background:#050505;border-radius:10px;display:block}.deviceProduct figcaption{font-size:12px;color:#7d6b86;line-height:1.8;margin-top:9px}.deviceProduct h2{margin-top:8px;overflow-wrap:anywhere}.deviceHighlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.deviceHighlights>div{background:#f5f0f8;padding:12px;border-radius:8px;min-width:0}.deviceHighlights span{font-size:12px;color:#7a6587;display:block;margin-bottom:6px}.deviceHighlights strong{font-size:15px;color:#4c345f;overflow-wrap:anywhere}.deviceGuide .deviceSpecs{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.deviceGuide .deviceSpecs>div{grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:14px;align-items:start}.deviceSpecs dd{overflow-wrap:anywhere}.deviceNotes{border-left:3px solid #c4b2ce;padding:1px 0 1px 16px;margin-top:20px}.deviceNotes p{font-size:13px}.deviceChannelBars{display:grid;gap:10px;margin:24px 0}.deviceChannelBars button{display:grid;grid-template-columns:130px 1fr 90px;align-items:center;gap:16px;text-align:left;padding:12px 16px}.deviceChannelBars b{font-size:13px;text-align:right}.deviceTrack{height:7px;background:#e6deec;border-radius:5px;overflow:hidden}.deviceTrack i{display:block;height:100%;background:#a886be;border-radius:5px}.deviceChannelBars button[aria-pressed=true] .deviceTrack i{background:#e5c2ff}.deviceTableWrap{overflow-x:auto;max-width:100%;margin-top:20px}.deviceTableWrap table{min-width:580px}.deviceTableWrap caption{text-align:left;color:#7d6b86;font-size:12px;padding:0 0 12px}.deviceGuide .deviceTableWrap td,.deviceGuide .deviceTableWrap th{padding:12px 8px;vertical-align:top}.deviceRate{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;padding-bottom:22px}.deviceRate select{font:inherit;border:1px solid #cbbdd5;border-radius:6px;background:#fff;color:#4c345f;padding:8px}.deviceFootnote{font-size:12px;line-height:1.8;color:#7a6587}.deviceConnection{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;gap:12px;padding:0}.deviceConnection li{display:grid;gap:10px;padding:18px;background:#f5f0f8;border-radius:8px}.deviceConnection b{font:20px monospace;color:#9470a9}.deviceConnection span{font-size:13px;color:#7a6587}.deviceConnection strong{font-size:14px}
-@media(max-width:1080px){.deviceProductLayout{grid-template-columns:1fr}.deviceProduct img{height:310px}.deviceGuide .deviceSpecs{grid-template-columns:1fr}}
-@media(max-width:540px){.deviceProduct img{height:250px}.deviceHighlights{gap:8px}.deviceChannelBars button{grid-template-columns:100px 1fr 65px;gap:8px;padding:10px 8px;font-size:12px}.deviceChannelBars b{font-size:12px}.deviceGuide .deviceSpecs>div{grid-template-columns:1fr;gap:5px}.deviceConnection{grid-template-columns:1fr}.deviceBrand small{font-size:10px}.deviceHighlights strong{font-size:14px}}
+.deviceGuide .deviceProduct,.devicePreparation{display:grid;grid-template-columns:1fr 1.04fr;gap:22px;margin:22px 0}
+.deviceProduct figure,.deviceInfo,.devicePreparation,.deviceDetails,.deviceConnection li{border:1px solid #ffffff24;border-radius:20px;background:#0b0e13;min-width:0}
+.deviceGuide .deviceProduct figure{margin:0;position:relative;overflow:hidden;min-height:390px;background:radial-gradient(ellipse at center,#292333 0%,#11121a 50%,#07090d 80%)}
+.deviceProduct figure:before{position:absolute;inset:0;content:"";background:repeating-radial-gradient(circle at center,transparent 0 54px,#bda1ff18 55px,transparent 56px 64px)}
+.deviceGuide .deviceZoom{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in;mix-blend-mode:screen}
+.deviceZoom img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .4s ease}
+.deviceZoom:hover img{transform:scale(1.035)}
+.deviceZoom span{position:absolute;right:18px;top:16px;font:26px monospace;color:white}
+.deviceGuide .deviceZoom:focus-visible{outline-offset:-6px;border-radius:18px}
+.deviceProduct figcaption{position:absolute;bottom:14px;left:14px;padding:5px 12px;background:#07080acc;font-size:12px;color:#d2d5de;border-radius:14px;pointer-events:none}
+.deviceViewer{padding:0;background:#000;border:1px solid #ffffff40;border-radius:18px;max-width:90vw;max-height:90dvh}
+.deviceViewer::backdrop{background:#000c}
+.deviceViewer img{display:block;max-width:88vw;max-height:85dvh;object-fit:contain}
+.deviceGuide .deviceViewer button{position:absolute;top:14px;right:14px;background:#17151b;color:white;padding:6px 14px;border-radius:22px}
+.deviceGuide .deviceInfo{padding:clamp(20px,2.2vw,36px);background:radial-gradient(ellipse at top right,#261e39,transparent 75%),#100f15}
+.deviceInfo small,.deviceCompare small,.devicePreparation small{color:#ffb47d}
+.deviceGuide .deviceInfo h2{font-size:clamp(24px,2.35vw,36px);margin:6px 0 12px}
+.deviceGuide .deviceModels{margin:14px 0;gap:8px}
+.deviceGuide .deviceModels button{padding:6px 16px}
+.deviceHighlights,.deviceSpecs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin:18px 0}
+.deviceHighlights>div,.deviceSpecs>div{padding:12px 0;border-top:1px solid #ffffff24;overflow-wrap:anywhere}
+.deviceHighlights span,.deviceSpecs dt,.deviceConnection span{font-size:13px;color:#b3baca}
+.deviceHighlights strong{display:block;font-size:16px;line-height:1.5;font-weight:550;margin-top:4px}
+.deviceLinks,.deviceExport,.deviceRate{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px}
+.deviceGuide .deviceLinks button{color:#ffbd85}
+.deviceLinks :is(a,button):hover{text-decoration:underline}
+.deviceDetails{padding:18px 24px}
+.deviceDetails summary{cursor:pointer;font-weight:500}
+.deviceSpecs>div{display:flex;gap:18px}
+.deviceSpecs dt{min-width:90px}
+.deviceSpecs dd{margin:0}
+.deviceGuide .deviceDetails p,.deviceFootnote,.deviceTableWrap caption{color:#b5bdca;font-size:13px;margin:6px 0}
+.deviceCompare,.deviceAccessory{padding:44px 0 20px}
+.deviceGuide :is(.deviceCompare,.devicePreparation){scroll-margin-top:76px;outline:none}
+.deviceChannelBars,.deviceConnection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0;padding:0}
+.deviceGuide .deviceChannelBars button,.deviceConnection li{display:grid;text-align:left;gap:12px;border-radius:14px;padding:18px;background:#0b0e13;border:1px solid #ffffff29;font-size:14px}
+.deviceGuide .deviceChannelBars button[aria-pressed=true]{background:#211a2e;border-color:#ad91f6;color:white}
+.deviceGuide .deviceChannelBars button:hover{border-color:#ad91f6}
+.deviceTrack{height:5px;background:#ffffff1a;border-radius:6px}
+.deviceTrack i{display:block;background:#ae9ad9;height:100%;border-radius:inherit}
+.deviceChannelBars button[aria-pressed=true] i{background:#ffac70}
+.deviceTableWrap{overflow:auto}
+.deviceTableWrap table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}
+.deviceTableWrap caption{text-align:left;caption-side:bottom;padding-top:10px}
+.deviceTableWrap :is(th,td){text-align:left;color:#c5cdda;padding:14px 16px;border-bottom:1px solid #ffffff20;vertical-align:top}
+.deviceTableWrap th{color:white;font-weight:500}
+.deviceTableWrap tr>:first-child{width:110px;background:#08090e;position:sticky;left:0}
+.deviceTableWrap [data-current=true]{background:#bba2ff14;color:#d7c5ff}
+.deviceGuide .devicePreparation{padding:clamp(18px,3vw,40px);gap:32px}
+.deviceRate{margin-top:22px;gap:12px}
+.deviceRate select{border:1px solid #ffffff40;border-radius:10px;padding:9px 14px;color:white;background:#101219;font:inherit}
+.devicePreparation .prepChecks label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;padding:12px 0;border-bottom:1px solid #ffffff20}
+.devicePreparation .prepChecks input{width:17px;height:17px;margin:3px 0 0;flex:none;accent-color:#c6aaff}
+.devicePreparation label:has(input:checked){color:#7fe5ce}
+.deviceExport{margin-top:22px;color:#bbc3d0}
+@media(max-width:900px){
+ .deviceGuide .deviceProduct,.devicePreparation,.deviceSpecs{grid-template-columns:minmax(0,1fr);gap:12px}
+ .deviceGuide .deviceProduct figure{min-height:clamp(230px,60vw,360px)}
+ .deviceGuide .deviceProduct{margin:14px 0}
+ .deviceSpecs{gap:0}
+}
+@media(max-width:600px){
+ .deviceGuide .ccNav div a:first-child{display:none}
+ .deviceGuide .deviceInfo{padding:16px}
+ .deviceGuide .deviceModels button{font-size:12px;padding:6px 11px}
+ .deviceHighlights{gap:0 14px;margin:14px 0}
+ .deviceHighlights strong{font-size:14px}
+ .deviceConnection{grid-template-columns:1fr}
+ .deviceChannelBars{gap:6px}
+ .deviceGuide .deviceChannelBars button{padding:12px 8px;font-size:12px}
+ .deviceChannelBars button span:first-child{display:none}
+ .deviceGuide .deviceDetails{padding:14px}
+ .deviceTableWrap .deviceSeries{display:none}
+ .deviceTableWrap tr>:first-child{width:62px}
+ .deviceTableWrap :is(th,td){padding:10px 4px;font-size:12px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.deviceZoom img{transition:none}.deviceZoom:hover img{transform:none}}

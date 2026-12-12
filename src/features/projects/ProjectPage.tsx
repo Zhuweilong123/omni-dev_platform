@@ -1,3 +1,4 @@
+import {kit,command,unixCommand} from './replayKit'
 import {useEffect,useRef,useState} from 'react'
 import replay from '../models/mi-replay.json'
 import {evaluate,parsePredictions,type Prediction} from './predictions'
@@ -7,10 +8,6 @@ const labels={left_hand:'左手',right_hand:'右手'}
 const stages=['认识数据','本地运行','检验结果','驱动小车','交付项目']
 const reference:Prediction[]=replay.find(item=>item.id==='bciciv2b')!.trials.map(row=>({trial:row.trialId,actual:row.actualClass as Prediction['actual'],predicted:row.predictedClass as Prediction['predicted'],confidence:row.probability}))
 type Sample={sampleRate:number;displayStride:number;shape:number[];trials:{id:number;label:number;channels:number[][]}[]}
-const kit='./projects/mi/mi-starter.zip'
-const command='python -m venv .venv\n.venv\\Scripts\\python.exe -m pip install -r requirements.txt\n.venv\\Scripts\\python.exe -X utf8 replay.py --dataset bciciv2b'
-const unixCommand='python3 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt\n.venv/bin/python -X utf8 replay.py --dataset bciciv2b'
-
 function download(name:string,content:string){
  const url=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}))
  const a=document.createElement('a');a.href=url;a.download=name;a.click()
@@ -61,7 +58,7 @@ export function ProjectPage({active=true}:{active?:boolean}){
   try{await navigator.clipboard.writeText(os==='windows'?command:unixCommand);setCopied(true)}catch{setNotice('请在代码框中选择并复制命令。')}
  }
  function discuss(){
-  const body=`项目：运动想象 IV-2b / S01\n学习路径：新手模式 / 第一个项目\n当前步骤：${stages[step]}\n结果来源：${source}\n试次数：${rows.length}\n片段准确率：${(report.accuracy*100).toFixed(1)}%\n\n运行环境：\n复现步骤：\n预期结果：\n实际结果与日志：`
+  const body=`项目：运动想象 IV-2b / S01\n学习路径：探索大脑 / 开始项目\n当前步骤：${stages[step]}\n结果来源：${source}\n试次数：${rows.length}\n片段准确率：${(report.accuracy*100).toFixed(1)}%\n\n运行环境：\n复现步骤：\n预期结果：\n实际结果与日志：`
   try{sessionStorage.setItem('atlas.project.question',body)}catch{}
   location.hash='#/forum/new'
  }

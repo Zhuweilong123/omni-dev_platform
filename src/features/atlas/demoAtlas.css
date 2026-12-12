@@ -1,16 +1,11 @@
-.demoAtlas{max-width:none;padding:0;margin:0;background:#eee6f8;color:#35234f}
-.demoAtlasFrame{display:block;width:100%;height:calc(100dvh - 112px);min-height:440px;border:0}
-.demoAtlasDirectory{padding:10px 24px;border-top:1px solid #d1bce9;font-size:14px}
-.demoAtlasDirectory summary{cursor:pointer}
-.demoAtlasDirectory nav{display:flex;flex-wrap:wrap;gap:10px 24px;padding:16px 0}
-.demoAtlasDirectory a:hover{text-decoration:underline}
-.demoAtlasDirectory a:focus-visible{outline-color:#7951b0}
-@media(max-width:640px){.demoAtlasFrame{min-height:360px}.demoAtlasDirectory{padding-inline:16px}}
+#root:has(>.demoAtlas){display:flex;flex-direction:column;min-height:100dvh}
+.demoAtlas{display:flex;flex-direction:column;flex:1;max-width:none;padding:0;margin:0;background:#000;color:#eaf1ff;color-scheme:dark}
+.entranceControls{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2vw,32px);padding:8px clamp(14px,4vw,64px);min-height:48px;border-bottom:1px solid #141a22;font-size:14px}
+.entranceControls button{font:inherit;white-space:nowrap;background:none;border:0;color:#85dcff;cursor:pointer;padding:5px 0}
+.entranceControls button:hover{color:white}
+@media(max-width:480px){.entranceControls{font-size:12px}}
+.demoAtlasFrame{display:block;width:100%;flex:1 0 0;height:0;min-height:440px;border:0}
+@media(max-width:640px){.demoAtlasFrame{min-height:360px}}
 .diveArrival{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at center,#fff 0%,color-mix(in srgb,var(--rc) 38%,#fff) 34%,var(--rc) 100%);animation:diveArrival .8s .05s cubic-bezier(.3,.7,.2,1) both}
 @keyframes diveArrival{from{opacity:.96;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.diveArrival{display:none}}
-
-.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]){background:#02030a;color:#eaf1ff;color-scheme:dark}
-.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]) :is(.atlasControls,.demoAtlasDirectory){background:#090f20;color:#becfe4;border-color:#26344d}
-.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]) .atlasControls select{background:#111a2c;color:#eaf1ff;border-color:#40516b}
-.demoAtlas:is([data-theme=glowV3],[data-theme=glowV4],[data-theme=glowV5]) .demoAtlasDirectory a{color:#aee9fa}

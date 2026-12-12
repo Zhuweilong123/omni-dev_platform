@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>黑曜石 · 脑域 Atlas</title>
+<script>if(window===top)location.replace('../#/')</script>
+<style>
+:root{--bg:#000;--fg:#eaf1ff;--mut:#8b98b8;--line:rgba(150,185,255,.2);--rc:#6ee7ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(8px);background:rgba(10,16,34,.45)}
+button:hover{border-color:var(--rc)}
+button:focus-visible{outline:2px solid var(--rc);outline-offset:2px}
+#top{position:fixed;left:24px;top:calc(env(safe-area-inset-top,0px) + 20px);font-size:14px;letter-spacing:.08em;color:var(--mut)}
+#top b{color:var(--fg);font-weight:600;margin-right:10px}
+#hero{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(92vw,640px)}
+#hero h1{font-size:clamp(38px,7vw,76px);font-weight:300;letter-spacing:.14em;margin:0 0 14px;text-shadow:0 0 40px rgba(110,231,255,.45)}
+#hero p{color:var(--mut);margin:0 0 26px;font-size:15px}
+#chips{position:fixed;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;transition:opacity .6s}
+#chips button{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 14px 6px 10px;font-size:13px}
+#chips i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor;background:currentColor}
+#bar{position:fixed;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;gap:16px;font-size:13px;color:var(--mut)}
+#bar .pg{flex:0 0 120px;height:2px;background:var(--line)}
+#bar .pg i{display:block;height:100%;width:0;background:var(--rc);box-shadow:0 0 8px var(--rc)}
+#bar span{flex:1}
+#tip{position:fixed;left:0;top:0;pointer-events:none;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:rgba(6,10,24,.8);font-size:13px;opacity:0;transition:opacity .15s}
+#pn{position:fixed;right:3vw;top:0;bottom:0;width:40vw;padding:32px 3vw;box-sizing:border-box;display:flex;flex-direction:column;justify-content:safe center;background:#000;transform:translateX(calc(100% + 3vw));transition:transform .4s ease;overflow:auto}
+#pn.on{transform:none}
+#pn button,#chips button{background:none;border:0;backdrop-filter:none;color:#9db3ca}
+#pn button:hover,#chips button:hover{color:white}
+#x{align-self:flex-end;padding:6px 0;font-size:14px}
+#pn small{color:#96dcff;font:13px monospace;text-transform:uppercase;letter-spacing:.14em}
+#pn h2{font-size:clamp(36px,4.6vw,70px);font-weight:450;letter-spacing:.05em;margin:14px 0 16px}
+#pn .fn{color:#a1b2c6;line-height:1.8;font-size:15px;margin:0 0 22px}
+.tabs{display:flex;gap:clamp(18px,3vw,50px);margin-bottom:18px}
+.tabs button{position:relative;padding:10px 0 16px;font-size:14px}
+#pn .tabs button.on{color:white}
+.tabs button.on:after{content:"";position:absolute;bottom:0;left:50%;width:5px;height:5px;border-radius:50%;background:#00bfff;box-shadow:0 0 10px #00bfff}
+#ls{list-style:none;margin:0;padding:0}
+#ls li+li{border-top:1px solid #17232d}
+#ls a:hover,#ls a:focus-visible{color:#00bfff}
+#ls a{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;font-size:16px}
+#ls span{color:#96dcff;font-size:13px}
+.fx{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .5s;max-width:200px;padding:2px 12px;font-size:13px;line-height:1.5;border-left:2px solid var(--c);will-change:transform}
+.fx.r{border-left:0;border-right:2px solid var(--c)}
+.fx b{display:block;font-weight:500;color:var(--c);font-size:15px}
+.fx span{color:var(--mut)}
+.ln{position:fixed;left:0;top:0;width:84px;height:1px;pointer-events:none;opacity:0;transform-origin:0 50%;background:linear-gradient(90deg,var(--c),transparent);transition:opacity .5s}
+.ln::before{content:"";position:absolute;left:-3px;top:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+@media (prefers-reduced-motion:reduce){#pn{transition:none}.fx,.ln{transition:none}}
+@media (max-width:640px){#chips{display:none}#bar .pg{flex-basis:60px}}
+@media(max-width:760px){.fx,.ln{display:none}}
+#anat-status{margin:16px 0 0;font-size:13px;color:var(--mut);min-height:1em}
+#guide{position:fixed;left:56%;right:6%;top:50%;transform:translateY(-50%);max-height:74vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#guide h2{font-size:clamp(26px,3vw,46px);font-weight:400;letter-spacing:.06em;margin:0 0 20px}
+#guide details{border-top:1px solid var(--line)}
+#guide summary{cursor:pointer;display:flex;gap:16px;align-items:center;padding:15px 4px;list-style:none;font-size:clamp(16px,1.5vw,23px);font-weight:500}
+#guide summary::-webkit-details-marker{display:none}
+#guide summary span{font:13px monospace;color:#6ee7ff}
+#guide summary::after{content:'＋';margin-left:auto;color:#6ee7ff}
+#guide details[open] summary::after{content:'－'}
+#guide p{margin:0 4px 16px 36px;font-size:14px;color:var(--mut);line-height:1.75}
+body.guiding #chips{display:none}
+body.guiding .fx{display:block;width:clamp(75px,11vw,158px);box-sizing:border-box;padding:3px 7px}
+body.guiding .ln{display:block}
+@media(max-width:1000px),(max-height:500px){body.guiding .fx span{display:none}}
+@media(max-width:760px){body.guiding .fx{width:clamp(66px,20vw,118px)}body.guiding .fx b{font-size:13px}}
+@media(max-width:760px){#guide{left:7%;right:7%;top:48%;bottom:9%;transform:none}#guide h2{font-size:24px;margin-bottom:10px}#guide summary{padding:10px 4px}body.guiding #bar .pg{display:none}}
+@media(min-width:761px){#pn{width:44vw;max-width:480px}}
+@media(max-width:760px){#pn{top:46%;right:0;width:100%;padding:8px 6vw 24px;justify-content:flex-start}
+ #pn small{margin-top:-25px;max-width:75%}#pn h2{font-size:29px;margin:8px 0}#pn .fn{font-size:13px;margin-bottom:4px}
+ .tabs{gap:26px;margin-bottom:4px}#ls a{font-size:14px;padding:11px 0}}
+body.guiding .fx{width:max-content;max-width:min(16vw,210px);padding:5px 9px;background:rgba(8,14,32,.92);border-radius:4px;text-shadow:none}
+body.guiding .fx b{font-size:14px;color:var(--fg)}
+body.guiding .fx span{font-size:12px;line-height:1.55}
+#guide summary:focus-visible{outline:2px solid var(--rc);outline-offset:-2px}
+@media(max-width:760px){body.guiding .fx{max-width:28vw;padding:3px 6px}body.guiding .fx b{font-size:12px}}
+.guide-entry{display:flex;gap:16px;align-items:center;padding:14px 4px;border-top:1px solid var(--line);font-size:clamp(16px,1.5vw,23px);color:inherit;text-decoration:none}.guide-entry span,.guide-entry i{color:var(--rc);font:14px monospace}.guide-entry i{margin-left:auto}.guide-entry:hover,#ls a:hover{color:var(--rc)}#ls a{color:inherit}#top{display:none}
+html body.guiding .fx{background:transparent;text-shadow:0 0 6px #000,0 0 10px #000;border:0}
+html body.guiding .fx b{color:var(--c);font-weight:400}
+html .ln{background:linear-gradient(90deg,var(--c),transparent 95%)}
+html #guide{background:none}
+html #hero{transition:none;top:38%}
+html #hero p:first-of-type{visibility:hidden}
+html.ready #hero p:first-of-type{visibility:visible}
+html #hero p{color:#bfd3e5;letter-spacing:.12em}
+html #hero h1{font-size:clamp(29px,5vw,66px);font-weight:300;letter-spacing:.19em}
+html #hero #anat-status:empty{display:none}
+html #chips{display:none}
+html body.inspecting #chips{display:flex}
+html .pg{flex:1;height:1px}
+html #hint{flex:none}
+html #transport{padding:6px 2px;border:0;border-radius:0;color:#bceaff;background:transparent;backdrop-filter:none}
+html #bar{gap:18px}
+html #guide>*{will-change:opacity,transform}
+@media(max-width:760px){html body.inspecting #chips{display:none}html #bar{gap:10px;left:14px;right:14px}html #bar #ex{padding:5px 9px}}
+</style>
+</head>
+<body>
+<div id="top"><b>脑机开发者平台</b>脑区图谱</div>
+<div id="hero"><h1>向前，进入大脑</h1><p>跟随一束神经信号</p><p id="anat-status">正在加载大脑模型…</p></div>
+<section id="guide" aria-labelledby="guide-title" hidden>
+<h2 id="guide-title">开发者导引</h2>
+<a class="guide-entry" target="_top" href="../#/guide/brain"><span>01</span>探索大脑<i aria-hidden="true">↗</i></a>
+<a class="guide-entry" target="_top" href="../#/guide/paradigms"><span>02</span>脑电采集范式<i aria-hidden="true">↗</i></a>
+<a class="guide-entry" target="_top" href="../#/guide/custom"><span>03</span>定制化神经数据采集<i aria-hidden="true">↗</i></a>
+<a class="guide-entry" target="_top" href="../#/guide/devices"><span>04</span>脑电设备<i aria-hidden="true">↗</i></a>
+</section>
+<div id="chips"></div>
+<div id="bar"><div class="pg"><i id="pgi"></i></div><span id="hint"></span><button id="ex" style="display:none">散开 / 收起</button></div>
+<div id="tip"></div>
+<div id="fxs"></div>
+<aside id="pn" inert aria-live="polite">
+<button id="x" aria-label="关闭">关闭</button>
+<small id="pe"></small><h2 id="ph"></h2><p class="fn" id="pf"></p>
+<div class="tabs" role="group" aria-label="资源类型"></div>
+<ul id="ls"></ul>
+</aside>
+<script src="./three.min.js"></script>
+
+<script id="main-src" type="text/plain">
+// 示例内容：名称|说明，后续可替换为真实数据
+const R=[
+{n:'额叶',e:'Frontal lobe',c:'#6ee7ff',ctr:[0,.5,1],fn:'负责决策、运动规划和语言产出，是意图解码最常用的脑区。'},
+{n:'顶叶',e:'Parietal lobe',c:'#a78bfa',ctr:[0,1.05,-.35],fn:'整合躯体感觉与空间注意，决定“我在哪、碰到了什么”。'},
+{n:'左颞叶',e:'Left temporal lobe',c:'#5eead4',ctr:[-1.05,-.2,.3],fn:'负责语言理解和听觉加工，语音重建的主要信号来源。'},
+{n:'右颞叶',e:'Right temporal lobe',c:'#f9a8d4',ctr:[1.05,-.2,.3],fn:'参与音乐、情绪和面孔识别。'},
+{n:'枕叶',e:'Occipital lobe',c:'#fbbf24',ctr:[0,.45,-1.5],fn:'视觉加工中心，SSVEP 拼写和视觉重建都依赖这里。'},
+{n:'小脑',e:'Cerebellum',c:'#fb923c',ctr:[0,-.5,-1.2],fn:'负责动作协调和运动学习。'},
+{n:'脑干',e:'Brainstem',c:'#86efac',ctr:[0,-.9,-.4],fn:'调节呼吸、觉醒和自主节律。'}
+];
+const T=THREE,$=id=>document.getElementById(id);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
+const MOBILE=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<620;
+const rd=new T.WebGLRenderer({antialias:devicePixelRatio<1.4});rd.setSize(innerWidth,innerHeight);rd.setClearColor(0);document.body.prepend(rd.domElement);
+const brain=new T.Group();brain.rotation.set(.10,-.82,0);sc.add(brain);cam.position.set(0,0,95);
+const U={uP:{value:0},uT:{value:0},uPix:{value:rd.getPixelRatio()}};
+// 真实解剖大脑：OpenNeuro ds006128 v1.0.11 sub-01（CC0）皮层表面光点。
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const quality=window.homeMaterial.renderScale(2);
+let obsidian,skipWhenReady=false;
+const depthParts=[],pts=[],mats=[],dirs=[],centers=[];
+function attachSurface(data){
+ obsidian=window.homeMaterial.makeObsidian(T,data,R.map(r=>r.c),U,MOBILE,reduce);
+ obsidian.regions.forEach(({mesh,points,center},i)=>{
+  R[i].ctr=center;
+  centers.push(new T.Vector3(...center));
+  dirs.push(new T.Vector3(center[0],center[1],center[2]+.2).normalize());
+  mesh.visible=points.visible=false;
+  brain.add(mesh,points);
+  depthParts.push(mesh);pts.push(points);mats.push(points.material);
+ });
+ if(skipWhenReady)window.playEntrance('skip');
+}
+const qa=new T.Quaternion(),qb=new T.Quaternion(),qT=new T.Quaternion(),AY=new T.Vector3(0,1,0),AX=new T.Vector3(1,0,0);let vx=0,vy=0,drag=null;
+function spin(a,b){brain.quaternion.premultiply(qa.setFromAxisAngle(AY,a)).premultiply(qb.setFromAxisAngle(AX,b))}
+function dragMove(e){if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;vx=dx*.008;vy=dy*.008;spin(vx,vy)}
+const lift=R.map(()=>0),liftVelocity=R.map(()=>0);
+// 信号通道：共享时间、距离衰减和传播脉冲，GPU 绘制滚动波形。
+const PATH=new T.CatmullRomCurve3([[0,0,95],[-12,2,75],[-12,0,52],[-3,0,30],[0,0,12]].map(a=>new T.Vector3(...a)));
+let auto=false;
+const travel={uTime:{value:0},uTravel:{value:0},uSpeed:{value:0},uFade:{value:1}};
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+function frameAt(u){const p=PATH.getPointAt(u),t=PATH.getTangentAt(u),n=V(0,1,0).addScaledVector(t,-t.y).normalize();return {p,t,n,b:t.clone().cross(n)}}
+const flowGLSL=`
+ uniform float uTime,uTravel,uSpeed,uFade;
+ float pulse(float u){float d=fract(u*.85+uTime*.22);return exp(-pow((d-.5)*23.,2.));}
+ vec3 tint(float u,vec3 region){vec3 c=mix(vec3(.12,.25,.8),vec3(.15,.85,1.),smoothstep(.05,.7,u));return mix(c,region,smoothstep(.72,1.,u)*.75);}
+`;
+{
+ const items=[],count=76;
+ for(let i=0;i<count;i++)for(let j=0;j<10;j++){
+  if(Math.random()<.75)continue;
+  const u=Math.min(1,Math.max(0,(i+Math.random()*.7)/(count-1))),f=frameAt(u),a=(j+Math.random()*.65)/10*Math.PI*2;
+  const radial=f.n.clone().multiplyScalar(Math.cos(a)).addScaledVector(f.b,Math.sin(a));
+  const side=f.n.clone().multiplyScalar(-Math.sin(a)).addScaledVector(f.b,Math.cos(a));
+  items.push({p:f.p.addScaledVector(radial,3.4+Math.random()*.6),x:f.t,y:side,u,s:.65+Math.random()*.75});
+ }
+ // 展厅保留稀疏能力卡片，收束背景亮度以衬托脑区。
+ for(let j=0;j<100;j++){
+  const angle=((j%16)+.65*Math.random())/16;
+  const height=(Math.floor(j/16)+.7*Math.random())/7;
+  const a=angle*Math.PI*2,y=-4+height*13;
+  if(Math.min(a,Math.PI*2-a)<.4&&Math.abs(y)<4.2)continue;
+  items.push({p:V(Math.sin(a)*12,y,Math.cos(a)*12),x:V(Math.cos(a),0,-Math.sin(a)),y:V(0,1,0),u:1,s:.8+Math.random()*.6});
+ }
+ const geo=new T.PlaneGeometry(1,1),meta=new Float32Array(items.length*3),colors=new Float32Array(items.length*3);
+ items.forEach((o,i)=>{meta.set([o.u,Math.random(),1+(i%3)],i*3);new T.Color(R[i%7].c).toArray(colors,i*3)});
+ geo.setAttribute('aMeta',new T.InstancedBufferAttribute(meta,3));geo.setAttribute('aTint',new T.InstancedBufferAttribute(colors,3));
+ const mat=new T.ShaderMaterial({uniforms:travel,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+ vertexShader:`attribute vec3 aMeta,aTint;varying vec2 vUv;varying vec3 vMeta,vTint;varying float vDepth;
+ void main(){vUv=uv;vMeta=aMeta;vTint=aTint;vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:flowGLSL+`varying vec2 vUv;varying vec3 vMeta,vTint;varying float vDepth;
+ void main(){
+ float edge=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y));
+ float border=1.-smoothstep(.008,.02,edge);
+ float x=vUv.x*28.+uTime*(2.8+vMeta.y*2.)+vMeta.y*40.;
+ float rows=vMeta.z,local=fract(vUv.y*rows);
+ float wave=.5+(.15*sin(x*1.2)+.08*sin(x*3.1+sin(x*.4))+.055*sin(x*6.7))* (.55+.45*sin(x*.17)*sin(x*.17));
+ float detail=1.-smoothstep(14.,40.,vDepth);
+ float signal=(1.-smoothstep(.015,.055,abs(local-wave)))*detail;
+ float glow=exp(-pow((local-wave)*22.,2.))*.22*detail;
+ signal*=smoothstep(.04,.09,vUv.x)*(1.-smoothstep(.91,.96,vUv.x));
+ float sweep=exp(-pow((vUv.x-fract(uTime*.32+vMeta.y))*16.,2.));
+ float depth=exp(-max(vDepth,0.)*.055)*smoothstep(.2,1.7,vDepth);
+ float beat=pulse(vMeta.x);
+ float near=1.-smoothstep(4.,18.,vDepth);
+ float ink=(border*.32+signal*(.45+sweep*1.5)+glow+sweep*.035)*(.35+near*.9);
+ vec3 c=tint(vMeta.x,vTint);c=mix(c,vec3(.75,.95,1.),beat*.42);
+ float hall=mix(1.,.28,smoothstep(.46,.72,uTravel));
+ float alpha=ink*depth*(.55+beat*1.9+uSpeed*.3)*hall;
+ // 展厅沿用通道的矩形波形，各张卡片依自己的相位淡入淡出。
+ float cycle=.5+.5*sin(uTime*(.57+.19*vMeta.y)+vMeta.y*30.);
+ float card=(.50*border+.70*signal+.22*glow)*smoothstep(.12,.94,cycle);
+ alpha=mix(alpha,card*depth,smoothstep(.75,.94,uTravel)*step(.999,vMeta.x));
+ alpha*=1.-.73*smoothstep(.75,.97,uTravel);
+ alpha*=mix(.12,.62,smoothstep(.025,.115,uTravel))*(1.-smoothstep(.255,.39,uTravel))+smoothstep(.83,.98,uTravel);
+ gl_FragColor=vec4(c,alpha);
+ }`});
+ const mesh=new T.InstancedMesh(geo,mat,items.length),mt=new T.Matrix4();
+ items.forEach((o,i)=>{mt.makeBasis(o.x.clone().multiplyScalar(o.s*1.8),o.y.clone().multiplyScalar(o.s*1.05),o.x.clone().cross(o.y)).setPosition(o.p);mesh.setMatrixAt(i,mt)});
+ mesh.frustumCulled=false;sc.add(mesh);
+}
+// 光晕始终位于前方路径的远处；接近出口时收束到真正出口。
+const beacon=new T.Sprite(new T.ShaderMaterial({uniforms:{uGlow:{value:.5}},transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending,
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(0.,0.,0.,1.);mv.xy+=position.xy*vec2(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz));gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float uGlow;varying vec2 vUv;void main(){float r=length(vUv-.5)*2.;float halo=exp(-r*r*5.5),core=exp(-r*r*85.);vec3 c=mix(vec3(.35,.12,.95),vec3(.15,.85,1.),exp(-r*r*12.));c=mix(c,vec3(.85,1.,1.),core);gl_FragColor=vec4(c,(halo*.3+core*.85)*uGlow*(1.-smoothstep(.65,1.,r)));}`}));
+beacon.scale.set(9,9,1);sc.add(beacon);
+const entrance=window.entranceModule.createEntrance(T,sc,PATH,frameAt,U);
+beacon.renderOrder=4;document.documentElement.classList.add('ready');
+let flightSpeed=0,bank=0;
+const pathAhead=new T.Vector3(),pathHere=new T.Vector3();
+// 状态
+let tp=0,pp=0,ex=0,exT=0,sel=null,hov=null,chip=null,yaw=0,mx=0,my=0,tab=null,dn=null;
+const look=new T.Vector3(0,0,-2),lookT=new T.Vector3(),camT=new T.Vector3(),m2=new T.Vector2(2,2);
+let lastPick=-1,picked=null;const ray=new T.Raycaster();ray.params.Points.threshold=.045;
+const clock=new T.Clock(),tip=$('tip');
+
+// 界面
+R.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML='<i style="color:'+r.c+'"></i>'+r.n;
+ b.onpointerenter=()=>chip=r;b.onpointerleave=()=>chip=null;b.onclick=()=>open(r);$('chips').appendChild(b)});
+const FX=[['运动与决策','额叶规划动作，也做判断'],['躯体感觉','顶叶整合触觉与空间位置'],['听觉与语言','颞叶把声音变成语义'],['情绪与音乐','右侧颞叶处理情绪与旋律'],['视觉','枕叶解析眼睛看到的画面'],['运动协调','小脑校准动作的精度'],['呼吸与觉醒','脑干维持基础生命节律']];
+const fxe=FX.map((f,i)=>{const d=document.createElement('div');d.className='fx';d.innerHTML='<b>'+f[0]+'</b><span>'+f[1]+'</span>';d.style.setProperty('--c',R[i].c);$('fxs').appendChild(d);
+ const l=document.createElement('div');l.className='ln';l.style.setProperty('--c',R[i].c);$('fxs').appendChild(l);return [d,l]});
+const _v=new T.Vector3();
+function render(){const r=sel;$('pe').textContent=r.e;$('ph').textContent=r.n;$('pf').textContent=r.fn;
+ document.documentElement.style.setProperty('--rc',r.c);
+ const destinations=[['left-frontal','right-frontal'],['left-parietal','right-parietal'],['left-temporal'],['right-temporal'],['left-occipital','right-occipital'],['cerebellum'],['brainstem']][R.indexOf(r)];
+ const menu=window.frameElement.resourceMenu[destinations[0]];
+ if(!tab)tab=(menu.find(entry=>entry.count)||menu[0]).tab;
+ const tabs=document.querySelector('.tabs');
+ if(!tabs.children.length){
+  for(const entry of menu){
+   const button=document.createElement('button');
+   button.textContent=entry.label;
+   button.dataset.k=entry.tab;
+   button.onclick=()=>{tab=entry.tab;render()};
+   tabs.append(button);
+  }
+ }
+ for(const button of tabs.children){
+  button.classList.toggle('on',button.dataset.k===tab);
+  button.setAttribute('aria-pressed',String(button.dataset.k===tab));
+ }
+ $('ls').replaceChildren(...destinations.map(id=>{
+  const li=document.createElement('li'),link=document.createElement('a'),hint=document.createElement('span');
+  const {count,label}=window.frameElement.resourceMenu[id].find(item=>item.tab===tab);
+  link.href='../#/regions/'+id+'/'+tab;link.target='_top';
+  const side=destinations.length>1?(id.startsWith('left')?'左':'右'):'';
+  link.textContent=side+r.n+' · '+label;
+  hint.textContent=count?count+' 项　↗':'查看相关示例　↗';
+  link.append(hint);li.append(link);return li;
+ }));
+}
+function open(r,hit){
+ wake();obsidian.select(R.indexOf(r),hit);
+ if(sel!==r)tab=null;
+ sel=r;render();$('pn').inert=false;$('pn').classList.add('on')
+}
+function close(){wake();sel=null;$('pn').inert=true;$('pn').classList.remove('on');document.documentElement.style.setProperty('--rc','#6ee7ff')}
+$('x').onclick=close;function viewBrain(){auto=false;tp=pp=1;brain.quaternion.setFromEuler(new T.Euler(.10,-.82,0));cam.position.set(0,.2,7.5);look.set(0,0,0);cam.lookAt(look)};
+const toggle=()=>{if(pp>.85)exT=exT?0:1};$('ex').onclick=toggle;
+addEventListener('contextmenu',e=>{e.preventDefault();toggle()});
+addEventListener('keydown',e=>{if(e.target.closest('#guide')&&e.key!=='Escape')return;if(e.key==='Escape')close();if(['ArrowDown','ArrowUp'].includes(e.key))auto=false;if(e.key==='ArrowDown')tp=Math.min(1,tp+.03);if(e.key==='ArrowUp')tp=Math.max(0,tp-.03)});
+addEventListener('wheel',e=>{if(sel||e.target.closest('#pn,#guide'))return;auto=false;tp=Math.min(1,Math.max(0,tp+e.deltaY*.00028))},{passive:true});
+let ly=null;addEventListener('touchstart',e=>ly=e.touches[0].clientY,{passive:true});
+addEventListener('touchmove',e=>{if(sel||drag||ly==null||e.target.closest('#guide'))return;auto=false;const y=e.touches[0].clientY;tp=Math.min(1,Math.max(0,tp+(ly-y)*.0013));ly=y},{passive:true});
+let pickPending=true;
+function setM(e){wake();m2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);pickPending=true}
+addEventListener('pointermove',e=>{setM(e);mx=m2.x;my=m2.y;dragMove(e);tip.style.transform='translate('+(e.clientX+14)+'px,'+(e.clientY+14)+'px)'});
+addEventListener('pointerdown',e=>{setM(e);dn=[e.clientX,e.clientY];if(e.button===0&&!sel&&pp>.95&&!e.target.closest('#guide,#pn,#chips,#bar')){drag={x:e.clientX,y:e.clientY};vx=vy=0}});
+addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});
+addEventListener('pointerup',e=>{if(!dn||e.button!==0||e.target.closest('#guide,#pn,#chips,#bar'))return;
+ if(pp>.9&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6){
+  setM(e);brain.updateMatrixWorld(true);ray.setFromCamera(m2,cam);
+  const hit=ray.intersectObjects(depthParts)[0];
+  if(hit)open(R[hit.object.userData.region],hit.point);
+ }
+ dn=null});
+const labelSizes=new Map();
+let busyUntil=0,lastFrame=-Infinity;
+function wake(){busyUntil=performance.now()+1200}
+function resize(){
+ wake();labelSizes.clear();pickPending=true;
+ cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+ U.uPix.value=quality.resize(innerWidth,innerHeight,devicePixelRatio);
+ rd.setPixelRatio(U.uPix.value);rd.setSize(innerWidth,innerHeight);
+}
+function setText(node,value){if(node.textContent!==value)node.textContent=value}
+resize();
+addEventListener('resize',resize);
+document.fonts.ready.then(()=>{labelSizes.clear();wake()});
+for(const event of ['pointerup','pointercancel','wheel','touchmove','keydown','click'])addEventListener(event,wake,{passive:true});
+
+let transport,hold=0;
+transport=document.createElement('button');transport.id='transport';$('bar').prepend(transport);
+window.playEntrance=action=>{
+ skipWhenReady=action==='skip'&&!obsidian;
+ if(skipWhenReady){setText($('hint'),'正在加载大脑模型…');return}
+ close();drag=dn=picked=chip=null;ex=exT=vx=vy=mx=my=0;lift.fill(0);liftVelocity.fill(0);
+ m2.set(2,2);lastPick=-1;pickPending=true;flightSpeed=bank=0;cam.fov=55;
+ for(const m of mats)m.uniforms.uHov.value=0;
+ if(action==='skip')viewBrain();
+ else{pp=tp=0;auto=true;hold=.8}
+};
+transport.onclick=()=>{
+ if(pp>=.999){window.playEntrance('replay');return}
+ tp=pp;auto=!auto;
+};
+document.addEventListener('visibilitychange',()=>{wake();clock.getDelta();if(document.hidden&&auto){tp=pp;auto=false}});
+
+function loop(now=performance.now()){
+ requestAnimationFrame(loop);
+ if(document.hidden)return;
+ const moving=auto||tp!==pp||drag||Math.abs(exT-ex)>.001||Math.abs(vx)+Math.abs(vy)>.0004;
+ if(moving)busyUntil=now+1200;
+ const gap=now-lastFrame;
+ // Keep the subtle surface pulse at 20 Hz when the view has settled.
+ // Paused or reduced-motion scenes do not need a redraw at all.
+ if(now>busyUntil){
+  if(reduce||pp<1){clock.getDelta();return}
+  if(gap<49)return;
+  lastFrame=now;
+  U.uT.value+=Math.min(clock.getDelta(),.1);
+  travel.uTime.value=U.uT.value;
+  rd.render(sc,cam);
+  return;
+ }
+ lastFrame=now;
+ const ratio=quality.sample(gap);
+ if(ratio!==undefined){rd.setPixelRatio(ratio);U.uPix.value=ratio}
+ const elapsed=clock.getDelta(),dt=Math.min(elapsed,.05);
+ const previous=pp;
+ if(auto){
+  if(hold>0)hold-=elapsed;
+  else tp=pp=entrance.advance(pp,elapsed);
+  if(pp>=1)auto=false;
+ }else{
+  pp+=(tp-pp)*Math.min(1,dt*8);
+  if(Math.abs(tp-pp)<.0002)pp=tp;
+ }
+ // The brain is first drawn at .489. A slow connection can hold here safely.
+ if(!obsidian&&pp>.48){pp=.48;if(auto)tp=pp}
+ U.uT.value=pp<1?pp*12:U.uT.value+dt;
+ U.uP.value=pp;
+ const speed=Math.min(1,Math.abs(pp-previous)/Math.max(dt,.001)*9);
+ flightSpeed+=(speed-flightSpeed)*Math.min(1,dt*3);
+ travel.uTime.value=reduce?0:U.uT.value;travel.uTravel.value=pp;travel.uSpeed.value=reduce?0:flightSpeed;
+ travel.uFade.value=1-T.MathUtils.smoothstep(pp,.46,.64);
+ ex+=(exT-ex)*Math.min(1,dt*3.5);
+ if(sel){const k=R[R.indexOf(sel)].ctr;qT.setFromAxisAngle(AY,Math.hypot(k[0],k[2]+.2)<.5?0:Math.atan2(-k[0],k[2]));brain.quaternion.slerp(qT,Math.min(1,dt*3));vx=vy=0}
+ else if(pp<.92){brain.rotation.set(.10,-.82-.94*(1-T.MathUtils.smoothstep(pp,.54,.897)),0)}
+ else if(!drag&&Math.abs(vx)+Math.abs(vy)>.0004){spin(vx,vy);vx*=.94;vy*=.94}
+ // 悬停检测
+ hov=null;
+ if(pp>.9){
+  if(drag||Math.abs(exT-ex)>.001||Math.abs(vx)+Math.abs(vy)>.0004||Math.abs(tp-pp)>.001)pickPending=true;
+  if(sel||drag){picked=null;pickPending=true}
+  else if(pickPending&&U.uT.value-lastPick>.03){
+   brain.updateMatrixWorld(true);ray.setFromCamera(m2,cam);
+   const h=ray.intersectObjects(depthParts);
+   picked=h.length?R[h[0].object.userData.region]:null;lastPick=U.uT.value;pickPending=false;
+  }
+  hov=chip||picked;
+ }
+ pts.forEach((p,i)=>{
+  p.visible=pp>.489;
+  const target=R[i]===sel?1:0;
+  // 阻尼弹簧使点云从当前位置弹出，切换选择时可连续反向运动。
+  if(reduce){lift[i]=target;liftVelocity[i]=0}
+  else{
+   const offset=lift[i]-target,decay=Math.exp(-8*dt);
+   const cosine=Math.cos(12*dt),sine=Math.sin(12*dt);
+   const velocity=liftVelocity[i];
+   lift[i]=target+decay*(offset*cosine+(velocity+8*offset)*sine/12);
+   liftVelocity[i]=decay*(velocity*cosine-(8*velocity+208*offset)*sine/12);
+  }
+  const amount=Math.max(0,lift[i]);
+  const scale=1+.42*amount;
+  p.scale.setScalar(scale);
+  p.position.copy(dirs[i]).multiplyScalar(ex*1.7+1.35*amount).addScaledVector(centers[i],1-scale);
+  depthParts[i].scale.copy(p.scale);
+  depthParts[i].position.copy(p.position);depthParts[i].visible=pp>.63;
+  obsidian.update(i,R[i]===sel,!!(sel||hov)&&R[i]!==(sel||hov),dt);
+
+  const t=(R[i]===hov||R[i]===sel)?1:0,u=mats[i].uniforms.uHov;u.value+=(t-u.value)*Math.min(1,dt*8)});
+ // 相机
+ entrance.update(pp,camT,lookT,beacon);
+ const approach=T.MathUtils.smoothstep(pp,.565,.81),drift=T.MathUtils.smoothstep(pp,.9,1);
+ camT.x+=mx*.6*drift;camT.y+=(my*.3*drift+.2*approach);camT.z+=(-1.7+ex*1.6)*approach;
+ cam.position.copy(camT);look.copy(lookT);
+ cam.lookAt(look);
+ const flying=!sel&&pp<.34&&!reduce;
+ const fovTarget=55+(flying?flightSpeed*13:0);
+ const split=T.MathUtils.smoothstep(pp,.79,.907);
+ const stacked=innerWidth<=760;
+ cam.zoom=1-split*(stacked?.58:Math.max(.08,1-cam.aspect*.56));
+ cam.zoom*=1+split*(stacked ? .12 : .19)*(1-ex)*(1-Math.min(1,Math.max(...lift)));
+ cam.zoom*=1+(Math.min(1.32,cam.aspect*1.57)-1)*T.MathUtils.smoothstep(pp,.31,.55)*(1-split);
+ cam.setViewOffset(innerWidth,innerHeight,stacked?0:innerWidth*.235*split,stacked?innerHeight*.245*split:0,innerWidth,innerHeight);
+ cam.fov+=(fovTarget-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix();
+ let bankTarget=0;
+ if(flying){const t=Math.min(.98,pp/.5);pathHere.copy(PATH.getTangentAt(t));pathAhead.copy(PATH.getTangentAt(Math.min(1,t+.035)));bankTarget=T.MathUtils.clamp((pathAhead.x-pathHere.x)*flightSpeed*1.3,-.065,.065)}
+ bank+=(bankTarget-bank)*Math.min(1,dt*3);cam.rotateZ(bank);
+ const guiding=pp>.905&&!sel;
+ cam.updateMatrixWorld();
+ _v.set(0,0,0);brain.localToWorld(_v);_v.project(cam);
+ const centerX=(_v.x+1)*innerWidth/2,centerY=(1-_v.y)*innerHeight/2;
+ document.body.classList.toggle('guiding',guiding);
+ const labelBoxes=[];
+ // 功能标注：随光点沿弧线汇聚依次出现
+ fxe.forEach((o,i)=>{const d=o[0],l=o[1];
+  const a=T.MathUtils.smoothstep(pp,.92+i*.006,.96+i*.006),op=sel?0:a;
+  d.style.opacity=op;l.style.opacity=op;
+  if(op<.01)return;
+  _v.copy(centers[i]);pts[i].localToWorld(_v);_v.project(cam);
+  const x=(_v.x+1)/2*innerWidth,y=(1-_v.y)/2*innerHeight;
+  let dx=x-centerX,dy=y-centerY,n=Math.hypot(dx,dy);
+  if(n<8){const t=i*.9;dx=Math.cos(t);dy=Math.sin(t);n=1}
+  const reach=stacked?54:Math.min(162,innerWidth*.115);
+  let ox=dx/n*reach,oy=dy/n*reach;
+  if(stacked&&guiding){
+   const clearance=Math.min(innerWidth*.27,innerHeight*.13);
+   const distance=Math.max(clearance,Math.hypot(x-centerX,y-centerY)+reach);
+   ox=centerX+dx/n*distance-x;
+   oy=centerY+dy/n*distance-y;
+  }
+  const right=ox>=0;
+  if(guiding){
+   const edgeX=innerWidth*(stacked?1:.56)-8;
+   const edgeY=stacked?innerHeight*.48-8:innerHeight-54;
+   if(!labelSizes.has(d))labelSizes.set(d,[d.offsetWidth,d.offsetHeight/2]);
+   const [width,halfHeight]=labelSizes.get(d);
+   ox=T.MathUtils.clamp(x+ox,8+(right?0:width),edgeX-(right?width:0))-x;
+      const left=x+ox-(right?0:width),end=left+width;
+   const neighbors=labelBoxes.filter(b=>left<b.end+5&&end>b.left-5);
+   const minY=36+halfHeight,maxY=edgeY-halfHeight;
+   const preferred=T.MathUtils.clamp(y+oy,minY,maxY);
+   const candidates=[preferred];
+   for(const b of neighbors)candidates.push(b.top-halfHeight-5,b.bottom+halfHeight+5);
+   candidates.sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred));
+   const labelY=candidates.find(v=>v>=minY&&v<=maxY&&neighbors.every(b=>v+halfHeight<=b.top-4||v-halfHeight>=b.bottom+4))??preferred;
+   oy=labelY-y;
+   labelBoxes.push({left,end,top:labelY-halfHeight,bottom:labelY+halfHeight});
+  }
+  d.style.transform='translate('+(x+ox)+'px,'+(y+oy)+'px) translate('+(right?'0':'-100%')+',-50%)';
+  d.style.textAlign=right?'left':'right';d.classList.toggle('r',!right);
+  l.style.width=Math.hypot(ox,oy)+'px';
+  l.style.transform='translate('+x+'px,'+y+'px) rotate('+Math.atan2(oy,ox)+'rad)';
+ });
+ // 界面状态
+ $('guide').hidden=!guiding;
+ if(guiding){
+  Array.from($('guide').children).forEach((node,i)=>{
+   const k=T.MathUtils.smoothstep(pp,.911+.010*i,.956+.010*i);
+   node.style.opacity=k;node.style.transform='translateY('+((1-k)*12)+'px)';
+  });
+ }
+
+ $('pgi').style.width=(pp*100)+'%';
+ $('chips').style.opacity=pp>.9?1:0;$('chips').style.pointerEvents=pp>.9?'auto':'none';
+ setText($('hint'),skipWhenReady||(!obsidian&&pp>=.48)?'正在加载大脑模型…':pp<.98?(stacked?'滑动控制进度':'滚动控制进度'):stacked?(sel?'点击脑区切换':'拖动旋转 · 点击脑区进入'):(sel?'点击其他脑区切换，Esc 关闭':'左键拖动旋转，右键散开 / 收起，点击脑区进入'));
+ document.body.classList.toggle('inspecting',!!sel);
+ $('hero').style.opacity=1-T.MathUtils.smoothstep(pp,0,.045);
+ $('hero').style.visibility=pp>.045?'hidden':'visible';
+ $('ex').style.display=pp>.98?'':'none';
+ setText(transport,pp>=.999?'重播':auto?'暂停':'继续');
+ setText(tip,hov?hov.n:'');tip.style.opacity=hov&&!sel?1:0;
+ rd.domElement.style.cursor=drag?'grabbing':hov?'pointer':(pp>.95?'grab':'default');
+ rd.render(sc,cam);
+}
+if(window.ANAT){attachSurface(window.ANAT);window.ANAT=null}
+const query=new URLSearchParams(location.search);
+const pending=window.frameElement?.pendingEntrance;
+if(pending)window.playEntrance(pending);
+else if(query.get('view')==='brain'||reduce)viewBrain();
+else if(query.has('progress')&&Number.isFinite(Number(query.get('progress')))){
+ pp=tp=T.MathUtils.clamp(Number(query.get('progress')),0,1);
+ auto=query.get('auto')==='1';
+}
+else window.playEntrance('replay');
+window.atlasView=()=>({progress:pp,auto});
+loop();
+</script>
+<script>
+(async function(){
+ const st=document.getElementById('anat-status');
+ try{
+  if(typeof DecompressionStream==='undefined')throw new Error('nods');
+  const frame=window.frameElement;
+  [window.homeMaterial,window.entranceModule]=await Promise.all([frame.loadObsidian(),import('./entrance.js')]);
+  // The tunnel needs no surface data. Only direct links and reduced motion
+  // require a complete brain on the very first frame.
+  const query=new URLSearchParams(location.search);
+  const direct=query.get('view')==='brain'||query.has('progress')||frame.pendingEntrance==='skip'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(direct)window.ANAT=await frame.surface;
+  st.textContent='';
+  const s=document.createElement('script');s.textContent=document.getElementById('main-src').textContent;document.body.appendChild(s);
+  if(!direct){
+   const data=await frame.surface;
+   if(window.frameElement)window.attachSurface(data);
+  }
+ }catch(e){
+  const hero=document.getElementById('hero');
+  hero.style.setProperty('visibility','visible','important');
+  hero.style.setProperty('opacity','1','important');
+  st.textContent=e.message==='nods'?'当前浏览器版本过低，无法加载大脑模型，请更新浏览器后重试。':'大脑模型加载失败，请刷新页面重试。';
+ }
+})();
+</script>
+<!-- Anatomy (occlusion mesh simplified, points re-encoded): OpenNeuro ds006128 v1.0.11 sub-01, CC0. Cortical parcels are navigation groups; cerebellum/brainstem are smoothed MRI segmentation surfaces, not folia-level models. Source SHA256: 711c8f67dcfb1a47bcd4d5cbcfc9a50dae107873c6a1045f42024bd923aac083 -->
+</body>
+</html>

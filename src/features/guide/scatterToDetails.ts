@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-const duration = 1750
+const duration = 1150
 const clamp = (value:number) => Math.max(0, Math.min(1, value))
 
 export function scatterToDetails(frame:HTMLElement, landing:HTMLElement, panel:HTMLElement, scroll:()=>void) {

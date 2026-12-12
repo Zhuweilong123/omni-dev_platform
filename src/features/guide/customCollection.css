@@ -1,0 +1,73 @@
+.collectionPage{max-width:none;background:#030406;color:#f4f5fb;min-height:100vh;color-scheme:dark;padding:24px 5vw 90px;font:15px/1.65 Inter,"Microsoft YaHei",sans-serif}
+.collectionPage *{box-sizing:border-box}
+.ccWrap{max-width:1260px;margin:auto}
+.collectionPage :is(h1,h2,h3,p){margin:0;line-height:1.4}
+.collectionPage a{color:#cdbaff;text-decoration:none}
+.collectionPage button{cursor:pointer;color:#c3c7d3;background:none;border:0;font:inherit;padding:0;box-shadow:none;border-radius:0}
+.collectionPage :focus-visible{outline:2px solid #ffb172;outline-offset:3px}
+.ccNav,.ccNav div,.collectionPage header,.ccLine,.ccTasks{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.ccNav{font-size:13px}
+.ccNav div a{color:#c1c5ce}
+.collectionPage header{position:static;background:none;height:auto;border:none;padding:40px 0 34px;flex-wrap:wrap}
+.collectionPage small{font:12px/1.6 monospace;color:#c4afff;letter-spacing:.07em}
+.collectionPage header h1{color:#f8f8ff;font-size:clamp(30px,3.6vw,52px);font-weight:550;letter-spacing:-.03em;margin:6px 0 12px}
+.collectionPage p{color:#bcc3d1;line-height:1.8}
+.collectionPage .ccPrimary{display:inline-flex;justify-content:center;background:#f4f4f6;border:0;color:#090b11;padding:12px 24px;border-radius:32px;font-weight:600;font-size:14px}
+.collectionPage .ccPrimary:hover{background:#dacaff}
+.ccSteps,.ccWave>div{display:grid;grid-template-columns:repeat(4,1fr)}
+.ccSteps button{border-bottom:1px solid #343640;padding:14px 0;font-size:16px;text-align:left}
+.ccSteps span{color:#9399a9;font:13px monospace;margin-right:16px}
+.ccSteps button[aria-pressed=true]{color:white;border-bottom:2px solid #ffac70}
+.ccSteps button[aria-pressed=true] span,.ccExplain small{color:#ffb47d}
+.ccShow,.collectionPage form{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;margin-top:22px}
+.ccScope,.ccExplain,.ccSummary{border-radius:20px;border:1px solid #ffffff24;background:#0b0e13;padding:clamp(18px,2vw,30px);min-width:0}
+.ccLine{font-size:13px;color:#c2c8d4;flex-wrap:wrap;gap:6px}
+.ccLine strong{font-size:16px;color:white}
+.ccWave{margin:20px 0}
+.ccWave svg{width:100%;height:clamp(155px,15vw,215px);display:block}
+.collectionPage .ccWave button{padding:10px 0;font-size:13px;border-top:1px solid #333a44;text-align:left}
+.collectionPage .ccWave button[aria-pressed=true]{border-color:currentColor}
+.collectionPage button.ccCsv{color:#ccbbff;font-size:13px}
+.ccExplain{background:radial-gradient(ellipse at top right,#291e3d,transparent 75%),#100f15;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.collectionPage h2{font-size:clamp(23px,2vw,30px);font-weight:550;margin:16px 0}
+.ccExplain>div{margin-top:auto;padding-top:28px}
+.ccExplain>div p{border-top:1px solid #ffffff26;margin-top:10px;padding-top:12px;color:#eee}
+.ccTasks{justify-content:flex-start;flex-wrap:wrap;gap:10px;margin:20px 0 40px}
+.collectionPage .ccTasks button{padding:8px 18px;border:1px solid #30333c;border-radius:26px;font-size:14px}
+.collectionPage .ccTasks button[aria-pressed=true]{background:#231d34;color:#dfd2ff;border-color:#a88be3}
+.collectionPage button:hover,.collectionPage .ccNav a:hover{color:white;border-color:#b59bea}
+.collectionPage .ccPrimary:hover{color:#100c1a}
+.collectionPage form{border-top:1px solid #30333c;padding-top:36px;gap:5vw;scroll-margin-top:80px}
+.ccConfig{min-width:0}
+.ccConfig label{display:block;margin:0 0 16px;font-size:14px;color:#c7ccd6}
+.ccConfig :is(input,textarea,select){display:block;background:#0c0e14;color:#fff;border:1px solid #393940;border-radius:10px;width:100%;padding:12px;margin-top:7px;line-height:1.6;font-family:inherit;font-size:15px;resize:vertical}
+.ccFields{display:flex;gap:16px}
+.ccFields label{flex:1;min-width:0}
+.ccSummary{align-self:start}
+.ccSummary h2 span,.ccSummary p,.ccSummary a{font-size:14px}
+.ccSummary h3{font-weight:500;margin:28px 0 16px;font-size:17px}
+.ccChecks{display:grid;grid-template-columns:1fr 1fr;gap:15px 8px;font-size:14px}
+.ccChecks input{accent-color:#bfa3ff;width:16px;height:16px;vertical-align:middle;margin:0 8px 0 0}
+.ccSummary .ccPrimary{width:100%;margin:30px 0 12px}
+.ccSummary button:disabled{opacity:.45}
+@media(max-width:900px){
+ .collectionPage{padding:20px 4vw 60px}
+ .ccShow,.collectionPage form{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ccExplain>div{padding-top:14px}
+ .ccTasks{gap:7px;margin-bottom:24px}
+ .collectionPage .ccTasks button{font-size:13px;padding:6px 12px}
+}
+@media(max-width:600px){
+ .ccNav,.ccNav div{flex-wrap:wrap;gap:9px;font-size:12px}
+ .collectionPage header{padding:24px 0 12px}
+ .ccSteps button{font-size:14px}
+ .ccSteps span{display:block;margin-bottom:3px}
+ .ccLine strong{font-size:14px}
+ .ccLine small{font-size:10px}
+ .collectionPage .ccWave button{font-size:11px;display:flex;flex-direction:column;text-align:center}
+ .ccWave{margin:14px 0}
+ .ccScope{padding:14px}
+ .ccFields{gap:9px}
+ .ccShow{margin-top:14px}
+ .ccConfig label{font-size:13px}
+}

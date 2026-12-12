@@ -1,0 +1,72 @@
+.portalHeader .portalDocsLink{margin-left:auto;white-space:nowrap;color:#e2e8f2}
+.portalHeader .portalDocsLink[aria-current],.portalHeader .portalDocsLink:hover{color:#ceb4ff}
+.portalHeader .portalDocsLink+.portalGuideLink{margin-left:0}
+.deviceGuide .deviceResources{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;padding:20px 24px;border-radius:18px;background:linear-gradient(120deg,#191524,#0b0e13);border:1px solid #ffffff21;margin-bottom:18px;font-size:14px}
+.deviceGuide .deviceResources div{margin-right:auto}
+.deviceGuide .deviceResources h2{font-size:18px;margin:4px 0 0}
+.deviceGuide .deviceResources a:hover{text-decoration:underline}
+.docsPage{max-width:none;padding:42px 4.5vw 96px;background:#040507;color:#f4f5fb;min-height:100vh;font:15px/1.8 Inter,"Microsoft YaHei",sans-serif}
+.docsGrid{max-width:1450px;display:grid;grid-template-columns:222px minmax(0,1fr) 190px;gap:clamp(36px,5vw,80px);margin:auto}
+.docsPage h1{font-size:clamp(30px,3vw,46px);font-weight:550;line-height:1.35;margin:12px 0 18px;color:white}
+.docsPage h2{font-size:23px;font-weight:550;margin:0 0 12px;line-height:1.5}
+.docsPage :is(p,li,dd){color:#bec8d6;margin:0 0 13px}
+.docsPage small{font:12px/1.8 monospace;letter-spacing:.06em;color:#ffb77a}
+.docsPage a{color:#cdb5ff;font-size:14px}
+.docsPage a:hover{text-decoration:underline}
+.docsPage button{background:none;border:0;color:#d3bfff;padding:0;font:inherit;font-size:14px}
+.docsPage button:hover{color:white}
+.docsMenu,.docsOutline{position:sticky;top:20px;align-self:start;max-height:calc(100dvh - 40px);overflow:auto;scrollbar-width:thin}
+.docsMenu label{font-size:18px;font-weight:550}
+.docsMenu input{display:block;background:#101219;border:1px solid #ffffff36;padding:11px 12px;color:white;border-radius:10px;width:100%;margin:18px 0;font-size:14px}
+.docsPage .docsMenu a,.docsOutline button{display:block;text-align:left;color:#bdc5d4;padding:8px 12px}
+.docsPage .docsMenu a[aria-current]{color:#dac6ff;background:#1d172a;box-shadow:inset 2px 0 #c9acff}
+.docsMenu small,.docsOutline small{display:block;margin:24px 0 8px;border-top:1px solid #ffffff22;padding-top:20px}
+.docsDirectory a:nth-child(4){margin-top:18px}
+.docsOutline{border-left:1px solid #ffffff26;padding-left:22px}
+.docsOutline small:first-child{margin-top:0;padding:0;border:0}
+.docsOutline button{padding:5px 0}
+.docsOutline p{font-size:13px}
+.docsContent{min-width:0;overflow-wrap:anywhere}
+.docsContent section{border-top:1px solid #ffffff22;margin-top:34px;padding-top:28px;scroll-margin-top:70px}
+.docsContent ol{padding-left:24px}
+.docsContent li::marker{color:#ffb77a}
+.docsLinks,.docsSwitch,.docsCode>div,.docsReleases>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.docsContent .docsLinks a:first-child,.docsVerify button{background:#f4f5fa;color:#080a10;border-radius:50px;padding:10px 18px;font-weight:550}
+.docsVerify button:hover,.docsContent .docsLinks a:first-child:hover{background:#d5bfff;color:#090b10;text-decoration:none}
+.docsVerify p{color:#6ee0ca;margin:12px 0;font-size:14px}
+.docsContent dl>div,.docsReleases>div{border-bottom:1px solid #ffffff1a;padding:12px 0;font-size:14px}
+.docsContent dl>div{display:grid;grid-template-columns:1fr 1.8fr;gap:16px}
+.docsContent dd{margin:0}
+.docsContent dt{color:#c6bcf0}
+.docsReleases span{color:#c1c8d5;font-size:13px;margin-left:auto}
+.docsCode{background:#0d1018;border:1px solid #ffffff24;border-radius:15px;overflow:hidden;margin:18px 0}
+.docsCode>div{padding:10px 18px;font:13px monospace;color:#ffb77a;border-bottom:1px solid #ffffff24}
+.docsCode button:first-child{margin-left:auto}
+.docsCode pre{margin:0;padding:18px;overflow:auto;font:14px/1.85 Consolas,monospace;color:#e4ebf5}
+.docsCode code span{color:#c7a2ff}
+.docsCode code .literal{color:#6de3ce}
+.docsSwitch button{color:#c0c8d4;padding:8px 0}
+.docsSwitch button[aria-pressed=true]{border-bottom:2px solid #ffb77a;color:white}
+@media(max-width:1020px){
+ .docsGrid{grid-template-columns:210px minmax(0,1fr);gap:28px}
+ .docsOutline{display:none}
+}
+.docsPicker{display:none}
+@media(max-width:760px){
+ .docsGrid{display:block}
+ .docsPage{padding-top:18px}
+ .docsMenu{position:static;max-height:none;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid #ffffff24}
+ .docsMenu label{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+ .docsMenu input{width:59%;margin:0}
+ .docsDirectory{display:none}
+ .docsPicker{display:block;background:#15131f;color:#e1daff;border:1px solid #ffffff34;width:100%;padding:11px;border-radius:10px;margin:10px 0}
+ .docsDirectory a:nth-child(4){margin:0}
+ .docsMenu small,.docsPage .docsMenu>a{display:inline-block;font-size:12px;margin:0;border:none;padding:4px 7px}
+ .deviceGuide .deviceResources div{width:100%}
+}
+@media(max-width:540px){
+ .portalHeader .brand strong,.portalHeader .divider{display:none}
+ .portalHeader .portalDocsLink{font-size:12px}
+ .portalHeader .brand{font-size:15px;gap:4px}
+}
+@media(max-width:370px){.portalHeader .brand i{display:none}}

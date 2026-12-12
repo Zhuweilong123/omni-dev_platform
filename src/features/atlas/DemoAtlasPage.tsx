@@ -1,44 +1,42 @@
-import {useEffect,useRef,useState} from 'react'
-import {regionUrl} from '../../app/routes'
 import {regions} from './regions'
+import {tabs} from '../../app/routes'
+import {resourceTabs,forRegion} from '../workspace/resources'
+import {useRef} from 'react'
+import {loadSurface} from '../guide/surfaceCache'
 import './demoAtlas.css'
 
-const scenes = {
-  v4: {name:'星尘汇聚 · V4', path:'atlas-themes/v4.html'},
-  glowV3: {name:'流光星轨 · V3', path:'atlas-themes/glow.html?edition=3'},
-  glowV4: {name:'流光星轨 · V4', path:'atlas-themes/glow.html?edition=4'},
-  glowV5: {name:'流光星轨 · V5', path:'atlas-themes/glow.html?edition=5'}
-}
-type Theme = keyof typeof scenes
-type SceneWindow = Window & {atlasView?:()=>{progress:number, auto:boolean}}
-function initialTheme():Theme {
-  try {const value=localStorage.getItem('atlas.theme');if(value&&Object.hasOwn(scenes,value))return value as Theme} catch {}
-  return 'v4'
-}
+const resourceMenu=Object.fromEntries(regions.map(({id})=>[id,
+  resourceTabs.map(tab=>({tab,label:tabs[tab],count:forRegion(id,tab).length}))
+]))
+
+type Action = 'replay'|'skip'
+type SceneWindow = Window & {playEntrance?:(action:Action)=>void}
 
 export function DemoAtlasPage({from,arrived}:{from?:string,arrived:boolean}){
-  const [theme,setTheme]=useState(initialTheme)
-  const [view,setView]=useState(from||arrived?'?view=brain'+(from?'&from='+encodeURIComponent(from):''):'')
   const frame=useRef<HTMLIFrameElement>(null)
-  function applyPalette(){
-    const root=frame.current?.contentDocument?.documentElement
-    if(root)root.dataset.theme=theme
+  const sceneUrl=new URL('atlas-themes/obsidian.html',document.baseURI)
+  if(from||arrived)sceneUrl.searchParams.set('view','brain')
+  if(from)sceneUrl.searchParams.set('from',from)
+
+  function attachFrame(node:HTMLIFrameElement|null){
+    frame.current=node
+    if(node){
+      // Start the CPU work while the frame loads Three and the entrance shaders.
+      const surface=loadSurface()
+      // The frame awaits this promise after its script loads, including errors.
+      void surface.catch(()=>{})
+      Object.assign(node,{resourceMenu,loadObsidian:()=>import('./obsidianHome'),surface})
+    }
   }
-  useEffect(applyPalette,[theme])
-  useEffect(()=>{try {localStorage.setItem('atlas.theme',theme)} catch {}},[theme])
-  function switchTheme(next:Theme){
-    const state=(frame.current?.contentWindow as SceneWindow|null)?.atlasView?.()
-    if(state&&scenes[next].path!==scenes[theme].path)setView(state.progress>.96?'?view=brain':'?progress='+state.progress+'&auto='+Number(state.auto))
-    setTheme(next)
+  function play(action:Action){
+    const scene=frame.current?.contentWindow as SceneWindow|null
+    if(scene?.playEntrance)scene.playEntrance(action)
+    else if(frame.current)Object.assign(frame.current,{pendingEntrance:action})
   }
-  const sceneUrl=new URL(scenes[theme].path,document.baseURI)
-  new URLSearchParams(view).forEach((value,key)=>sceneUrl.searchParams.set(key,value))
-  return <main className="demoAtlas" data-theme={theme}>
-    <div className="atlasControls"><label>图谱主题 <select value={theme} onChange={e=>switchTheme(e.target.value as Theme)}>{Object.entries(scenes).map(([key,t])=><option key={key} value={key}>{t.name}</option>)}</select></label><a href="#/guide/start">新手入门 ↗</a></div>
-    <iframe ref={frame} onLoad={applyPalette} className="demoAtlasFrame" title="交互式脑区图谱" src={sceneUrl.href}/>
-    <details className="demoAtlasDirectory">
-      <summary>脑区资源目录 · 直接进入</summary>
-      <nav aria-label="脑区资源目录">{regions.map(region=><a key={region.id} href={regionUrl(region.id)}>{region.name}</a>)}</nav>
-    </details>
+  return <main className="demoAtlas">
+    <div className="entranceControls">
+      <button onClick={()=>play('skip')}>直接查看大脑 ↗</button>
+    </div>
+    <iframe ref={attachFrame} className="demoAtlasFrame" title="交互式脑区图谱" src={sceneUrl.href}/>
   </main>
 }
